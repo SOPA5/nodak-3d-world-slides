@@ -150,12 +150,26 @@ code { font-family: var(--mono); font-size: .92em; }
   .slide { display: block !important; position: relative; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
   .copy { display: none; }
 }
+
+/* v2 추가: 링크 줄 · 전체 폭 프롬프트 · 데모 자리 · 설명 장 */
+.slide:not(.cover) a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.links { font-size: 24px; line-height: 1.5; color: var(--sub); margin-top: 16px; }
+.links b { color: var(--ink); }
+.prompt.full { padding: 18px 32px 20px; }
+.prompt.full pre { font-size: 22px; line-height: 1.4; margin-top: 14px; }
+.prompt.full .copy { top: 10px; }
+.demo { height: 640px; border: 4px dashed #B8C0D6; border-radius: 20px; background: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--sub); font-size: 34px; font-weight: 800; text-align: center; }
+.demo small { font-size: 24px; font-weight: 500; }
+.card ul.dots li { font-size: 25px; }
+/* v2 가독성: 본문 24px 이상 */
+th { font-size: 24px; }
+.flow .st .s, .tl .ds, .stat .d, .cap, .note { font-size: 24px; }
 </style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
 
-<!-- ===== 표지 ===== -->
+<!-- ===== 1. 표지 ===== -->
 <section class="slide cover" data-title="표지">
   <svg class="jcurve" viewBox="0 0 1100 760" aria-hidden="true">
     <defs><linearGradient id="jg" x1="0" x2="1"><stop offset="0" stop-color="#2EEBC0" stop-opacity=".25"/><stop offset="1" stop-color="#2EEBC0"/></linearGradient></defs>
@@ -172,771 +186,585 @@ code { font-family: var(--mono); font-size: .92em; }
   <div class="foot"><span>슬라이드 링크 <b><span class="self-url">단톡방에 공유한 링크</span></b></span><span class="pg"></span></div>
 </section>
 
-<!-- ===== 흐름 ===== -->
+<!-- ===== 2. 흐름 ===== -->
 <section class="slide" data-title="오늘 90분 흐름">
   <div class="head"><div class="sec"><i></i>시작</div><h2>오늘 90분은 이렇게 흘러가요</h2>
     <p class="lead">보고 → 배우고 → 따라 만들고 → 내 것으로 키우고 → 보여 줘요</p></div>
   <div class="body">
     <div class="tl">
-      <div class="blk"><div class="tm">11:00–11:15</div><div class="nm">완성본 보기</div><div class="ds">한양 1800 시연과 만든 과정</div><div class="mn">15분</div></div>
-      <div class="blk"><div class="tm">11:15–11:35</div><div class="nm">엔진과 준비물</div><div class="ds">물리 엔진·오픈소스·스킬 고르기, 설치</div><div class="mn">20분</div></div>
-      <div class="blk"><div class="tm">11:35–11:55</div><div class="nm">입문 실습</div><div class="ds">HTML 하나로 내 월드를 만들고 링크로 공유</div><div class="mn">20분</div></div>
-      <div class="blk"><div class="tm">11:55–12:15</div><div class="nm">중급 · 내 월드</div><div class="ds">한양 1800 방식으로 키우기. 오후 모각(모여서 각자 작업)으로 이어져요</div><div class="mn">20분 +</div></div>
+      <div class="blk"><div class="tm">11:00–11:15</div><div class="nm">결과물 보기</div><div class="ds">한양 1800과 3D 홈페이지</div><div class="mn">15분</div></div>
+      <div class="blk"><div class="tm">11:15–11:35</div><div class="nm">엔진과 준비</div><div class="ds">3D 월드의 부품, 도구, 계정</div><div class="mn">20분</div></div>
+      <div class="blk"><div class="tm">11:35–11:55</div><div class="nm">입문 실습</div><div class="ds">프롬프트 두 번으로 공개까지</div><div class="mn">20분</div></div>
+      <div class="blk"><div class="tm">11:55–12:15</div><div class="nm">내 월드 키우기 (중급)</div><div class="ds">프로젝트로 키우고 Cloudflare로 공개</div><div class="mn">20분</div></div>
       <div class="blk"><div class="tm">12:15–12:30</div><div class="nm">1분 발표</div><div class="ds">링크를 띄우고 하나만 자랑하기</div><div class="mn">15분</div></div>
     </div>
-    <div class="info" style="margin-top:44px">프롬프트는 이 슬라이드 링크에서 <b>복사</b> 버튼으로 가져가요 → <b><span class="self-url">단톡방에 공유한 링크</span></b></div>
+    <div class="ok" style="margin-top:40px">입문은 다 같이, 중급은 되는 만큼. <b>오후 모각 시간에 이어서 해요.</b></div>
+    <div class="info" style="margin-top:20px">프롬프트는 이 슬라이드 링크에서 <b>복사</b> 버튼으로 가져가요 → <b><span class="self-url">단톡방에 공유한 링크</span></b></div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="오기 전에 해 오세요">
-  <div class="head"><div class="sec"><i></i>사전 준비 · 약 20분</div><h2>오기 전에 이것만 해 오세요</h2>
-    <p class="lead">행사장 와이파이로 여럿이 한꺼번에 설치하면 실습 시간이 모자라요</p></div>
-  <div class="body"><div class="grid g3">
-    <div class="card"><div class="tag">① 계정</div><h3>계정 3개 만들기</h3><p>GitHub · Vercel(GitHub로 가입)<br>Claude Pro 이상 또는 ChatGPT</p></div>
-    <div class="card"><div class="tag">② 설치</div><h3>에이전트 1개 설치</h3><p>'에이전트 설치' 장의 명령 한 줄을 터미널에 붙여 넣기</p></div>
-    <div class="card"><div class="tag">③ 세팅</div><h3>세팅은 에이전트에게</h3><p>'STEP 0-2' 프롬프트를 붙여 넣고, 도구 표가 나오면 끝</p></div>
-  </div>
-  <div class="ok" style="margin-top:36px">못 해 와도 괜찮아요. 현장에서 <b>수동 설치(백업)</b> 장을 보며 같이 해요.</div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<!-- ===== 1부 ===== -->
-<section class="slide divider" data-title="1부 · 완성본부터">
-  <svg class="jcurve" viewBox="0 0 1100 760" aria-hidden="true"><path d="M40 700 C 420 690, 640 640, 780 470 S 980 120, 1060 40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="18" stroke-linecap="round"/></svg>
-  <div class="inner"><div class="num">PART 1</div><h2>먼저, 완성본부터 봐요</h2><div class="time">한양 1800 — 도성의 보부상 · 15분</div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="한양 1800 소개">
-  <div class="head"><div class="sec"><i></i>1부 · 완성본</div><h2>1800년 한양을 걷는 오픈월드 3D 게임</h2></div>
-  <div class="body" style="display:grid;grid-template-columns:1.55fr 1fr;gap:40px">
-    <div><img class="shot" style="height:640px" src="assets/hanyang-day.webp" alt="한양 1800 낮 장면. 초가집이 늘어선 흙길 끝에 숭례문이 보이고 갓을 쓴 보부상이 서 있다"></div>
+<!-- ===== 3. 한양 1800 ===== -->
+<section class="slide" data-title="결과물 ① 한양 1800">
+  <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>결과물 ① 한양 1800 — 1800년 한양을 걷는 오픈월드</h2></div>
+  <div class="body tall" style="display:grid;grid-template-columns:1.55fr 1fr;gap:40px">
+    <div><img class="shot" style="height:680px" src="assets/hanyang-day.webp" alt="한양 1800 낮 장면. 초가집이 늘어선 흙길 끝에 숭례문이 보이고 갓을 쓴 보부상이 서 있다"></div>
     <div>
       <ul class="dots">
         <li>보부상이 되어 물건을 나르고, 말을 타고, 집 안에 들어가요</li>
         <li>설치 없이 <b>브라우저에서 바로</b> 실행돼요</li>
         <li>특정 게임을 따라 만든 게 아니라 오픈월드 장르를 참고한 <b>오리지널 작품</b>이에요</li>
       </ul>
-      <div class="card" style="margin-top:28px"><div class="tag">직접 해 보기</div><h3 style="font-size:28px;word-break:break-all">hanyang-1800.cma4278.workers.dev</h3><p>WASD 이동 · Shift 달리기 · F 말 타기 · V 둘러보기</p></div>
+      <div class="card" style="margin-top:28px"><div class="tag">직접 해 보기</div><h3 style="font-size:28px;word-break:break-all"><a href="https://hanyang-1800.cma4278.workers.dev" target="_blank" rel="noopener">한양 1800 열기</a></h3><p style="word-break:break-all">hanyang-1800.cma4278.workers.dev</p><p>WASD 이동 · Shift 달리기 · F 말 타기</p></div>
     </div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="시연 순서">
-  <div class="head"><div class="sec"><i></i>1부 · 완성본</div><h2>시연은 이 순서로 보여 드려요</h2></div>
+<!-- ===== 3-2. 한양 시연 4컷 ===== -->
+<section class="slide" data-title="한양 1800 장면">
+  <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>시연에서 이 장면들을 보여 드려요</h2></div>
   <div class="body tall"><div class="grid g4" style="margin-top:40px">
-    <div><img class="shot" style="height:300px" src="assets/hanyang-day.webp" alt="낮의 숭례문 안 거리"><div class="cap"><b>① 낮 거리</b><br>초가와 기와집 사이를 걷고 달리기</div></div>
-    <div><img class="shot" style="height:300px" src="assets/hanyang-ride.webp" alt="해 질 녘 성벽 옆에서 말을 탄 장면"><div class="cap"><b>② 말 타기</b><br>탈수록 숙련도가 올라 5단계까지</div></div>
-    <div><img class="shot" style="height:300px" src="assets/hanyang-night.webp" alt="밤 거리. 창호에 불이 켜져 있다"><div class="cap"><b>③ 밤과 통행금지</b><br>22시에 성문이 닫히고 순라군이 돌아요</div></div>
-    <div><img class="shot" style="height:300px" src="assets/hanyang-interior.webp" alt="한옥 대청 안에서 바깥 마당을 내다본 장면"><div class="cap"><b>④ 한옥 안</b><br>집·점포·주막 1,222곳에 들어가요</div></div>
+    <div><img class="shot" style="height:420px" src="assets/hanyang-day.webp" alt="낮의 숭례문 안 거리"><div class="cap"><b>① 낮 거리</b><br>초가와 기와집 사이를 걸어요</div></div>
+    <div><img class="shot" style="height:420px" src="assets/hanyang-ride.webp" alt="해 질 녘 성벽 옆에서 말을 탄 장면"><div class="cap"><b>② 말 타기</b><br>F 키로 말에 올라요</div></div>
+    <div><img class="shot" style="height:420px" src="assets/hanyang-night.webp" alt="밤 거리. 창호에 불이 켜져 있다"><div class="cap"><b>③ 밤 거리</b><br>창호에 불이 켜져요</div></div>
+    <div><img class="shot" style="height:420px" src="assets/hanyang-interior.webp" alt="한옥 대청 안에서 바깥 마당을 내다본 장면"><div class="cap"><b>④ 한옥 안</b><br>집 안에 들어가요</div></div>
   </div></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="안에 들어 있는 것">
-  <div class="head"><div class="sec"><i></i>1부 · 완성본</div><h2>HTML 파일 하나에 이만큼 들어 있어요</h2></div>
-  <div class="body"><div class="grid g4">
-    <div class="card"><h3>걷기·달리기</h3><p>관절을 실시간으로 계산하고 디딘 발은 땅에 고정</p></div>
-    <div class="card"><h3>말 타기</h3><p>이동 거리로 숙련도 5단계. 높을수록 덜 떨어져요</p></div>
-    <div class="card"><h3>가마와 소란</h3><p>교군 넷이 메는 사인교, 주먹질하면 주민이 달아나요</p></div>
-    <div class="card"><h3>실내 1,222곳</h3><p>안방·대청·부엌·매장마다 용도에 맞는 가구</p></div>
-    <div class="card"><h3>이야기 4장</h3><p>〈사라진 공납 장부〉 북촌 → 관아 → 궐문 → 주막</p></div>
-    <div class="card"><h3>낮·밤·통행금지</h3><p>밤 10시 성문 닫힘, 순라군에게 걸리면 벌금</p></div>
-    <div class="card"><h3>상황별 음악</h3><p>낮·밤·승마·추격 4곡과 효과음, 모두 코드로 합성</p></div>
-    <div class="card"><h3>저장·순위</h3><p>서버판은 진행 저장, 배달 순위, 사진 화첩</p></div>
-  </div></div>
+<!-- ===== 4. 3D 홈페이지 ===== -->
+<section class="slide" data-title="결과물 ② 3D 홈페이지">
+  <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>결과물 ② 걸어 다니는 3D 홈페이지</h2></div>
+  <div class="body tall" style="display:grid;grid-template-columns:1.4fr 1fr;gap:40px">
+    <!-- DEMO-SLOT: 스크린샷 assets/home3d.webp, 링크 주소를 넣는 자리 -->
+    <!-- 넣는 법: 아래 div 안의 글자를 지우고 <a href="데모 주소" target="_blank" rel="noopener"><img class="shot" style="height:640px" src="assets/home3d.webp" alt="3D 홈페이지 화면"></a> 로 바꿔요 -->
+    <div id="demo-slot" class="demo">시연에서 보여 드려요<small>(스크린샷과 링크가 들어갈 자리)</small></div>
+    <div>
+      <h4 style="margin:0 0 18px;font-size:28px;font-weight:800">3D 홈페이지는 이런 거예요</h4>
+      <ul class="dots">
+        <li>방문자가 공간을 걸어 다니며 둘러봐요</li>
+        <li>전시물을 누르면 설명과 실제 링크가 열려요</li>
+        <li>휴대폰에서는 화면 조이스틱으로 움직여요</li>
+        <li>3D가 어려운 사람을 위해 "일반 페이지로 보기"를 같이 둬요</li>
+      </ul>
+      <div class="info" style="margin-top:24px"><b>어울리는 곳</b> — 포트폴리오 · 작품 전시 · 브랜드 쇼룸 · 행사 안내</div>
+      <p class="links"><b>참고</b> · <a href="https://bruno-simon.com" target="_blank" rel="noopener">Bruno Simon 포트폴리오</a> · <a href="https://artsandculture.google.com" target="_blank" rel="noopener">Google Arts &amp; Culture</a>(포켓 갤러리)</p>
+    </div>
+  </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="만든 과정">
-  <div class="head"><div class="sec"><i></i>1부 · 완성본</div><h2>말로 요청하고, 기획서부터 쓰게 했어요</h2></div>
-  <div class="body">
+<!-- ===== 5. 만든 과정 ===== -->
+<section class="slide" data-title="한양 1800은 이렇게 만들었어요">
+  <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>한양 1800은 이렇게 만들었어요</h2></div>
+  <div class="body tall">
     <div class="flow">
-      <div class="st"><div class="k">1</div><div class="t">말로 요청</div><div class="s">무대·엔진·결과물 형태</div></div><div class="ar">›</div>
-      <div class="st"><div class="k">2</div><div class="t">기획서 7종</div><div class="s">spec-kit으로 PRD·계획·작업</div></div><div class="ar">›</div>
-      <div class="st"><div class="k">3</div><div class="t">리서치</div><div class="s">장르·엔진·조선 고증</div></div><div class="ar">›</div>
-      <div class="st"><div class="k">4</div><div class="t">단일 HTML 구현</div><div class="s">three.js + Rapier</div></div><div class="ar">›</div>
-      <div class="st"><div class="k">5</div><div class="t">AI 텍스처 7장</div><div class="s">기와·초가·성벽·흙길 등</div></div><div class="ar">›</div>
-      <div class="st end"><div class="k">6</div><div class="t">배포 → 개선</div><div class="s">링크로 공개, 요청 반복</div></div>
+      <div class="st"><div class="k">1</div><div class="t">말로 요청</div></div><div class="ar">›</div>
+      <div class="st"><div class="k">2</div><div class="t">기획서 먼저</div><div class="s"><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">spec-kit</a></div></div><div class="ar">›</div>
+      <div class="st"><div class="k">3</div><div class="t">구현</div><div class="s"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> + <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a></div></div><div class="ar">›</div>
+      <div class="st"><div class="k">4</div><div class="t">AI 이미지</div><div class="s">질감 6장 + 대표 그림 1장</div></div><div class="ar">›</div>
+      <div class="st end"><div class="k">5</div><div class="t">공개하고 고치기 반복</div><div class="s"><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener" style="color:#fff">Cloudflare</a>에 공개</div></div>
     </div>
-    <div class="prompt" style="margin-top:44px"><div class="lbl">실제 첫 요청 원문 (앞부분)</div>
-<pre>speckit 오픈소스 사용해서 PRD 제작해주고, 3D 구현하는 개인 학습 프로젝트를 진행할거야.
-three.js, web gpu, web gl 사용할거야. 결과물은 html 단일 파일로 만들어줘.</pre></div>
-    <p class="note" style="margin-top:18px">이후 무대(조선 한양), 이미지 모델, 관절 움직임, 서버 규칙을 차례로 추가 요청했어요.</p>
+    <h4 style="margin:36px 0 12px;font-size:28px;font-weight:800">AI 결과는 직접 돌려 봐야 해요</h4>
+    <table>
+      <thead><tr><th style="width:22%">장면</th><th style="width:46%">처음 결과</th><th>고친 방법</th></tr></thead>
+      <tbody>
+        <tr><td><b>땅에 끼는 캐릭터</b></td><td>땅 전체를 큰 충돌 상자 하나로 만들었더니 발이 파묻힘</td><td>상자를 잘게 나눠서 해결</td></tr>
+        <tr><td><b>갇힌 말</b></td><td>말 매는 자리 대부분이 집터 안</td><td>전부 길 위로 옮김</td></tr>
+      </tbody></table>
+    <div class="ok" style="margin-top:28px">만들라고 하고 끝내지 말고 <b>"직접 실행해서 확인해 줘"</b>까지 요청하세요.</div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="숫자로 보는 한양 1800">
-  <div class="head"><div class="sec"><i></i>1부 · 완성본</div><h2>숫자로 보면 이래요</h2></div>
-  <div class="body"><div class="grid g3">
-    <div class="stat"><div class="n">1,990<small>줄</small></div><div class="l">원본 소스</div><div class="d">빌드하면 HTML 파일 하나(약 1.5MB)</div></div>
-    <div class="stat"><div class="n">1,222<small>곳</small></div><div class="l">들어갈 수 있는 건물</div><div class="d">출입구 전부 충돌 검사</div></div>
-    <div class="stat"><div class="n">7<small>종</small></div><div class="l">기획 문서</div><div class="d">spec · plan · tasks · research 등</div></div>
-    <div class="stat"><div class="n">7<small>장</small></div><div class="l">AI 생성 텍스처</div><div class="d">GPT Image 2.6 Sunburst</div></div>
-    <div class="stat"><div class="n">5.9<small>ms</small></div><div class="l">한 프레임 그리는 시간</div><div class="d">WebGL2 평균 · WebGPU는 8.9ms<br>(소파 노트북 내장 그래픽)</div></div>
-    <div class="stat"><div class="n">4<small>장</small></div><div class="l">이야기</div><div class="d">끝나면 자유 배달이 이어져요</div></div>
+<!-- ===== 6. 6가지 부품 ===== -->
+<section class="slide" data-title="3D 월드의 6가지 부품">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>3D 월드는 6가지 부품으로 돼 있어요</h2></div>
+  <div class="body tall"><div class="grid g3">
+    <div class="card"><div class="tag">① 그리기</div><h3>화면에 3D를 그려요</h3><p>오늘 쓰는 것 · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></p></div>
+    <div class="card"><div class="tag">② 물리</div><h3>걷고, 부딪히고, 떨어져요</h3><p>오늘 쓰는 것 · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a></p></div>
+    <div class="card"><div class="tag">③ 모델과 질감</div><h3>건물·사람·나무의 모양</h3><p>오늘 쓰는 것 · 도형과 색으로 시작, 나중에 GLB 파일</p></div>
+    <div class="card"><div class="tag">④ 빛과 카메라</div><h3>해·그림자·시점</h3><p>오늘 쓰는 것 · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> 안에 있어요</p></div>
+    <div class="card"><div class="tag">⑤ 조작과 소리</div><h3>키보드·터치·효과음</h3><p>오늘 쓰는 것 · 브라우저 기본 기능(Web Audio)</p></div>
+    <div class="card"><div class="tag">⑥ 공개</div><h3>링크로 보여 주기</h3><p>오늘 쓰는 것 · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a>, <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a></p></div>
   </div></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="AI와 만들며 배운 것">
-  <div class="head"><div class="sec"><i></i>1부 · 완성본</div><h2>AI 결과는 직접 돌려 봐야 해요</h2>
-    <p class="lead">실제로 막혔던 세 장면</p></div>
+<!-- ===== 7. 다른 엔진 ===== -->
+<section class="slide" data-title="유니티·언리얼·고도는 언제?">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>유니티·언리얼·고도는 언제 쓰나요?</h2></div>
+  <div class="body tall"><table>
+    <thead><tr><th style="width:18%">엔진</th><th style="width:31%">어울리는 작업</th><th style="width:27%">비용</th><th>웹으로 공유</th></tr></thead>
+    <tbody>
+      <tr><td><b><a href="https://unity.com" target="_blank" rel="noopener">Unity 6</a></b></td><td>모바일 게임, VR·AR, 스토어에 올릴 게임 (C#)</td><td>개인용 무료 (연 매출·자금 20만 달러까지)</td><td>웹 내보내기 공식 지원</td></tr>
+      <tr><td><b><a href="https://www.unrealengine.com" target="_blank" rel="noopener">Unreal Engine 5</a></b></td><td>대형 게임, 실사 같은 건축·영상 시각화</td><td>무료로 시작, 게임 매출 100만 달러 초과분에 5%</td><td>웹 내보내기는 아직 실험 단계</td></tr>
+      <tr><td><b><a href="https://godotengine.org" target="_blank" rel="noopener">Godot 4</a></b></td><td>2D 게임, 인디 게임, 작은 3D</td><td>완전 무료 오픈소스 (MIT)</td><td>웹 내보내기 지원 (GDScript 프로젝트)</td></tr>
+      <tr class="pick"><td><b><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (오늘)</b></td><td>설치 없이 링크로 여는 웹 월드·3D 홈페이지</td><td>완전 무료 오픈소스 (MIT)</td><td>브라우저가 곧 실행 환경</td></tr>
+    </tbody></table>
+    <div class="info" style="margin-top:32px">오늘 목표는 <b>링크 하나로 보여 주기</b>라서 웹(<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>)으로 만들어요. 스토어에 올릴 게임이 목표면 세 엔진을 살펴보세요.</div>
+  </div>
+  <div class="foot"><span>출처: Unity · Epic Games · Godot 공식 사이트 (2026-12-03 확인)</span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 8. 물리 방식 ===== -->
+<section class="slide" data-title="물리 엔진은 하나, 방식은 내 월드에 맞게">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>물리 엔진은 하나, 방식은 내 월드에 맞게</h2>
+    <p class="lead">기본 엔진은 <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>로 정해 두고, 어떤 방식을 쓸지는 에이전트가 내 월드를 보고 골라요.</p></div>
   <div class="body"><table>
-    <thead><tr><th style="width:22%">장면</th><th style="width:39%">처음 결과</th><th>고친 방법</th></tr></thead>
+    <thead><tr><th style="width:38%">내가 만들 월드</th><th>에이전트가 고르는 물리 방식</th></tr></thead>
     <tbody>
-      <tr><td><b>땅에 끼는 캐릭터</b></td><td>땅 전체를 1,520m짜리 충돌 상자 하나로 만들었더니 발이 파묻힘</td><td>상자를 60m 이하로 나누니 해결</td></tr>
-      <tr><td><b>어색한 걸음</b></td><td>걷기 속도 2.1m/s는 다리 길이에 비해 보폭이 커서 골반이 내려앉음</td><td>실제 사람처럼 1.75m/s로 맞춤</td></tr>
-      <tr><td><b>갇힌 말</b></td><td>말 매는 자리 6곳 중 5곳이 집터 안</td><td>전부 길 위로 옮김</td></tr>
+      <tr><td><b>걸어 다니는 마을·전시관</b></td><td>캡슐 모양 캐릭터 컨트롤러 + 고정 충돌 상자</td></tr>
+      <tr><td><b>던지고 쌓고 무너뜨리기</b></td><td>강체(무게가 있는 물체)</td></tr>
+      <tr><td><b>자동차·탈것</b></td><td>차량 컨트롤러</td></tr>
+      <tr><td><b>문·다리·흔들리는 줄</b></td><td>관절(joint)</td></tr>
+      <tr><td><b>하늘 날기·우주</b></td><td>중력 조정 + 힘으로 직접 밀기</td></tr>
+      <tr><td><b>넓은 지형</b></td><td>높낮이 지형 충돌, 구역별로 나눈 충돌 상자</td></tr>
     </tbody></table>
-    <div class="ok" style="margin-top:36px">만들라고 하고 끝내지 말고 <b>"직접 실행해서 확인해 줘"</b>까지 요청하세요. 숫자로 말해 달라고 하면 더 좋아요.</div>
+    <div class="info" style="margin-top:28px">그래서 프롬프트에 이 문장을 넣어요 — <b>"기본 엔진은 <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>. 내 월드에 필요한 물리 방식은 네가 판단해 최적화하고, 고른 이유를 알려 줘."</b></div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<!-- ===== 2부 ===== -->
-<section class="slide divider" data-title="2부 · 엔진·오픈소스·스킬">
-  <svg class="jcurve" viewBox="0 0 1100 760" aria-hidden="true"><path d="M40 700 C 420 690, 640 640, 780 470 S 980 120, 1060 40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="18" stroke-linecap="round"/></svg>
-  <div class="inner"><div class="num">PART 2</div><h2>3D 월드에 필요한<br>엔진 · 오픈소스 · 스킬</h2><div class="time">부품 · 물리 · 에이전트 도구 · 준비물 · 20분</div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="3D 월드의 6가지 부품">
-  <div class="head"><div class="sec"><i></i>2부 · 엔진</div><h2>3D 월드는 6가지 부품으로 이뤄져요</h2></div>
-  <div class="body">
-    <div class="grid g3">
-      <div class="card"><div class="tag">① 무대</div><h3>장면 · 카메라 · 렌더러</h3><p>무엇을 어디서 보고 화면에 그릴지<br><b>three.js r187</b></p></div>
-      <div class="card"><div class="tag">② 빛</div><h3>햇빛 · 하늘빛 · 그림자</h3><p>빛이 없으면 아무것도 안 보여요<br><b>three.js</b></p></div>
-      <div class="card"><div class="tag">③ 물체</div><h3>도형 · 3D 모델</h3><p>상자·원기둥으로 시작, 모델은 GLB 파일<br><b>three.js · Blender · Meshy</b></p></div>
-      <div class="card"><div class="tag">④ 움직임</div><h3>매 프레임 반복 · 키 입력</h3><p>1초에 60번 위치를 바꾸고 다시 그려요<br><b>three.js 애니메이션 루프</b></p></div>
-      <div class="card"><div class="tag">⑤ 물리</div><h3>중력 · 충돌 · 점프</h3><p>벽을 못 뚫고 상자가 무너지게<br><b>직접 계산 또는 Rapier 0.21</b></p></div>
-      <div class="card"><div class="tag">⑥ 소리</div><h3>효과음 · 배경음</h3><p>파일 없이 코드로도 만들 수 있어요<br><b>Web Audio API (브라우저 내장)</b></p></div>
-    </div>
-    <div class="info" style="margin-top:28px">그리고 <b>공유</b>: 만든 파일을 Git으로 저장하고 GitHub에 올린 뒤 Vercel로 링크를 만들어요</div>
-  </div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="그리는 엔진 고르기">
-  <div class="head"><div class="sec"><i></i>2부 · 엔진</div><h2>그리는 엔진: 오늘은 three.js</h2>
-    <p class="lead">2026년 12월 2일 기준 최신 안정판 · 모두 오픈소스</p></div>
-  <div class="body"><table>
-    <thead><tr><th style="width:20%">엔진</th><th style="width:16%">최신</th><th>특징</th><th style="width:12%">난이도</th></tr></thead>
+<!-- ===== 9. 오늘 쓰는 도구 ===== -->
+<section class="slide" data-title="오늘 쓰는 도구">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>오늘 쓰는 도구</h2></div>
+  <div class="body tall"><table>
+    <thead><tr><th style="width:20%">역할</th><th style="width:36%">입문</th><th>중급</th></tr></thead>
     <tbody>
-      <tr class="pick"><td><b>three.js</b></td><td>r187</td><td>가장 널리 쓰이는 웹 3D 라이브러리. 예제·자료가 많아 AI가 잘 다뤄요. MIT</td><td><span class="chip blue">중</span></td></tr>
-      <tr><td><b>A-Frame</b></td><td>1.8.0</td><td>HTML 태그만으로 3D·VR 장면</td><td><span class="chip mint">하</span></td></tr>
-      <tr><td><b>Babylon.js</b></td><td>9.38.1</td><td>물리·에디터까지 갖춘 올인원 엔진</td><td><span class="chip blue">중</span></td></tr>
-      <tr><td><b>PlayCanvas</b></td><td>2.24.3</td><td>WebGPU 우선 엔진 + 웹 에디터(무료는 공개 프로젝트)</td><td><span class="chip blue">하~중</span></td></tr>
-      <tr><td><b>Spline</b></td><td>웹 서비스</td><td>코딩 없이 브라우저에서 디자인(오픈소스 아님). 무료는 로고 표시</td><td><span class="chip mint">하</span></td></tr>
+      <tr><td><b>그리기</b></td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> 최신 버전 (주소로 불러오기)</td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> 최신 버전 + <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> (프로젝트)</td></tr>
+      <tr><td><b>물리</b></td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> 최신 버전 (주소로 불러오기)</td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> 최신 버전 (설치)</td></tr>
+      <tr><td><b>기록</b></td><td><a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a></td><td>같아요</td></tr>
+      <tr><td><b>공개</b></td><td><a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></td><td><a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> (<a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a>)</td></tr>
+      <tr><td><b>에이전트 스킬</b></td><td>없음</td><td><a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a> (<a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a>로 설치)</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:20px">React 쓰는 사람은 react-three-fiber 9.8.2도 선택지예요.</p>
+    <div class="ok" style="margin-top:36px">설치와 로그인 확인은 전부 <b>셋팅 프롬프트 하나</b>가 해요. 터미널 명령을 외울 필요 없어요.</div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="물리·모델·소리 도구">
-  <div class="head"><div class="sec"><i></i>2부 · 엔진</div><h2>물리·모델·이미지·소리는 이걸로</h2></div>
-  <div class="body"><table>
-    <thead><tr><th style="width:15%">부품</th><th style="width:28%">도구 · 최신</th><th>쓰임</th><th style="width:20%">무료</th></tr></thead>
-    <tbody>
-      <tr class="pick"><td><b>물리</b></td><td>Rapier 0.21.0</td><td>충돌·중력·캐릭터 이동. 한양 1800도 사용</td><td><span class="chip mint">오픈소스</span></td></tr>
-      <tr><td><b>3D 모델</b></td><td>GLB 파일 · Blender 5.3</td><td>웹 3D 표준 파일. Blender로 만들고 GLB로 내보내기</td><td><span class="chip mint">오픈소스</span></td></tr>
-      <tr><td><b>AI 3D 모델</b></td><td>Meshy 7.1</td><td>글이나 그림으로 모델 생성, 무료에서도 동작 붙이기</td><td><span class="chip gold">월 다운로드 10개</span></td></tr>
-      <tr><td><b>AI 이미지</b></td><td>GPT Image 2.6 · Nano Banana 2.1</td><td>땅·벽·지붕 텍스처, 컨셉 그림</td><td><span class="chip gold">제한적</span></td></tr>
-      <tr><td><b>소리</b></td><td>Web Audio API</td><td>코드로 효과음·배경음 합성. 한양 1800 음악도 이 방식</td><td><span class="chip mint">브라우저 내장</span></td></tr>
-    </tbody></table>
-    <div class="warn" style="margin-top:24px">Meshy 무료 모델은 <b>출처 표기</b>(CC BY 4.0)가 필요해요. ElevenLabs·Suno 무료 결과물은 <b>상업용으로 못 써요</b>.</div>
-  </div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="내 월드에 맞는 물리 방식">
-  <div class="head"><div class="sec"><i></i>2부 · 물리</div><h2>만들고 싶은 월드에 따라 물리가 달라요</h2>
-    <p class="lead">프롬프트에는 "기본 물리 + 내 월드에 맞는 엔진을 골라 줘"라고 쓰면 돼요</p></div>
-  <div class="body" style="top:270px"><table style="font-size:24px">
-    <thead><tr><th style="width:24%">이런 월드라면</th><th style="width:28%">필요한 물리</th><th>추천 방식</th></tr></thead>
-    <tbody>
-      <tr><td><b>산책 · 전시 · 마을 구경</b></td><td>땅 위 걷기, 벽에 막히기</td><td>직접 계산 (높이 고정 + 상자 충돌). 가장 가벼워요</td></tr>
-      <tr class="pick"><td><b>액션 · 탐험 · 파쿠르</b></td><td>중력, 점프, 계단·경사</td><td>Rapier <b>캐릭터 컨트롤러</b></td></tr>
-      <tr><td><b>쌓기 · 볼링 · 퍼즐</b></td><td>물체끼리 부딪히고 구르기</td><td>Rapier <b>강체</b>(RigidBody)</td></tr>
-      <tr><td><b>레이싱 · 탈것</b></td><td>바퀴, 서스펜션</td><td>Rapier <b>차량 컨트롤러</b></td></tr>
-      <tr><td><b>사람 · 동물 움직임</b></td><td>관절, 넘어졌다 일어나기</td><td>Rapier <b>관절</b>(Joint) · 래그돌 — 한양 1800 방식</td></tr>
-      <tr><td><b>우주 · 물속 · 비행</b></td><td>약한 중력, 관성</td><td>Rapier 중력 값 조절 또는 직접 계산</td></tr>
-    </tbody></table>
-    <p class="note" style="margin-top:16px">다른 선택지: three.js 예제에 Rapier · Jolt · Ammo 연결 모듈이 함께 들어 있어요.</p>
-  </div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="WebGL과 WebGPU">
-  <div class="head"><div class="sec"><i></i>2부 · 엔진</div><h2>WebGL로 시작하고, WebGPU는 나중에</h2></div>
+<!-- ===== 10. 준비물 ===== -->
+<section class="slide" data-title="준비물: 계정">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ① 계정</h2>
+    <p class="lead">계정과 에이전트 하나만 있으면 나머지 설치는 셋팅 프롬프트가 해요</p></div>
   <div class="body"><div class="grid g2">
-    <div class="card hl"><div class="tag">오늘 기본</div><h3>WebGL2</h3><p>모든 최신 브라우저에서 동작해요.<br>three.js <b>WebGLRenderer</b>로 시작</p>
-      <p style="margin-top:22px"><b>소파 노트북 실측</b> (Intel 내장 그래픽)<br>한 프레임 평균 <b>5.9ms</b> · 느린 5% 8.0ms</p></div>
-    <div class="card"><div class="tag">중급</div><h3>WebGPU</h3><p>새 그래픽 기술. three.js 공식 문서는 <b>WebGPURenderer</b>를 아직 "실험 단계"로 표기. 안 되면 WebGL2로 자동 전환</p>
-      <p style="margin-top:22px"><b>같은 노트북 실측</b><br>한 프레임 평균 <b>8.9ms</b> · 느린 5% 15.8ms</p></div>
-  </div>
-  <table style="margin-top:28px;font-size:23px"><thead><tr><th>WebGPU 기본 지원</th><th>Chrome · Edge</th><th>Safari</th><th>Firefox</th></tr></thead>
-    <tbody><tr><td>버전</td><td>113 이상</td><td>26 이상</td><td>141 이상 (Windows. Intel Mac·Linux·Android 미지원)</td></tr></tbody></table>
-  </div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="AI 코딩 에이전트">
-  <div class="head"><div class="sec"><i></i>2부 · 에이전트</div><h2>어떤 에이전트든 같은 프롬프트로 돼요</h2>
-    <p class="lead">파일을 만들고 터미널 명령까지 실행하는 AI면 됩니다</p></div>
-  <div class="body" style="top:270px">
-    <table style="font-size:24px">
-      <thead><tr><th style="width:26%">에이전트</th><th style="width:36%">무료로 시작</th><th>쓰는 법</th></tr></thead>
-      <tbody>
-        <tr><td><b>Claude Code</b></td><td>불가 · Pro 이상</td><td>터미널에서 <code>claude</code>, 처음에 브라우저 로그인</td></tr>
-        <tr><td><b>Codex</b></td><td>ChatGPT 무료는 <b>데스크톱 앱</b>에서 (순차 제공)</td><td>앱에서 폴더 열기 · CLI는 <code>codex</code></td></tr>
-        <tr><td><b>Gemini CLI · Antigravity CLI</b></td><td>개인 무료 로그인 방식이 바뀌었다는 보도 <span class="chip gray">확인 필요</span></td><td>공식 안내대로 설치·로그인</td></tr>
-        <tr><td><b>OpenClaw · Hermes · Aside 등</b></td><td>도구마다 다름 · 모델 연결 필요할 수 있음</td><td>터미널 명령과 스킬(SKILL.md)을 쓰는 에이전트면 그대로 사용</td></tr>
-      </tbody></table>
-    <div class="grid g2" style="margin-top:24px">
-      <div class="ok">오늘 프롬프트는 <b>에이전트 공통</b>이에요. 쓰는 에이전트에 그대로 붙여 넣어요.</div>
-      <div class="info">에이전트가 없으면 <b>Claude.ai 아티팩트</b>에서 STEP 1·2만 따라 하고 미리보기로 확인해요.</div>
-    </div>
-  </div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="도구는 CLI 먼저">
-  <div class="head"><div class="sec"><i></i>2부 · 에이전트 도구</div><h2>도구는 CLI 먼저, 안 되면 MCP, 요령은 스킬</h2>
-    <p class="lead">CLI는 터미널 명령, MCP는 에이전트용 연결 통로, 스킬은 작업 요령을 담은 SKILL.md</p></div>
-  <div class="body" style="top:270px"><table style="font-size:23px">
-    <thead><tr><th style="width:17%">쓰는 곳</th><th style="width:22%">① CLI (먼저)</th><th style="width:31%">② MCP (CLI가 막힐 때)</th><th>③ 스킬 (요령 더하기)</th></tr></thead>
-    <tbody>
-      <tr><td><b>Git · GitHub</b></td><td><code>git</code> · <code>gh</code></td><td>GitHub MCP <span class="note">api.githubcopilot.com/mcp/</span></td><td>—</td></tr>
-      <tr><td><b>Vercel</b></td><td><code>vercel</code></td><td>Vercel MCP <span class="note">mcp.vercel.com</span> (베타)</td><td>vercel-labs/agent-skills <span class="chip blue">공식</span></td></tr>
-      <tr><td><b>3D 엔진</b></td><td><code>npm i three</code> · CDN</td><td>—</td><td>CloudAI-X/threejs-skills <span class="chip gold">커뮤니티</span></td></tr>
-      <tr><td><b>Cloudflare</b> <span class="chip gray">중급</span></td><td><code>wrangler</code></td><td>Cloudflare MCP <span class="note">mcp.cloudflare.com/mcp</span></td><td>cloudflare/skills <span class="chip blue">공식</span></td></tr>
-      <tr><td><b>기획</b> <span class="chip gray">중급</span></td><td><code>specify</code> (spec-kit)</td><td>—</td><td>설치하면 speckit 스킬이 생겨요</td></tr>
-    </tbody></table>
-    <div class="warn" style="margin-top:24px">스킬은 설치 전에 <b>내용을 읽어 보세요</b>. 커뮤니티 스킬은 검증되지 않았고, 악성 스킬이 발견된 사례도 있어요.</div>
-  </div>
-  <div class="foot"><span>출처: 각 서비스 공식 문서 · GitHub 저장소 (2026-12-03 확인)</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="오늘의 작업 흐름">
-  <div class="head"><div class="sec"><i></i>2부 · 준비물</div><h2>프롬프트 한 줄이 공개 링크가 되기까지</h2></div>
-  <div class="body">
-    <div class="flow" style="margin-top:20px">
-      <div class="st"><div class="k">말하기</div><div class="t">프롬프트</div><div class="s">슬라이드에서 복사</div></div><div class="ar">›</div>
-      <div class="st"><div class="k">만들기</div><div class="t">index.html</div><div class="s">에이전트가 파일 작성</div></div><div class="ar">›</div>
-      <div class="st"><div class="k">확인</div><div class="t">브라우저</div><div class="s">열어서 움직여 보기</div></div><div class="ar">›</div>
-      <div class="st"><div class="k">저장</div><div class="t">git commit</div><div class="s">버전 기록</div></div><div class="ar">›</div>
-      <div class="st"><div class="k">올리기</div><div class="t">GitHub push</div><div class="s">내 저장소에 보관</div></div><div class="ar">›</div>
-      <div class="st end"><div class="k">공개</div><div class="t">Vercel 배포</div><div class="s">누구나 여는 링크</div></div>
-    </div>
-    <div class="grid g3" style="margin-top:44px">
-      <div class="card"><h3>Git</h3><p>파일의 버전을 기록하는 도구. 커밋 = 저장 지점</p></div>
-      <div class="card"><h3>GitHub</h3><p>Git 기록을 인터넷에 보관하는 곳. 저장소 = 프로젝트 폴더</p></div>
-      <div class="card"><h3>Vercel</h3><p>파일을 웹사이트로 올려 주는 서비스. 무료 Hobby는 개인·비상업용</p></div>
-    </div>
-  </div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="준비물 체크리스트">
-  <div class="head"><div class="sec"><i></i>2부 · 준비물</div><h2>준비물: 계정 3개와 에이전트 1개</h2>
-    <p class="lead">나머지 프로그램은 STEP 0에서 에이전트에게 맡겨요. 오기 전에 해 오면 가장 좋아요</p></div>
-  <div class="body"><div class="grid g2">
-    <div class="card"><h3>직접 준비</h3>
-      <ul class="dots" style="margin-top:16px">
-        <li><b>GitHub</b> 계정 — github.com</li>
-        <li><b>Vercel</b> 계정 — vercel.com, GitHub로 가입</li>
-        <li><b>AI 계정</b> — Claude Pro 이상 또는 ChatGPT</li>
-        <li><b>에이전트 설치</b> — 다음 장의 명령 한 줄</li>
+    <div class="card"><div class="tag">입문 · 중급 공통</div>
+      <ul class="dots" style="margin-top:10px">
+        <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> (GitHub로 가입)</li>
+        <li>AI 계정: Claude(개인 구독은 Pro 이상) 또는 ChatGPT</li>
       </ul></div>
-    <div class="card"><h3>에이전트에게 맡기기</h3>
-      <ul class="dots" style="margin-top:16px">
-        <li><b>Git</b> — 버전 기록</li>
-        <li><b>Node.js LTS</b> (현재 v26) — npm 명령</li>
-        <li><b>GitHub CLI</b>(gh) — 저장소 만들고 올리기</li>
-        <li><b>Vercel CLI</b> — 터미널에서 배포</li>
+    <div class="card"><div class="tag">중급만</div>
+      <ul class="dots" style="margin-top:10px">
+        <li><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a></li>
       </ul></div>
   </div>
-  <div class="info" style="margin-top:28px">에이전트 설치가 막히면 <b>수동 설치(백업)</b> 장을 보고 직접 깔아요. 브라우저는 Chrome·Edge 최신을 권장해요.</div></div>
+  <div class="info" style="margin-top:32px">브라우저는 Chrome·Edge 최신을 권장해요.</div></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="에이전트 설치">
-  <div class="head"><div class="sec"><i></i>2부 · 준비물</div><h2>에이전트 설치만 직접 해요 (하나만 골라서)</h2></div>
-  <div class="body tall" style="top:200px"><div class="grid g2 top">
+<section class="slide" data-title="준비물: 에이전트 설치">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ② 에이전트 설치 (하나만)</h2>
+    <p class="lead">내 컴퓨터에 맞는 블록 하나만 복사해 터미널에 붙여 넣어요 · <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code</a> · <a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">Codex</a></p></div>
+  <div class="body"><div class="grid g2 top">
     <div class="col"><h4>Windows · PowerShell</h4>
-      <div class="prompt cmd mini"><div class="lbl">Claude Code (Pro 이상)</div><button class="copy" type="button">복사</button><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">Codex 앱 (ChatGPT 무료도 가능)</div><button class="copy" type="button">복사</button><pre>winget install --id 9PLM9XGG6VKS -s msstore</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">Codex CLI</div><button class="copy" type="button">복사</button><pre>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</pre></div>
+      <div class="prompt cmd mini"><div class="lbl">Windows · Claude Code</div><button class="copy" type="button">복사</button><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      <div class="prompt cmd mini"><div class="lbl">Windows · Codex CLI</div><button class="copy" type="button">복사</button><pre>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</pre></div>
     </div>
     <div class="col"><h4>macOS · 터미널</h4>
-      <div class="prompt cmd mini"><div class="lbl">Claude Code (Pro 이상)</div><button class="copy" type="button">복사</button><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">Codex CLI</div><button class="copy" type="button">복사</button><pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre></div>
-      <div class="card"><h3 style="font-size:26px">Codex 앱</h3><p>chatgpt.com/download 에서 받아요 (Apple Silicon)</p></div>
+      <div class="prompt cmd mini"><div class="lbl">macOS · Claude Code</div><button class="copy" type="button">복사</button><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+      <div class="prompt cmd mini"><div class="lbl">macOS · Codex CLI</div><button class="copy" type="button">복사</button><pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre></div>
     </div>
   </div>
-  <div class="info" style="margin-top:28px">설치 뒤 <b>새 터미널</b>에서 <code>claude --version</code> 또는 <code>codex --version</code>으로 확인해요. 다른 에이전트는 각 공식 안내대로 설치해요.</div></div>
+  <div class="info" style="margin-top:32px">설치 뒤 <b>새 터미널</b>에서 <code>claude --version</code> 또는 <code>codex --version</code>. 이미 쓰는 에이전트가 있으면 그대로 써도 돼요.</div></div>
   <div class="foot"><span>출처: Claude Code · Codex 공식 설치 문서 (2026-12-03 확인)</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="수동 설치 백업 · Windows">
-  <div class="head"><div class="sec"><i></i>2부 · 백업</div><h2>수동 설치 · Windows (에이전트가 못 깔 때)</h2></div>
-  <div class="body tall" style="top:200px"><div class="grid g2 top">
-    <div><div class="prompt cmd"><div class="lbl">① PowerShell에 붙여 넣기 (권한 창이 뜨면 '예')</div><button class="copy" type="button">복사</button>
-<pre><span class="c"># Git</span>
-winget install --id Git.Git -e --source winget
-<span class="c"># Node.js LTS (안 되면 nodejs.org에서 설치 파일)</span>
-winget install OpenJS.NodeJS.LTS
-<span class="c"># GitHub CLI</span>
-winget install --id GitHub.cli --source winget</pre></div>
-      <div class="warn" style="margin-top:20px"><b>② PowerShell 창을 닫고 새로 열기</b><br>그래야 방금 깐 <code>npm</code>·<code>gh</code>가 잡혀요.</div></div>
-    <div class="col">
-      <div class="prompt cmd mini"><div class="lbl">③ 새 창에서 Vercel CLI 설치</div><button class="copy" type="button">복사</button><pre>npm i -g vercel</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">④ GitHub 로그인 (GitHub.com → HTTPS → 브라우저)</div><button class="copy" type="button">복사</button><pre>gh auth login</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">⑤ Vercel 로그인</div><button class="copy" type="button">복사</button><pre>vercel login</pre></div>
-      <div class="card"><p style="margin:0">막히면 git-scm.com · nodejs.org · cli.github.com 에서 설치 파일을 받아도 같아요.</p></div>
+<!-- ===== 11. 입문 지도 ===== -->
+<section class="slide" data-title="입문 지도">
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2>입문 지도: 프롬프트 두 번이면 공개까지</h2></div>
+  <div class="body tall">
+    <div class="flow">
+      <div class="st"><div class="k">준비</div><div class="t">폴더 만들고 에이전트 열기</div></div><div class="ar">›</div>
+      <div class="st"><div class="k">①</div><div class="t">셋팅 프롬프트</div></div><div class="ar">›</div>
+      <div class="st"><div class="k">②</div><div class="t">만들고 공개 프롬프트</div></div><div class="ar">›</div>
+      <div class="st end"><div class="k">마무리</div><div class="t">확인하고 고치기</div></div>
     </div>
-  </div></div>
-  <div class="foot"><span>출처: 각 도구 공식 설치 문서 (2026-12-03 확인) · 블록마다 따로 복사</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="수동 설치 백업 · macOS">
-  <div class="head"><div class="sec"><i></i>2부 · 백업</div><h2>수동 설치 · macOS (에이전트가 못 깔 때)</h2></div>
-  <div class="body tall" style="top:200px"><div class="grid g2 top">
-    <div><div class="prompt cmd"><div class="lbl">① 터미널에 붙여 넣기</div><button class="copy" type="button">복사</button>
-<pre><span class="c"># Git (개발자 도구 설치 창이 뜨면 설치)</span>
-xcode-select --install
-<span class="c"># GitHub CLI (Homebrew가 있을 때)</span>
-brew install gh</pre></div>
-      <div class="warn" style="margin-top:20px"><b>② Node.js LTS</b>는 nodejs.org 에서 .pkg를 받아 설치하고, 터미널을 새로 열어요.</div>
-      <div class="card" style="margin-top:20px"><p style="margin:0">Homebrew가 없으면 GitHub CLI는 cli.github.com 에서 받아요.</p></div></div>
-    <div class="col">
-      <div class="prompt cmd mini"><div class="lbl">③ 새 창에서 Vercel CLI 설치</div><button class="copy" type="button">복사</button><pre>npm i -g vercel</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">④ GitHub 로그인 (GitHub.com → HTTPS → 브라우저)</div><button class="copy" type="button">복사</button><pre>gh auth login</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">⑤ Vercel 로그인</div><button class="copy" type="button">복사</button><pre>vercel login</pre></div>
-      <div class="card"><p style="margin:0">npm 권한 오류가 나면 에러 문구를 에이전트에게 그대로 붙여 넣어요.</p></div>
+    <div class="grid g2 top" style="margin-top:40px">
+      <div>
+        <div class="prompt cmd"><div class="lbl">터미널 (PowerShell · macOS 공통)</div><button class="copy" type="button">복사</button><pre>mkdir my-3d-world
+cd my-3d-world</pre></div>
+        <p class="links" style="font-size:24px">그다음 <code>claude</code> 또는 <code>codex</code>를 입력해 에이전트를 열어요. 앱을 쓰면 <b>my-3d-world</b> 폴더를 열어요.</p>
+      </div>
+      <div class="card hl"><div class="tag">결과</div>
+        <ul class="dots" style="margin-top:6px">
+          <li>index.html 파일 하나</li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a> 저장소</li>
+          <li>누구나 열 수 있는 vercel.app 주소</li>
+        </ul></div>
     </div>
-  </div></div>
-  <div class="foot"><span>출처: 각 도구 공식 설치 문서 (2026-12-03 확인) · 블록마다 따로 복사</span><span class="pg"></span></div>
-</section>
-
-<!-- ===== 3부 ===== -->
-<section class="slide divider" data-title="3부 · 입문 실습">
-  <svg class="jcurve" viewBox="0 0 1100 760" aria-hidden="true"><path d="M40 700 C 420 690, 640 640, 780 470 S 980 120, 1060 40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="18" stroke-linecap="round"/></svg>
-  <div class="inner"><div class="num">PART 3 · 입문</div><h2>말로 만들고, 링크로 공유해요</h2><div class="time">HTML 파일 하나 → GitHub → Vercel · 20분</div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="실습 지도">
-  <div class="head"><div class="sec"><i></i>3부 · 입문 실습</div><h2>20분 뒤 내 월드가 링크로 열려요</h2></div>
-  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
-    <div><table>
-      <thead><tr><th style="width:24%">단계</th><th>하는 일</th><th style="width:18%">시간</th></tr></thead>
-      <tbody>
-        <tr><td><b>STEP 0</b></td><td>폴더 열고 도구 확인 (사전 준비했으면 1분)</td><td>3분</td></tr>
-        <tr><td><b>STEP 1</b></td><td>내 3D 월드 만들기</td><td>6분</td></tr>
-        <tr><td><b>STEP 2</b></td><td>내 월드답게 키우기</td><td>4분</td></tr>
-        <tr><td><b>STEP 3</b></td><td>GitHub에 올리기</td><td>3분</td></tr>
-        <tr><td><b>STEP 4</b></td><td>Vercel로 공개</td><td>4분</td></tr>
-      </tbody></table>
-      <div class="info" style="margin-top:24px">프롬프트의 <b style="color:#7A5600;background:#FFF1C7;padding:0 6px;border-radius:6px">[노란 칸]</b>만 내 월드로 바꿔요. 명령 실행 허락을 물으면 <b>읽고 허용</b>해요.</div></div>
-    <div><img class="shot" style="height:440px" src="assets/starter-village.webp" alt="STEP 1 결과 예시. 흙길 양옆에 지붕 얹은 집과 나무가 있고 빨간 캡슐 캐릭터가 서 있다">
-      <div class="cap"><b>STEP 1 결과 예시 (마을 테마)</b> · 월드마다 모습은 달라요</div></div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="STEP 0 · 폴더와 에이전트">
-  <div class="head"><div class="sec"><i></i>3부 · 입문 실습</div><h2><span class="stepno">STEP 0-1</span>작업 폴더를 만들고 에이전트를 열어요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split">
-    <div class="col">
-      <div class="prompt cmd mini"><div class="lbl">① 터미널 (PowerShell · macOS 공통)</div><button class="copy" type="button">복사</button><pre>mkdir my-3d-world
-cd my-3d-world</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">② Claude Code를 쓰면</div><button class="copy" type="button">복사</button><pre>claude</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">② Codex CLI를 쓰면</div><button class="copy" type="button">복사</button><pre>codex</pre></div>
-    </div>
-    <div class="side">
-      <div class="card"><h4>앱으로 쓰면</h4><p style="font-size:23px">Codex 앱 등에서 <b>my-3d-world</b> 폴더를 열고 그 대화창에 붙여 넣어요.</p></div>
-      <div class="card"><h4>이렇게 되면 성공</h4><p style="font-size:23px">에이전트 입력창이 뜨고, 작업 위치가 my-3d-world로 보여요.</p></div>
-    </div>
-  </div></div>
+<!-- ===== 12-0. 입문 ① 설명 ===== -->
+<section class="slide" data-title="입문 ① 셋팅 — 설명">
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문 ①</span>셋팅 프롬프트, 이렇게 써요</h2></div>
+  <div class="body tall"><div class="grid g2">
+    <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
+      <ul class="dots" style="margin-top:6px">
+        <li>git · node · gh · vercel 버전을 확인해요</li>
+        <li>없는 도구만 설치해요 (명령을 먼저 보여 줘요)</li>
+        <li>로그인 상태를 확인하고 표로 정리해요</li>
+      </ul></div>
+    <div class="card"><div class="tag">노란 칸</div><h3>바꿀 곳이 없어요</h3><p>그대로 복사해서 붙여 넣으면 돼요.</p></div>
+    <div class="card"><div class="tag">로그인은 새 창에서</div><p style="font-size:26px;margin-top:4px">터미널을 하나 더 열어 <code>gh auth login</code>, <code>vercel login</code> → 끝나면 에이전트에게 "다 했어"</p></div>
+    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">표에 네 도구의 버전이 있고, gh와 vercel 로그인이 "됨"이에요.</p></div>
+  </div>
+  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></p></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="STEP 0 · 도구 세팅 맡기기">
-  <div class="head"><div class="sec"><i></i>3부 · 입문 실습 · 도구 git · node · gh · vercel</div><h2><span class="stepno">STEP 0-2</span>필요한 도구 설치를 에이전트에게 맡겨요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt sm"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
-<pre>3D 웹 월드를 만들고 GitHub와 Vercel로 공개할 준비를 해 줘.
-도구는 CLI를 먼저 쓰고, CLI로 안 되면 MCP나 스킬 방법을 제안해 줘.
+<!-- ===== 12. 입문 ① 셋팅 ===== -->
+<section class="slide" data-title="입문 ① 셋팅">
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문 ①</span>셋팅 — 도구 설치와 로그인을 맡겨요</h2></div>
+  <div class="body tall" style="top:192px">
+    <div class="prompt full"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
+<pre>3D 웹 월드를 만들어 GitHub와 Vercel로 공개할 준비를 해 줘.
 
 1. 내 운영체제를 확인하고 아래 도구의 버전을 확인해 줘
    git · node(LTS) · gh(GitHub CLI) · vercel(Vercel CLI)
-2. 없는 도구는 설치해 줘. 실행할 설치 명령을 먼저 보여 줘
-   Windows는 winget, macOS는 brew나 공식 설치 파일, vercel은 npm i -g vercel
+2. 없는 도구만 설치해 줘. 실행할 명령을 먼저 보여 주고 진행해
+   Windows: winget install --id Git.Git -e, OpenJS.NodeJS.LTS, GitHub.cli 도 같은 방식
+   macOS: xcode-select --install, brew install node gh (brew가 없으면 공식 설치 파일)
+   공통: npm install -g vercel
 3. 설치했는데 명령을 못 찾으면 "에이전트를 끄고 새 터미널에서 다시 실행"하라고
    알려 주고 멈춰 줘
 4. git 사용자 이름·이메일이 비어 있으면 무엇을 넣을지 나에게 물어봐 줘
-5. gh auth status, vercel whoami로 로그인을 확인해 줘
+5. gh auth status, vercel whoami 로 로그인을 확인해 줘
    로그인이 필요하면 내가 새 터미널 창에서 칠 명령만 알려 주고 기다려 줘
 6. 마지막에 표로 정리해 줘: 도구 · 버전 · 로그인 · 남은 할 일</pre></div>
+    <div class="ok" style="margin-top:20px"><b>성공 기준</b> · 표에 네 도구의 버전이 있고, gh와 vercel 로그인이 "됨"이에요.</div>
+  </div>
+  <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 13-0. 입문 ② 설명 ===== -->
+<section class="slide" data-title="입문 ② 만들고 공개 — 설명">
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문 ②</span>만들고 공개 프롬프트, 이렇게 써요</h2></div>
+  <div class="body tall"><div class="grid g2">
+    <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
+      <ul class="dots" style="margin-top:6px">
+        <li>index.html 파일 하나로 3D 월드를 만들어요</li>
+        <li>GitHub 저장소를 만들어 올려요</li>
+        <li>Vercel로 배포하고 주소가 열리는지 확인해요</li>
+      </ul></div>
+    <div class="card"><div class="tag">노란 칸 바꾸는 법</div>
+      <ul class="dots" style="margin-top:6px">
+        <li><b>[내 월드]</b> · <b>[플레이 방식]</b>을 내 것으로</li>
+        <li><b>[my-3d-world]</b>는 저장소 이름이에요</li>
+      </ul>
+      <p style="font-size:25px">예시: 우주 정거장 + 1인칭 탐험 · 공룡 섬 + 지프 운전 · 구름 위 성 + 하늘 날기</p></div>
+    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">에이전트가 배포 주소와 저장소 주소를 알려 주고, 배포 주소에서 내 월드가 열려요.</p></div>
+    <div class="warn" style="align-self:start">저장소는 <b>누구나 볼 수 있게 공개</b>돼요.</div>
+  </div>
+  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></p></div>
+  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 13. 입문 ② 만들고 공개 ===== -->
+<section class="slide" data-title="입문 ② 만들고 공개">
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문 ②</span>만들고 공개 — 노란 칸만 바꿔요</h2></div>
+  <div class="body tall" style="top:192px">
+    <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
+<pre>지금 폴더에 3D 월드를 만들고, GitHub와 Vercel로 공개까지 한 번에 해 줘.
+
+[내 월드] <span class="s">[노을 지는 바닷가 마을]</span>   [플레이 방식] <span class="s">[걸어서 탐험하며 조개 10개 줍기]</span>
+
+[만들기] index.html 파일 하나로. JS·CSS도 모두 그 안에 (다른 파일 0개)
+- 버전: npm view three version, npm view @dimforge/rapier3d-compat version 으로 최신 번호를 확인해
+  아래 주소의 "버전" 자리에 실제 숫자로 적어 줘 (확인이 안 되면 추측하지 말고 알려 줘)
+- 엔진: 반드시 three.js의 WebGLRenderer. importmap으로 jsDelivr에서 불러와 줘 (인터넷 연결됨)
+  three → https://cdn.jsdelivr.net/npm/three@버전/build/three.module.js
+  three/addons/ → https://cdn.jsdelivr.net/npm/three@버전/examples/jsm/
+- 물리: 기본 엔진은 Rapier (https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@버전/+esm)
+  내 월드에 필요한 물리 방식(이동·충돌·중력·탈것·무너지는 물체 등)은 네가 판단해 가장 가볍고 안정적으로 최적화해 줘
+- 구성: 땅·하늘·빛·그림자, 월드에 어울리는 건물·자연물 20개 이상, N 키로 낮/밤 전환
+- 조작: 플레이 방식에 맞게. 카메라가 주인공을 따라오고, 왼쪽 위에 조작법과 FPS 표시
+- 브라우저 자동화 도구는 설치하지 말고 코드를 점검해 줘
+
+[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마
+1. git init 후 커밋 (메시지: 내 3D 월드 첫 버전)
+2. gh repo create <span class="s">[my-3d-world]</span> --public --source=. --remote=origin --push
+3. vercel --prod --yes 로 배포하고, 주소가 실제로 열리는지 확인
+
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 고른 물리 방식과 이유 · 내가 브라우저에서 확인할 것</pre></div>
+  </div>
+  <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 14. 고치고 다시 배포 ===== -->
+<section class="slide" data-title="확인하고, 고치고, 다시 배포">
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2>확인하고, 고치고, 다시 배포해요</h2></div>
+  <div class="body tall" style="top:200px"><div class="split">
+    <div>
+      <div class="prompt"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[바꿀 것]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
+<pre><span class="s">[바꿀 것]</span>을 고치고 다시 배포해 줘.
+
+1. 고친 뒤 코드를 점검해 줘 (프로젝트라면 npm run build 도)
+2. git add → 커밋(바뀐 내용 한 줄) → git push
+3. 배포한 곳에 다시 올려 줘
+   Vercel은 vercel --prod --yes, Cloudflare는 npm run build 후 npx wrangler deploy
+4. 같은 주소에서 바뀐 내용이 보이는지 확인해 줘</pre></div>
+      <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a></p>
+    </div>
     <div class="side">
-      <div class="card"><h4>로그인은 새 창에서</h4><p style="font-size:23px">터미널을 하나 더 열어 <code>gh auth login</code> · <code>vercel login</code> → 끝나면 에이전트에게 "다 했어". Claude Code는 입력창에 <code>! gh auth login</code>도 돼요.</p></div>
-      <div class="card"><h4>권한 창이 뜨면</h4><p style="font-size:23px">Windows 설치 중 관리자 권한을 물으면 '예'를 눌러요.</p></div>
-      <div class="card"><h4>이렇게 되면 성공</h4><p style="font-size:23px">표에 네 도구의 버전이 있고, 로그인이 모두 "됨"이에요.</p></div>
+      <div class="card"><h4>먼저 확인</h4><p style="font-size:24px">배포 주소를 열고, 화면을 한 번 클릭한 뒤 움직여 봐요.</p></div>
+      <div class="card"><h4>[바꿀 것] 예시</h4><p style="font-size:24px">나무를 벚꽃으로 바꾸고 꽃잎이 날리게 · 밤에는 창문에 불이 켜지게 · 조개를 주우면 소리가 나게</p></div>
+      <div class="card"><h4>망가졌을 때</h4><p style="font-size:24px">"직전 커밋으로 되돌려 줘" 한마디면 돌아가요.</p></div>
     </div>
   </div></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="STEP 1 · 내 월드 만들기">
-  <div class="head"><div class="sec"><i></i>3부 · 입문 실습 · 엔진 three.js r187 · 물리 직접 계산 또는 Rapier</div><h2><span class="stepno">STEP 1</span>내가 원하는 3D 월드를 말해요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt sm"><div class="lbl">프롬프트 · [노란 칸]만 바꾸기</div><button class="copy" type="button">복사</button>
-<pre>지금 폴더에 index.html 파일 하나로 3D 월드를 만들어 줘.
-JS·CSS도 모두 index.html 안에 넣어 줘 (다른 파일 0개).
-
-[내 월드] <span class="s">[노을 지는 바닷가 마을]</span>
-[플레이 방식] <span class="s">[걸어서 탐험]</span>
-[엔진] 반드시 three.js 0.187.0의 WebGLRenderer로 (WebGL을 직접 짜지 마)
-  importmap으로 jsDelivr에서 불러와 줘 (인터넷 연결됨, 오프라인용으로 바꾸지 마)
-  three → https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js
-  three/addons/ → https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/
-[물리] 기본 3D에 필요한 물리 방식(땅 위 이동, 벽 충돌, 중력)과 함께
-  내 월드에 최적화된 물리 엔진을 같이 사용해 줘
-  가벼운 월드는 직접 계산, 부딪히는 물체가 많으면 Rapier 0.21.0
-  (https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/+esm)
-  고른 방식과 이유를 한 줄로 알려 줘
-[구성] 땅·하늘·빛·그림자, 월드에 어울리는 건물·자연물 20개 이상
-[조작] 플레이 방식에 맞게, 카메라가 주인공을 따라오게, 왼쪽 위에 조작법과 FPS
-
-브라우저 자동화 도구는 설치하지 말고, 코드를 점검한 뒤
-내가 index.html을 더블클릭해 열었을 때 볼 것을 알려 줘.</pre></div>
-    <div class="side">
-      <div class="card"><h4>노란 칸 예시</h4><p style="font-size:23px">우주 정거장 + 1인칭 · 공룡 섬 + 지프 운전 · 구름 위 성 + 하늘 날기 · 우리 회사 사무실 + 걸어서 탐험</p></div>
-      <div class="card"><h4>버전을 꼭 적는 이유</h4><p style="font-size:23px">버전을 빼면 AI가 옛 주소를 섞어 써서 화면이 안 뜰 수 있어요.</p></div>
-      <div class="card"><h4>확인하기</h4><p style="font-size:23px">index.html을 더블클릭해 열고, 화면을 한 번 클릭한 뒤 움직여 봐요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="STEP 2 · 내 월드답게">
-  <div class="head"><div class="sec"><i></i>3부 · 입문 실습 · 엔진 three.js r187</div><h2><span class="stepno">STEP 2</span>분위기·생명·할 일을 더해요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · [노란 칸]을 내 월드에 맞게</div><button class="copy" type="button">복사</button>
-<pre>index.html을 내 월드답게 키워 줘.
-
-1. 분위기: <span class="s">[노을빛 하늘과 잔잔한 파도]</span>에 맞게 색·빛·안개를 바꿔 줘
-2. 살아 있는 것: <span class="s">[갈매기 3마리와 산책하는 사람 5명]</span>이 움직이게
-3. 시간: N 키로 낮과 밤을 바꾸고, 밤에는 불빛이 켜지게
-4. 할 일: <span class="s">[조개 10개 줍기]</span>를 넣고 화면 위에 점수 표시
-
-기존 조작과 물리는 그대로 두고,
-직접 실행해 확인한 뒤 바뀐 점과 내가 확인할 것을 알려 줘.</pre></div>
-    <div class="side">
-      <div class="card"><h4>할 일 예시</h4><p style="font-size:23px">60초 금화 줍기 · 숨은 열쇠 찾기 · 배달하기 · 체크포인트 달리기</p></div>
-      <div class="card"><h4>이렇게 되면 성공</h4><p style="font-size:23px">N을 누를 때마다 하늘이 바뀌고, 목표를 이루면 점수가 올라요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="STEP 3 · GitHub에 올리기">
-  <div class="head"><div class="sec"><i></i>3부 · 입문 실습 · 도구 git · gh CLI (막히면 GitHub MCP)</div><h2><span class="stepno">STEP 3</span>커밋하고 GitHub에 올려요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
-<pre>이 폴더를 내 GitHub에 올려 줘. git과 gh CLI를 먼저 쓰고,
-CLI가 안 되면 GitHub MCP로 하는 방법을 알려 줘.
-
-1. gh auth status로 로그인을 확인해 줘
-   안 돼 있으면 내가 새 터미널 창에서 칠 명령만 알려 주고 기다려 줘
-2. git init 후 index.html을 커밋해 줘 (node_modules 같은 폴더는 .gitignore로 빼기)
-   커밋 메시지: 내 3D 월드 첫 버전
-3. 공개 저장소를 만들고 올려 줘
-   gh repo create <span class="s">my-3d-world</span> --public --source=. --remote=origin --push
-4. 만들어진 저장소 주소를 알려 줘
-
-비밀번호나 토큰은 파일과 커밋에 절대 넣지 마.</pre></div>
-    <div class="side">
-      <div class="card"><h4>이름이 겹치면</h4><p style="font-size:23px">이미 있으면 my-3d-world-2처럼 바꿔 달라고 하세요.</p></div>
-      <div class="card"><h4>이렇게 되면 성공</h4><p style="font-size:23px">github.com/내아이디/my-3d-world 에 index.html이 보여요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="STEP 4 · Vercel로 공개">
-  <div class="head"><div class="sec"><i></i>3부 · 입문 실습 · 도구 Vercel CLI (막히면 Vercel MCP)</div><h2><span class="stepno">STEP 4</span>Vercel에 배포해서 링크를 받아요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
-<pre>이 폴더를 Vercel에 배포해 줘. Vercel CLI를 먼저 써 줘.
-
-1. vercel whoami로 로그인을 확인해 줘
-   안 돼 있으면 내가 새 터미널 창에서 vercel login 하게 알려 주고 기다려 줘
-2. vercel --prod --yes 로 배포해 줘
-3. 배포된 주소를 알려 주고, 그 주소가 실제로 열리는지 확인해 줘
-
-CLI로 배포가 안 되면 두 가지 중 하나를 안내해 줘
-- Vercel MCP(https://mcp.vercel.com)로 배포 상태와 오류 로그 확인
-- 아직 배포된 적이 없으면 vercel.com/new 에서 GitHub 저장소를 가져와 배포</pre></div>
-    <div class="side">
-      <div class="card"><h4>이렇게 되면 성공</h4><p style="font-size:23px">○○○.vercel.app 주소가 나와요. 휴대폰에선 화면 확인만(조작은 PC).</p></div>
-      <div class="card"><h4>링크를 공유해요</h4><p style="font-size:23px">받은 주소를 단톡방에 올려 주세요. 발표 때 이 링크를 띄워요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
+<!-- ===== 15. 막혔을 때 ===== -->
 <section class="slide" data-title="막혔을 때">
-  <div class="head"><div class="sec"><i></i>3부 · 입문 실습</div><h2>막혔을 때는 이렇게 말해요</h2></div>
-  <div class="body" style="top:220px"><table style="font-size:24px">
-    <thead><tr><th style="width:28%">증상</th><th>에이전트에게 할 말</th></tr></thead>
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2>막혔을 때는 이렇게 말해요</h2></div>
+  <div class="body tall"><table>
+    <thead><tr><th style="width:24%">증상</th><th>에이전트에게 할 말</th></tr></thead>
     <tbody>
-      <tr><td><b>화면이 하얗거나 까매요</b></td><td>"화면에 아무것도 안 보여. 브라우저 콘솔(F12) 오류는 이거야: (오류 붙여 넣기)"</td></tr>
+      <tr><td><b>화면이 하얗거나 까매요</b></td><td>"화면에 아무것도 안 보여. 브라우저 콘솔 오류는 이거야: (오류 붙여 넣기)"</td></tr>
       <tr><td><b>캐릭터가 안 움직여요</b></td><td>"WASD가 안 먹어. 화면을 한 번 클릭한 뒤에는 키 입력이 되게 고쳐 줘"</td></tr>
       <tr><td><b>너무 느려요</b></td><td>"노트북에서 느려. 그림자 품질과 물체 수를 줄이고 FPS를 다시 확인해 줘"</td></tr>
-      <tr><td><b>벽을 뚫고 지나가요</b></td><td>"벽에 막히지 않아. 충돌을 Rapier로 바꾸거나 충돌 상자를 다시 맞춰 줘"</td></tr>
-      <tr><td><b>설치가 안 돼요</b></td><td>"설치가 막혔어. 다른 설치 방법이나 MCP·웹 화면으로 하는 방법을 알려 줘"</td></tr>
-      <tr><td><b>gh·vercel 로그인 오류</b></td><td><b>새 터미널 창</b>에서 <code>gh auth login</code> · <code>vercel login</code> 실행 후 "다 했어, 다시 해 줘"</td></tr>
-      <tr><td><b>사용 한도에 걸렸어요</b></td><td>다른 에이전트나 Claude.ai에 같은 프롬프트를 붙여 넣기</td></tr>
-    </tbody></table></div>
+      <tr><td><b>벽을 뚫고 지나가요</b></td><td>"벽에 막히지 않아. <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> 충돌 상자를 다시 맞춰 줘"</td></tr>
+      <tr><td><b>설치가 안 돼요</b></td><td>"설치가 막혔어. 오류는 이거야: (오류 붙여 넣기). 다른 설치 방법으로 해 줘"</td></tr>
+      <tr><td><b>로그인 오류</b></td><td>새 터미널 창에서 <code>gh auth login</code> · <code>vercel login</code> · <code>npx wrangler login</code> 실행 후 "다 했어, 다시 해 줘"</td></tr>
+      <tr><td><b>사용 한도에 걸렸어요</b></td><td>다른 에이전트로 같은 폴더를 열고 "이어서 해 줘"</td></tr>
+    </tbody></table>
+    <div class="info" style="margin-top:24px"><b>콘솔 여는 법</b> — Windows는 F12 또는 Ctrl+Shift+J, Mac은 ⌘+⌥+J</div>
+  </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<!-- ===== 4부 ===== -->
-<section class="slide divider" data-title="4부 · 중급 실습">
-  <svg class="jcurve" viewBox="0 0 1100 760" aria-hidden="true"><path d="M40 700 C 420 690, 640 640, 780 470 S 980 120, 1060 40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="18" stroke-linecap="round"/></svg>
-  <div class="inner"><div class="num">PART 4 · 중급</div><h2>한양 1800 방식으로<br>내 월드를 키워요</h2><div class="time">자유 실습 · 오후 모각까지 이어져요</div></div>
+<!-- ===== 16. 중급 지도 ===== -->
+<section class="slide" data-title="중급 지도">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>중급 지도: 프로젝트로 키우고 Cloudflare로 공개해요</h2></div>
+  <div class="body tall">
+      <table>
+        <thead><tr><th style="width:20%">항목</th><th style="width:34%">입문</th><th>중급</th></tr></thead>
+        <tbody>
+          <tr><td><b>구조</b></td><td>index.html 하나</td><td><a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> 프로젝트, 파일 나누기</td></tr>
+          <tr><td><b>물리</b></td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> 기본</td><td>캐릭터·강체·탈것까지 월드에 맞게</td></tr>
+          <tr><td><b>스킬</b></td><td>없음</td><td><a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">three.js</a>·<a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">Cloudflare</a> 스킬</td></tr>
+          <tr><td><b>공개</b></td><td><a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></td><td><a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a></td></tr>
+        </tbody></table>
+    <div class="grid top" style="grid-template-columns:1.5fr 1fr;gap:28px;margin-top:36px">
+      <div class="flow">
+        <div class="st"><div class="t">새 폴더</div></div><div class="ar">›</div>
+        <div class="st"><div class="t">① 셋팅 프롬프트</div></div><div class="ar">›</div>
+        <div class="st end"><div class="t">② 주제 하나 골라 만들고 공개</div></div>
+      </div>
+      <div class="prompt cmd mini"><div class="lbl">터미널</div><button class="copy" type="button">복사</button><pre>mkdir my-3d-project
+cd my-3d-project</pre></div>
+    </div>
+    <div class="warn" style="margin-top:24px"><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a> 계정이 필요해요. 입문 ① 셋팅을 안 했다면 그것부터 해요.</div>
+  </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="입문에서 중급으로">
-  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>입문에서 중급으로 가면 이게 달라져요</h2>
-    <p class="lead">다 할 필요 없어요. 필요한 것만 골라요 (Cloudflare 배포는 중급 2 다음이 편해요)</p></div>
-  <div class="body" style="top:270px"><table>
-    <thead><tr><th style="width:16%">단계</th><th style="width:34%">입문 (오늘 20분)</th><th>중급 (한양 1800 방식)</th><th style="width:12%">장</th></tr></thead>
+<!-- ===== 16-2. 주제 고르기 ===== -->
+<section class="slide" data-title="중급 주제 고르기">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>중급은 주제 하나를 골라 만들어요</h2>
+    <p class="lead">셋팅을 마친 뒤, 둘 중 하나의 프롬프트만 써요</p></div>
+  <div class="body"><div class="grid g2">
+    <div class="card hl"><div class="tag">중급 ② A</div><h3 style="font-size:40px">A. 3D 게임 월드</h3><p style="font-size:28px">한양 1800처럼 놀거리가 있는 월드</p>
+      <img class="shot" style="height:330px;margin-top:20px" src="assets/hanyang-ride.webp" alt="한양 1800에서 말을 탄 장면"></div>
+    <div class="card hl"><div class="tag">중급 ② B</div><h3 style="font-size:40px">B. 3D 홈페이지</h3><p style="font-size:28px">걸어 다니며 둘러보는 포트폴리오·전시관</p>
+      <ul class="dots" style="margin-top:24px">
+        <li>방문자가 공간을 걸어 다니며 둘러봐요</li>
+        <li>전시물을 누르면 설명과 실제 링크가 열려요</li>
+        <li>휴대폰에서는 화면 조이스틱으로 움직여요</li>
+      </ul></div>
+  </div></div>
+  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 17-0. 중급 ① 설명 ===== -->
+<section class="slide" data-title="중급 ① 셋팅 — 설명">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ①</span>셋팅 프롬프트, 이렇게 써요</h2></div>
+  <div class="body tall"><div class="grid g2">
+    <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
+      <ul class="dots" style="margin-top:6px">
+        <li><a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> 프로젝트를 만들어요</li>
+        <li><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a>를 설치해요</li>
+        <li>스킬 두 개를 요약해 보여 준 뒤 설치해요</li>
+        <li>Git을 준비하고 npm run build를 확인해요</li>
+      </ul></div>
+    <div class="card"><div class="tag">스킬이 뭐예요?</div><p style="font-size:26px;margin-top:4px">에이전트에게 작업 요령을 알려 주는 파일이에요. <a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a>는 커뮤니티가 만든 것이라 요약을 읽고 설치해요.</p></div>
+    <div class="card"><div class="tag">노란 칸</div><h3>바꿀 곳이 없어요</h3><p>새 폴더 my-3d-project에서 그대로 붙여 넣어요.</p></div>
+    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">npm run build가 성공하고, 표의 남은 할 일(예: npx wrangler login)을 새 터미널에서 끝내요.</p></div>
+  </div>
+  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a> · <a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a></p></div>
+  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 17. 중급 ① 셋팅 ===== -->
+<section class="slide" data-title="중급 ① 셋팅">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ①</span>셋팅 — 오픈소스를 한 번에 설치해요</h2></div>
+  <div class="body tall" style="top:192px">
+    <div class="prompt full"><div class="lbl">프롬프트 · 새 폴더 my-3d-project에서</div><button class="copy" type="button">복사</button>
+<pre>지금 폴더를 3D 월드 프로젝트로 준비해 줘. 필요한 오픈소스를 한 번에 설치할게.
+명령은 되묻지 않는 옵션(-y, --yes)으로 실행하고, 실행할 명령은 먼저 보여 줘.
+
+1. 프로젝트: npm init -y → npm install -D vite
+   package.json scripts 는 dev=vite, build=vite build, preview=vite preview
+   index.html 과 src/main.js 를 빈 화면이 뜨는 최소 코드로 만들어 줘
+2. 엔진: npm install three@latest @dimforge/rapier3d-compat@latest
+3. 배포 도구: npm install -D wrangler → npx wrangler whoami
+   로그인이 안 돼 있어도 멈추지 말고 계속 진행하고, 마지막 표의 남은 할 일에 적어 줘
+4. 스킬: 설치 전에 각 스킬이 하는 일을 세 줄로 요약해 보여 주고, 이 프로젝트 폴더에만 설치해 줘
+   "에이전트" 자리에는 지금 너에게 맞는 이름을 넣어 (claude-code, codex 등)
+   npx --yes skills add CloudAI-X/threejs-skills -a 에이전트 -y
+   npx --yes skills add cloudflare/skills -s wrangler -a 에이전트 -y
+   오류가 나면 보안 설정은 바꾸지 말고, 오류 내용과 내가 새 터미널에서 칠 명령을 알려 줘
+5. Git: git init, .gitignore(node_modules · dist · .env · .wrangler), gh auth status 확인
+6. npm run build 가 성공하는지 확인해 줘
+7. 마지막에 표로 정리해 줘: 항목 · 버전 · 상태 · 남은 할 일</pre></div>
+    <div class="ok" style="margin-top:20px"><b>성공 기준</b> · npm run build가 성공하고, 표의 남은 할 일(예: npx wrangler login)을 새 터미널에서 끝내요.</div>
+  </div>
+  <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a> · <a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a></span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 18-0. 중급 ② A 설명 ===== -->
+<section class="slide" data-title="중급 ② A — 설명">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ② A</span>3D 게임 월드 프롬프트, 이렇게 써요</h2></div>
+  <div class="body tall"><div class="grid g2">
+    <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
+      <ul class="dots" style="margin-top:6px">
+        <li>Vite 프로젝트에 게임 월드를 만들어요</li>
+        <li>목표와 점수, 소리, 낮/밤을 넣어요</li>
+        <li>Cloudflare에 배포하고 GitHub에 올려요</li>
+      </ul></div>
+    <div class="card"><div class="tag">노란 칸 바꾸는 법</div>
+      <ul class="dots" style="margin-top:6px">
+        <li><b>[내 월드]</b> · <b>[플레이 방식]</b>을 내 것으로</li>
+        <li><b>[my-3d-world]</b>는 프로젝트 이름이에요. 두 곳을 같은 이름으로 바꿔요</li>
+      </ul></div>
+    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">workers.dev 주소가 열리고, 에이전트가 저장소 주소 · 고른 물리 방식 표 · FPS를 알려 줘요.</p></div>
+    <div class="card"><div class="tag">파일이 있으면</div><p style="font-size:26px;margin-top:4px">models · textures 폴더에 넣어 두면 써요. 없으면 도형과 색으로 만들어요.</p></div>
+  </div>
+  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers(정적 파일)</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a></p></div>
+  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 18. 중급 ② A ===== -->
+<section class="slide" data-title="중급 ② A. 3D 게임 월드">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ② A</span>3D 게임 월드</h2></div>
+  <div class="body tall" style="top:192px">
+    <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
+<pre>이 프로젝트에 3D 게임 월드를 만들고 Cloudflare로 공개까지 해 줘.
+
+[내 월드] <span class="s">[안개 낀 숲속 캠핑장]</span>   [플레이 방식] <span class="s">[지프를 몰고 깃발 5개 찾기]</span>
+
+[만들기] 설치된 Vite + three.js (WebGLRenderer) 그대로. src를 world · player · physics · ui 로 나눠 줘
+- 물리: 기본 엔진은 Rapier (await RAPIER.init(), 고정 시간 간격으로 계산)
+  주인공은 캐릭터 컨트롤러, 움직이는 물체는 강체로.
+  탈것·관절·무너지는 물체·넓은 지형처럼 내 월드에 필요한 방식과 보조 도구는
+  네가 골라 최적화하고, 고른 이유를 알려 줘
+- 월드: 땅·하늘·빛·그림자, 어울리는 건물·자연물, 낮/밤 전환, 돌아다니는 캐릭터 3명 이상
+- 놀거리: 목표와 점수. 진행 상황은 localStorage에 저장
+- 소리: 파일 없이 Web Audio로 합성 (화면을 처음 클릭한 뒤부터 재생)
+- models · textures 폴더에 파일이 있으면 쓰고, 없으면 도형과 색으로 만들어 줘. 사이트 아이콘(favicon)도 넣어 줘
+- 기능 하나를 끝낼 때마다 npm run build 확인 후 커밋
+
+[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마
+1. wrangler.jsonc: name <span class="s">[my-3d-world]</span> · compatibility_date 오늘 날짜 · assets.directory ./dist
+2. npm run build → npx wrangler deploy → workers.dev 주소가 열리는지 확인
+   내 입력이 필요하면 새 터미널에서 칠 명령만 알려 주고 기다려 줘
+3. gh repo create <span class="s">[my-3d-world]</span> --public --source=. --remote=origin --push
+
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 고른 물리 방식 표 · FPS · 내가 확인할 것</pre></div>
+  </div>
+  <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers(정적 파일)</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a></span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 19-0. 중급 ② B 설명 ===== -->
+<section class="slide" data-title="중급 ② B — 설명">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ② B</span>3D 홈페이지 프롬프트, 이렇게 써요</h2></div>
+  <div class="body tall"><div class="grid g2">
+    <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
+      <ul class="dots" style="margin-top:6px">
+        <li>걸어 다니며 둘러보는 3D 홈페이지를 만들어요</li>
+        <li>PC는 WASD + 마우스, 휴대폰은 조이스틱</li>
+        <li>"일반 페이지로 보기"도 같이 만들어요</li>
+        <li>Cloudflare에 배포하고 GitHub에 올려요</li>
+      </ul></div>
+    <div class="card"><div class="tag">노란 칸 바꾸는 법</div>
+      <ul class="dots" style="margin-top:6px">
+        <li><b>[누구의 홈페이지]</b> · <b>[공간]</b> · <b>[전시할 것]</b>을 내 것으로</li>
+        <li><b>[my-3d-home]</b>은 프로젝트 이름이에요. 두 곳을 같은 이름으로 바꿔요</li>
+      </ul></div>
+    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">workers.dev 주소가 열리고, 에이전트가 저장소 주소와 휴대폰에서 확인할 것을 알려 줘요.</p></div>
+    <div class="card"><div class="tag">글과 그림 고치기</div><p style="font-size:26px;margin-top:4px">글·그림·링크는 src/content.js 한 파일에서 고쳐요.</p></div>
+  </div>
+  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers(정적 파일)</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a></p></div>
+  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 19. 중급 ② B ===== -->
+<section class="slide" data-title="중급 ② B. 3D 홈페이지">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ② B</span>3D 홈페이지</h2></div>
+  <div class="body tall" style="top:192px">
+    <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
+<pre>이 프로젝트에 걸어 다니며 둘러보는 3D 홈페이지를 만들고 Cloudflare로 공개까지 해 줘.
+
+[누구의 홈페이지] <span class="s">[일러스트 작가 김노닥]</span>   [공간] <span class="s">[햇살 드는 2층 갤러리]</span>
+[전시할 것] <span class="s">[작품 6점 · 소개 영상 1개 · 자기소개 · 연락 폼]</span>
+
+[만들기] 설치된 Vite + three.js (WebGLRenderer) 그대로. 글·그림·링크는 src/content.js 한 파일에서 고치게 해 줘
+- 물리: 기본 엔진은 Rapier. 방문자는 캡슐 캐릭터 컨트롤러, 벽·가구는 단순한 상자 충돌.
+  경사·계단·문처럼 내 공간에 필요한 방식은 네가 골라 최적화하고, 고른 이유를 알려 줘
+- 조작: PC는 WASD + 마우스 (화면을 클릭하면 시점 이동, Esc로 해제)
+  휴대폰은 왼쪽 가상 조이스틱 + 오른쪽 드래그로 시점 이동
+- 전시물: 가까이 가서 클릭·탭하면 제목 · 설명 · 실제 링크가 있는 HTML 패널이 열려
+- 영상은 눌렀을 때만 재생. 연락 폼은 라벨이 있는 HTML 폼 (전송은 예시 화면까지만)
+- 누구나 보게: 위쪽에 HTML 메뉴, 3D 없이 같은 내용을 보는 "일반 페이지로 보기"
+- 가볍게: 메뉴와 일반 페이지를 먼저 띄우고 3D·물리 코드는 그 뒤에 따로 불러와. 픽셀 비율 최대 2, 가벼운 그림자와 질감
+- models 폴더에 GLB 파일이 있으면 쓰고, 없으면 도형과 색으로 만들어 줘. 사이트 아이콘(favicon)도 넣어 줘
+
+[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마
+1. wrangler.jsonc: name <span class="s">[my-3d-home]</span> · compatibility_date 오늘 날짜 · assets.directory ./dist
+2. npm run build → npx wrangler deploy → workers.dev 주소가 열리는지 확인
+   내 입력이 필요하면 새 터미널에서 칠 명령만 알려 주고 기다려 줘
+3. gh repo create <span class="s">[my-3d-home]</span> --public --source=. --remote=origin --push
+
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 고른 물리 방식과 이유 · 휴대폰에서 확인할 것</pre></div>
+  </div>
+  <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers(정적 파일)</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a></span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 20. 더 키우기 ===== -->
+<section class="slide" data-title="더 키우기">
+  <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>더 키우고 싶을 때, 한 줄씩 요청해요</h2></div>
+  <div class="body tall"><table>
+    <thead><tr><th style="width:19%">하고 싶은 것</th><th>에이전트에게 할 말</th><th style="width:24%">쓰는 것</th></tr></thead>
     <tbody>
-      <tr><td><b>기획</b></td><td>말로 바로 요청</td><td>spec-kit으로 기획서 → 계획 → 작업 목록</td><td>중급 1</td></tr>
-      <tr><td><b>구조</b></td><td>index.html 하나</td><td>Vite 프로젝트, 파일 나누기, npm 패키지</td><td>중급 2</td></tr>
-      <tr><td><b>물리</b></td><td>직접 계산 또는 Rapier(CDN)</td><td>Rapier 캐릭터·강체·관절, 성능 조정</td><td>중급 3</td></tr>
-      <tr><td><b>에셋</b></td><td>도형과 색</td><td>GLB 모델 · AI 텍스처 · Web Audio 소리</td><td>중급 4·5</td></tr>
-      <tr><td><b>그리기</b></td><td>WebGL2</td><td>WebGPU 전환과 성능 비교</td><td>중급 6</td></tr>
-      <tr><td><b>배포</b></td><td>GitHub + Vercel</td><td>Cloudflare Workers (+ 저장용 D1·R2)</td><td>중급 7</td></tr>
-    </tbody></table></div>
+      <tr><td><b>진짜 3D 모델 넣기</b></td><td>"저작권 걱정이 적은 CC0 GLB 모델을 골라 models 폴더에 넣고 배치해 줘. 출처와 라이선스를 표로 정리해 줘"</td><td><a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> · <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a></td></tr>
+      <tr><td><b>모델 가볍게</b></td><td>"glTF Transform CLI로 models 폴더의 GLB를 압축해 줘. 전후 용량을 알려 줘"</td><td><a href="https://gltf-transform.dev" target="_blank" rel="noopener">glTF Transform</a></td></tr>
+      <tr><td><b>내 아바타</b></td><td>"VRoid Studio로 만든 VRM 아바타를 three-vrm으로 불러와 주인공으로 써 줘"</td><td><a href="https://vroid.com/en/studio" target="_blank" rel="noopener">VRoid Studio</a> · <a href="https://github.com/pixiv/three-vrm" target="_blank" rel="noopener">three-vrm</a></td></tr>
+      <tr><td><b>여럿이 같이 접속</b></td><td>"방문자끼리 서로 보이게 실시간 접속을 붙여 줘. 무료 한도도 알려 줘"</td><td><a href="https://www.partykit.io" target="_blank" rel="noopener">PartyKit</a> · <a href="https://developers.cloudflare.com/durable-objects/" target="_blank" rel="noopener">Durable Objects</a></td></tr>
+      <tr><td><b>더 좋은 그래픽</b></td><td>"WebGPU 렌더러로 바꿔 보고, 안 되는 브라우저는 WebGL로 돌아가게 해 줘. FPS를 비교해 줘"</td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></td></tr>
+      <tr><td><b>큰 작업은 기획부터</b></td><td>"spec-kit으로 기획서 → 계획 → 작업 목록부터 만들어 줘"</td><td><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">spec-kit</a></td></tr>
+    </tbody></table>
+    <div class="ok" style="margin-top:24px">한 번에 하나씩 요청하고, 끝날 때마다 <b>"다시 배포해 줘"</b>.</div>
+  </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="중급 0 · 스킬과 MCP 붙이기">
-  <div class="head"><div class="sec"><i></i>4부 · 중급 0 · 선택</div><h2>에이전트에 스킬과 MCP를 붙여요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt sm"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
-<pre>3D 월드 작업에 쓸 스킬과 MCP를 내 에이전트에 붙여 줘.
-CLI로 되는 일은 계속 CLI로 하고, 아래는 보조로만 써.
-
-[스킬] npx skills add 로 설치해 줘
-  설치 전에 각 SKILL.md가 무엇을 하는지 세 줄로 요약해 보여 주고 허락을 받아 줘
-  - vercel-labs/agent-skills 의 deploy-to-vercel
-  - CloudAI-X/threejs-skills (커뮤니티 스킬)
-  - cloudflare/skills (Cloudflare로 배포할 때만)
-[MCP] 내 에이전트의 MCP 추가 방식으로 연결해 줘. 로그인은 내가 할게
-  토큰이 필요하면 최소 권한 발급법만 알려 주고, 토큰은 파일·커밋에 넣지 마
-  - GitHub      https://api.githubcopilot.com/mcp/
-  - Vercel      https://mcp.vercel.com
-  - Cloudflare  https://mcp.cloudflare.com/mcp (중급 7에서)
-
-다 되면 붙은 것과 안 붙은 것을 표로 알려 줘.</pre></div>
-    <div class="side">
-      <div class="card"><h4>스킬 설치 도구</h4><p style="font-size:23px"><code>npx skills</code>는 Claude Code·Codex 등 여러 에이전트에 같은 스킬을 설치해 줘요.</p></div>
-      <div class="card"><h4>먼저 읽기</h4><p style="font-size:23px">스킬은 에이전트에게 명령을 주는 파일이에요. 출처를 보고 설치해요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>출처: vercel-labs/skills · GitHub · Vercel · Cloudflare MCP 공식 문서 (2026-12-03 확인)</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="중급 1 · 기획부터">
-  <div class="head"><div class="sec"><i></i>4부 · 중급 1 · 도구 spec-kit (specify CLI)</div><h2>AI가 인터뷰하고 기획서부터 쓰게 해요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · 새 폴더에서 시작하기 좋아요</div><button class="copy" type="button">복사</button>
-<pre>나만의 3D 월드를 spec-kit으로 기획부터 같이 만들자.
-
-1. uv가 없으면 설치하고, uv tool install specify-cli 로 spec-kit을 설치해 줘
-2. specify init --here --integration <span class="s">[claude · codex · gemini · agy · hermes 중 내 것, 없으면 generic]</span>
-3. 나에게 질문 5개(무대·주인공·할 일·분위기·조작)를 하고
-   답을 바탕으로 기획서 → 계획 → 작업 목록 순서로 만들어 줘
-4. 엔진은 three.js 0.187.0, 물리는 내 월드에 맞게 골라 이유를 적어 줘
-5. 작업을 하나 끝낼 때마다 직접 실행해 확인하고 커밋해 줘</pre></div>
-    <div class="side">
-      <div class="card"><h4>한양 1800도 이렇게</h4><p style="font-size:23px">spec-kit으로 기획 문서 7종을 먼저 쓰고 만들었어요.</p></div>
-      <div class="card"><h4>설치되는 것</h4><p style="font-size:23px">speckit-specify · plan · tasks · implement 같은 스킬이 생겨요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>출처: github.com/github/spec-kit 공식 문서 · 최신 v1.4.7 (2026-12-03 확인)</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="중급 2 · 프로젝트로 키우기">
-  <div class="head"><div class="sec"><i></i>4부 · 중급 2 · 도구 Vite · npm</div><h2>파일 하나를 프로젝트 구조로 키워요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
-<pre>index.html 하나로 만든 월드를 Vite 프로젝트로 키워 줘. 지금 폴더에서 그대로.
-
-[도구] npm init -y, npm i -D vite
-  package.json scripts에 dev · build · preview (vite) 추가
-[엔진] npm i three@0.187.0 @dimforge/rapier3d-compat@0.21.0
-  importmap 대신 npm 패키지를 import 하게 바꿔 줘
-[구조] src 아래를 world(장면) · player(주인공) · physics(물리) · ui로 나눠 줘
-[유지] 지금 월드의 모습과 조작은 그대로
-[확인] npm run dev는 백그라운드로 띄우고 주소만 알려 줘
-  npm run build로 dist를 만들어 줘
-[저장] .gitignore에 node_modules와 dist를 넣고 커밋해 줘</pre></div>
-    <div class="side">
-      <div class="card"><h4>왜 나눠요?</h4><p style="font-size:23px">기능이 늘면 한 파일에서 AI도 사람도 길을 잃어요.</p></div>
-      <div class="card"><h4>한양 1800은</h4><p style="font-size:23px">원본은 1,990줄이고, 빌드해서 HTML 하나로 묶었어요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="중급 3 · 물리 엔진">
-  <div class="head"><div class="sec"><i></i>4부 · 중급 3 · 엔진 Rapier 0.21.0</div><h2>기본 물리 + 내 월드에 맞는 물리 엔진</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt sm"><div class="lbl">프롬프트 · [노란 칸]에 지금 내 월드 설명</div><button class="copy" type="button">복사</button>
-<pre>내 월드에 물리 엔진을 제대로 넣어 줘.
-
-[내 월드] <span class="s">[바닷가 마을 + 조개 줍기 + 작은 배 타기]</span>
-기본 3D 구현에 필요한 물리 방식(중력, 땅·벽 충돌, 경사·계단, 점프)과 함께
-내 월드에 최적화된 물리 엔진을 같이 사용해 줘.
-- 기본: Rapier 0.21.0 (@dimforge/rapier3d-compat), await RAPIER.init() 후 시작
-- 캐릭터는 KinematicCharacterController, 움직이는 물체는 RigidBody
-- 탈것이 있으면 차량 컨트롤러, 사람·동물이 넘어지면 관절(Joint)을 검토
-- 성능: 큰 땅은 60m 이하 조각으로 나누고, 안 움직이는 물체는 고정 충돌체로
-- 물리는 고정 간격으로 돌려 프레임이 느려도 튀지 않게
-
-고른 방식과 이유를 표로 보여 주고,
-직접 실행해 벽에 막히는지와 FPS를 숫자로 알려 줘.</pre></div>
-    <div class="side">
-      <div class="card"><h4>60m가 나온 이유</h4><p style="font-size:23px">한양 1800에서 1,520m짜리 땅 하나에 캐릭터가 파묻혔어요. 나누니 해결됐어요.</p></div>
-      <div class="card"><h4>한양 1800은</h4><p style="font-size:23px">같은 Rapier로 관절과 넘어졌다 일어나는 동작까지 만들었어요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="중급 4 · 모델과 질감">
-  <div class="head"><div class="sec"><i></i>4부 · 중급 4 · 엔진 GLTFLoader · TextureLoader</div><h2>3D 모델과 AI 질감을 입혀요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · models · textures 폴더에 파일을 넣은 뒤</div><button class="copy" type="button">복사</button>
-<pre>내 월드에 3D 모델과 질감을 입혀 줘.
-
-[모델] models 폴더의 .glb 파일을 GLTFLoader로 불러와 줘
-  크기는 월드에 맞게 자동 조정, 그림자 켜기, 동작이 있으면 AnimationMixer로 재생
-[질감] textures 폴더의 이미지를 TextureLoader로 땅·벽·지붕에 입혀 줘
-  RepeatWrapping으로 반복하고, 색 공간은 SRGBColorSpace
-[없을 때] 파일이 없으면 지금 도형과 색을 그대로 써 줘
-[출처] 출처 표기가 필요한 모델(Meshy 무료 등)은 화면 구석에 표시
-[확인] 로컬 서버(npm run dev 또는 npx serve .)로 열어서 확인</pre></div>
-    <div class="side">
-      <div class="card"><h4>모델 구하기</h4><p style="font-size:23px"><b>Meshy</b>에 글로 설명해 만들거나 <b>Blender</b>에서 GLB로 내보내요.</p></div>
-      <div class="card"><h4>질감 만드는 말</h4><p style="font-size:23px">"이음매 없는 기와지붕 텍스처, 정사각형, 균일 조명, 그림자·글자 없음"</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="중급 5 · 소리">
-  <div class="head"><div class="sec"><i></i>4부 · 중급 5 · 엔진 Web Audio API</div><h2>음원 파일 없이 소리를 만들어요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
-<pre>소리를 넣어 줘. 음원 파일 없이 Web Audio API로 직접 합성해 줘.
-
-- 걸을 때 발소리, 점프할 때 짧은 효과음
-- 배경음은 <span class="s">[낮엔 파도와 갈매기, 밤엔 풀벌레]</span> 느낌으로
-- 처음 화면을 클릭할 때 소리가 켜지게 해 줘
-  (브라우저는 클릭 전에는 소리를 막아요)
-- M 키로 음소거를 켜고 끌 수 있게
-- 전체 음량은 작게 시작해 줘</pre></div>
-    <div class="side">
-      <div class="card"><h4>이렇게 되면 성공</h4><p style="font-size:23px">걸을 때 발소리가 나고, 밤이 되면 배경음이 바뀌어요.</p></div>
-      <div class="card"><h4>저작권 걱정 없음</h4><p style="font-size:23px">코드로 만든 소리라 음원 사용 허락이 필요 없어요. 한양 1800 음악 4곡도 이 방식이에요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="중급 6 · WebGPU">
-  <div class="head"><div class="sec"><i></i>4부 · 중급 6 · 엔진 three.js WebGPURenderer</div><h2>렌더러를 WebGPU로 바꿔 봐요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
-<pre>렌더러를 WebGPU로 바꿔 줘.
-
-[엔진] three.js 0.187.0 WebGPURenderer
-- three/webgpu(build/three.webgpu.js)와 three/tsl(build/three.tsl.js)을
-  지금과 같은 버전으로 불러와 줘
-- await renderer.init() 후에 그리기를 시작해 줘
-- WebGPU가 안 되는 브라우저는 WebGL2로 자동 전환되게
-- 화면에 지금 쓰는 방식(WebGPU 또는 WebGL2)과 FPS를 표시해 줘
-- 바꾸기 전후 FPS를 같은 장면에서 재서 표로 알려 줘</pre></div>
-    <div class="side">
-      <div class="card"><h4>알고 쓰기</h4><p style="font-size:23px">three.js 공식 문서는 WebGPURenderer를 아직 <b>실험 단계</b>로 표기해요.</p></div>
-      <div class="card"><h4>무조건 빠르진 않아요</h4><p style="font-size:23px">소파 노트북에선 WebGL2가 5.9ms, WebGPU가 8.9ms였어요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="중급 7 · Cloudflare 배포">
-  <div class="head"><div class="sec"><i></i>4부 · 중급 7 · 도구 wrangler CLI (막히면 Cloudflare MCP)</div><h2>Cloudflare Workers로 서버까지 올려요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt sm"><div class="lbl">프롬프트 · Cloudflare 계정이 있을 때</div><button class="copy" type="button">복사</button>
-<pre>이 프로젝트를 Cloudflare Workers에 배포해 줘.
-wrangler CLI를 먼저 쓰고, 안 되면 Cloudflare MCP로 하는 방법을 알려 줘.
-
-1. npx wrangler whoami 로 로그인을 확인해 줘
-   안 돼 있으면 내가 새 터미널 창에서 npx wrangler login 하게 알려 주고 기다려 줘
-2. 올릴 폴더: dist가 있으면 dist, 없으면 index.html만 복사한 public 폴더
-3. wrangler.jsonc를 먼저 만들어 줘
-   name: <span class="s">my-3d-world</span> · compatibility_date: 오늘 날짜 · assets.directory: 2번 폴더
-4. npx wrangler deploy 로 배포하고, workers.dev 주소가 열리는지 확인해 줘
-5. wrangler.jsonc를 커밋해 줘
-6. 저장·순위가 필요하면 D1(데이터베이스)·R2(파일 저장)는 제안만 하고,
-   만들기 전에 나에게 물어봐 줘
-7. 무료 한도와 예산 알림 설정 방법을 알려 줘</pre></div>
-    <div class="side">
-      <div class="card"><h4>한양 1800은</h4><p style="font-size:23px">Workers + R2(사진) + Hyperdrive·Neon(데이터베이스)으로 저장·순위를 만들었어요.</p></div>
-      <div class="card"><h4>비용 먼저</h4><p style="font-size:23px">예산 알림을 걸어 두고, 안 쓰는 서버는 내려요. 소파는 $1 알림을 걸었어요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>출처: Cloudflare Workers Static Assets · MCP 공식 문서 (2026-12-03 확인)</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="고친 뒤 다시 배포">
-  <div class="head"><div class="sec"><i></i>4부 · 매번</div><h2>고칠 때마다 저장하고 다시 배포해요</h2></div>
-  <div class="body tall" style="top:200px"><div class="split wide">
-    <div class="prompt"><div class="lbl">프롬프트 · 기능을 하나 끝낼 때마다</div><button class="copy" type="button">복사</button>
-<pre>방금 고친 내용을 저장하고 다시 배포해 줘.
-
-1. 바뀐 파일을 git add 하고 커밋해 줘
-   커밋 메시지는 바뀐 내용을 한 줄로 요약해서
-2. git push 로 GitHub에 올려 줘
-3. 지금 쓰는 곳에 다시 배포해 줘
-   Vercel이면 vercel --prod --yes, Cloudflare면 빌드 후 npx wrangler deploy
-   Vite로 바꿨다면 Vercel 설정이 Framework=Vite, Output=dist인지 확인해 줘
-4. 같은 주소에서 바뀐 내용이 보이는지 확인해 줘</pre></div>
-    <div class="side">
-      <div class="card"><h4>커밋이 좋은 이유</h4><p style="font-size:23px">망가지면 "직전 커밋으로 되돌려 줘" 한마디로 돌아갈 수 있어요.</p></div>
-      <div class="card"><h4>자동 배포로 바꾸기</h4><p style="font-size:23px">이미 CLI로 배포했다면 <code>vercel git connect</code>로 GitHub 저장소를 연결해요. 그 뒤로는 push만 하면 배포돼요.</p></div>
-    </div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<!-- ===== 5부 ===== -->
+<!-- ===== 21. 1분 발표 ===== -->
 <section class="slide" data-title="1분 발표">
-  <div class="head"><div class="sec"><i></i>5부 · 발표 · 15분</div><h2>1분 발표: 링크 띄우고 하나만 자랑해요</h2></div>
+  <div class="head"><div class="sec"><i></i>5부 · 발표</div><h2>1분 발표: 링크 띄우고 하나만 자랑해요</h2></div>
   <div class="body"><div class="grid g3">
     <div class="stat"><div class="n">1</div><div class="l">링크 띄우기</div><div class="d">내 공개 주소(vercel.app · workers.dev)를 화면에 열어요</div></div>
     <div class="stat"><div class="n">2</div><div class="l">하나만 자랑</div><div class="d">제일 마음에 드는 장면이나 기능 하나</div></div>
@@ -946,53 +774,27 @@ wrangler CLI를 먼저 쓰고, 안 되면 Cloudflare MCP로 하는 방법을 알
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
+<!-- ===== 22. 정리 ===== -->
 <section class="slide" data-title="정리와 주의할 점">
-  <div class="head"><div class="sec"><i></i>정리</div><h2>오늘 쓴 것, 그리고 주의할 점</h2></div>
-  <div class="body"><div class="grid g2">
-    <div class="card"><h3>엔진 · 오픈소스 · 도구</h3>
+  <div class="head"><div class="sec"><i></i>정리</div><h2>정리, 그리고 주의할 점</h2></div>
+  <div class="body tall"><div class="grid g2">
+    <div class="card"><h3>오늘 한 것</h3>
       <ul class="dots" style="margin-top:16px">
-        <li>그리기 <b>three.js r187</b> (WebGL → WebGPU)</li>
-        <li>물리 <b>직접 계산 → Rapier 0.21</b> · 모델 <b>GLB</b> · 소리 <b>Web Audio</b></li>
-        <li>만들기 <b>어떤 에이전트든</b> 같은 프롬프트</li>
-        <li>도구 <b>CLI 먼저 → MCP → 스킬</b></li>
-        <li>공유 <b>GitHub · Vercel</b> → 중급은 <b>Cloudflare</b></li>
+        <li>그리기 <b><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></b> · 물리 <b><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a></b>(방식은 월드에 맞게)</li>
+        <li>입문: HTML 하나 → <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> → <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></li>
+        <li>중급: 프로젝트 → <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a></li>
+        <li>프롬프트는 셋팅 하나, 만들고 공개 하나</li>
       </ul></div>
     <div class="card"><h3>주의할 점</h3>
       <ul class="dots" style="margin-top:16px">
-        <li>AI 무료 한도는 횟수가 공개되지 않아요</li>
-        <li>Vercel 무료(Hobby)는 개인·비상업용이에요</li>
         <li>공개 저장소에 비밀번호·키를 넣지 마세요</li>
+        <li><a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> 무료(Hobby)는 개인·비상업용이에요</li>
+        <li><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a>는 예산 알림을 걸어 두고, 안 쓰는 건 내려요</li>
         <li>스킬은 설치 전에 내용을 읽어요</li>
         <li>AI 결과는 직접 실행해서 확인해요</li>
       </ul></div>
-  </div></div>
-  <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
-</section>
-
-<section class="slide" data-title="출처">
-  <div class="head"><div class="sec"><i></i>출처</div><h2>버전과 요금은 공식 자료에서 확인했어요</h2>
-    <p class="lead">조사일 2026년 12월 2~3일. 요금과 모델 이름은 자주 바뀌어요</p></div>
-  <div class="body"><div class="grid g2" style="font-size:21px;line-height:1.6">
-    <div>
-      <b>엔진 · 오픈소스</b><br>
-      three.js 릴리스·설치 문서 — github.com/mrdoob/three.js · threejs.org/manual<br>
-      Rapier — npmjs.com/package/@dimforge/rapier3d-compat<br>
-      Babylon.js · PlayCanvas · A-Frame — 각 GitHub 릴리스<br>
-      Blender — download.blender.org/release · Meshy — meshy.ai/pricing<br>
-      WebGPU 지원 — MDN browser-compat-data<br>
-      spec-kit — github.com/github/spec-kit<br>
-      실측값 — 소파 노트북, 한양 1800 공개판 (2026-12-02)
-    </div>
-    <div>
-      <b>에이전트 · CLI · MCP · 스킬</b><br>
-      Claude Code — code.claude.com/docs · Codex — learn.chatgpt.com/docs<br>
-      GitHub CLI·MCP — cli.github.com · docs.github.com (GitHub MCP)<br>
-      Vercel CLI·MCP·Hobby — vercel.com/docs<br>
-      Cloudflare Workers·MCP — developers.cloudflare.com<br>
-      스킬 — github.com/vercel-labs/skills · vercel-labs/agent-skills · cloudflare/skills · CloudAI-X/threejs-skills<br>
-      Gemini CLI 무료 로그인 변경 — 외부 보도(구글 공지 원문 미확인)
-    </div>
-  </div></div>
+  </div>
+  <div class="info" style="margin-top:32px">이 슬라이드 주소 → <b><span class="self-url">단톡방에 공유한 링크</span></b></div></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
