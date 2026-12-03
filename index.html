@@ -292,6 +292,22 @@ th { font-size: 24px; }
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
+<!-- ===== 6-2. 그리기와 물리 ===== -->
+<section class="slide" data-title="그리기와 물리: WebGL · WebGPU · Rapier">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>그리기와 물리는 서로 다른 일이에요</h2>
+    <p class="lead">WebGL·WebGPU는 화면을 그리고, <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>는 움직임을 계산해요. 둘 중 하나를 고르는 게 아니라 같이 써요.</p></div>
+  <div class="body"><table>
+    <thead><tr><th style="width:16%">이름</th><th style="width:12%">역할</th><th style="width:44%">어떤 것인가요</th><th>오늘 쓰는 곳</th></tr></thead>
+    <tbody>
+      <tr><td><b>WebGL</b></td><td>그리기</td><td>브라우저가 그래픽 카드로 3D를 그리는 방식. 대부분의 브라우저에서 돼요</td><td>입문</td></tr>
+      <tr><td><b>WebGPU</b></td><td>그리기</td><td>더 새로운 그리기 방식. 브라우저와 기기에 따라 안 될 수 있고, <a href="https://threejs.org/manual/pages/webgpurenderer" target="_blank" rel="noopener">three.js에서는 아직 실험 단계</a>예요</td><td>중급 (안 되면 WebGL2로 자동 전환)</td></tr>
+      <tr><td><b><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a></b></td><td>물리</td><td>걷기·충돌·중력·탈것을 계산하는 물리 엔진</td><td>입문 · 중급 모두</td></tr>
+    </tbody></table>
+    <div class="info" style="margin-top:28px"><b>한양 1800</b>은 <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>의 WebGPU 방식으로 그리고(안 되는 브라우저는 WebGL2로 자동 전환), 물리는 Rapier로 계산해요. 중급 프롬프트가 같은 방식이에요.</div>
+  </div>
+  <div class="foot"><span>출처: three.js WebGPURenderer 공식 안내 (2026-12-03 확인)</span><span class="pg"></span></div>
+</section>
+
 <!-- ===== 7. 다른 엔진 ===== -->
 <section class="slide" data-title="유니티·언리얼·고도는 언제?">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>유니티·언리얼·고도는 언제 쓰나요?</h2></div>
@@ -333,7 +349,7 @@ th { font-size: 24px; }
   <div class="body tall"><table>
     <thead><tr><th style="width:20%">역할</th><th style="width:36%">입문</th><th>중급</th></tr></thead>
     <tbody>
-      <tr><td><b>그리기</b></td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> 최신 버전 (주소로 불러오기)</td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> 최신 버전 + <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> (프로젝트)</td></tr>
+      <tr><td><b>그리기</b></td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · WebGL 방식</td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · WebGPU 방식(안 되면 WebGL2) + <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a></td></tr>
       <tr><td><b>물리</b></td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> 최신 버전 (주소로 불러오기)</td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> 최신 버전 (설치)</td></tr>
       <tr><td><b>기록</b></td><td><a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a></td><td>같아요</td></tr>
       <tr><td><b>공개</b></td><td><a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></td><td><a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> (<a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a>)</td></tr>
@@ -342,6 +358,25 @@ th { font-size: 24px; }
     <div class="ok" style="margin-top:36px">설치와 로그인 확인은 전부 <b>셋팅 프롬프트 하나</b>가 해요. 터미널 명령을 외울 필요 없어요.</div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
+</section>
+
+<!-- ===== 9-2. 다른 도구 ===== -->
+<section class="slide" data-title="3D를 만드는 다른 도구">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>3D를 만드는 다른 도구도 있어요</h2>
+    <p class="lead">오늘 실습에는 필요 없어요. 도형과 색으로 먼저 만들고, 필요해지면 하나씩 더해요</p></div>
+  <div class="body"><table>
+    <thead><tr><th style="width:24%">도구</th><th style="width:42%">하는 일</th><th>이럴 때 써요</th></tr></thead>
+    <tbody>
+      <tr><td><b><a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a></b></td><td>3D 모델을 직접 만들고 고치는 무료 오픈소스 프로그램. GLB 파일로 내보내요</td><td>건물·소품·캐릭터를 직접 만들 때</td></tr>
+      <tr><td><b><a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy</a></b></td><td>글이나 그림으로 3D 모델을 만드는 AI 서비스. 무료는 조건이 있어요</td><td>모델링 없이 소품이 빨리 필요할 때</td></tr>
+      <tr><td><b><a href="https://www.mixamo.com" target="_blank" rel="noopener">Mixamo</a></b></td><td>캐릭터에 뼈대와 걷기 같은 동작을 붙여요. 무료, Adobe 계정 필요</td><td>캐릭터를 움직이게 할 때</td></tr>
+      <tr><td><b><a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> · <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a></b></td><td>무료로 받아 쓰는 모델·질감 모음. 받기 전에 라이선스를 확인해요</td><td>직접 만들 시간이 없을 때</td></tr>
+      <tr><td><b>이미지 생성 AI</b></td><td>벽·바닥·지붕 같은 질감 그림을 만들어요</td><td>한양 1800은 질감 6장을 이렇게 만들었어요</td></tr>
+      <tr><td><b><a href="https://spline.design" target="_blank" rel="noopener">Spline</a></b></td><td>코드 없이 웹 3D 장면을 디자인하는 서비스. 오픈소스가 아니고 무료는 로고가 붙어요</td><td>걸어 다니는 월드보다 장식용 3D 장면에</td></tr>
+    </tbody></table>
+    <div class="ok" style="margin-top:24px">모델 파일(GLB)을 <b>models 폴더</b>에 넣어 두면 중급 프롬프트가 알아서 써요.</div>
+  </div>
+  <div class="foot"><span>출처: 각 도구 공식 사이트 (2026-12-03 확인)</span><span class="pg"></span></div>
 </section>
 
 <!-- ===== 10. 준비물 ===== -->
@@ -365,7 +400,7 @@ th { font-size: 24px; }
 </section>
 
 <section class="slide" data-title="준비물: 에이전트 설치">
-  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ② 에이전트 설치 (하나만)</h2>
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ② 에이전트 설치 (아직 없다면, 하나만)</h2>
     <p class="lead">내 컴퓨터에 맞는 블록 하나만 복사해 터미널에 붙여 넣어요 · <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code</a> · <a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">Codex</a></p></div>
   <div class="body"><div class="grid g2 top">
     <div class="col"><h4>Windows · PowerShell</h4>
@@ -386,16 +421,20 @@ th { font-size: 24px; }
   <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2>입문 지도: 프롬프트 두 번이면 공개까지</h2></div>
   <div class="body tall">
     <div class="flow">
-      <div class="st"><div class="k">준비</div><div class="t">폴더 만들고 에이전트 열기</div></div><div class="ar">›</div>
+      <div class="st"><div class="k">준비</div><div class="t">에이전트 열기</div></div><div class="ar">›</div>
       <div class="st"><div class="k">①</div><div class="t">셋팅 프롬프트</div></div><div class="ar">›</div>
       <div class="st"><div class="k">②</div><div class="t">만들고 공개 프롬프트</div></div><div class="ar">›</div>
       <div class="st end"><div class="k">마무리</div><div class="t">확인하고 고치기</div></div>
     </div>
     <div class="grid g2 top" style="margin-top:40px">
       <div>
-        <div class="prompt cmd"><div class="lbl">터미널 (PowerShell · macOS 공통)</div><button class="copy" type="button">복사</button><pre>mkdir my-3d-world
-cd my-3d-world</pre></div>
-        <p class="links" style="font-size:24px">그다음 <code>claude</code> 또는 <code>codex</code>를 입력해 에이전트를 열어요. 앱을 쓰면 <b>my-3d-world</b> 폴더를 열어요.</p>
+        <div class="card"><div class="tag">에이전트 여는 법</div>
+          <ul class="dots" style="margin-top:6px">
+            <li><b>앱</b>으로 쓰면: 작업할 폴더를 하나 고르고 시작해요</li>
+            <li><b>Windows</b>: 시작 메뉴에서 "PowerShell"을 검색해 열고 <code>claude</code> 또는 <code>codex</code></li>
+            <li><b>Mac</b>: ⌘+Space로 "터미널"을 열고 <code>claude</code> 또는 <code>codex</code></li>
+          </ul>
+          <p style="font-size:24px">폴더 만들기와 설치는 프롬프트가 해요. 명령을 직접 칠 일은 없어요.</p></div>
       </div>
       <div class="card hl"><div class="tag">결과</div>
         <ul class="dots" style="margin-top:6px">
@@ -414,13 +453,13 @@ cd my-3d-world</pre></div>
   <div class="body tall"><div class="grid g2">
     <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
       <ul class="dots" style="margin-top:6px">
-        <li>git · node · gh · vercel 버전을 확인해요</li>
-        <li>없는 도구만 설치해요 (명령을 먼저 보여 줘요)</li>
-        <li>로그인 상태를 확인하고 표로 정리해요</li>
+        <li>내 컴퓨터 환경을 먼저 살펴봐요</li>
+        <li>Git · Node.js · GitHub CLI · Vercel CLI 중 없는 것만 설치해요</li>
+        <li>로그인은 에이전트가 시작하고, 나는 브라우저에서 승인해요</li>
       </ul></div>
-    <div class="card"><div class="tag">노란 칸</div><h3>바꿀 곳이 없어요</h3><p>그대로 복사해서 붙여 넣으면 돼요.</p></div>
-    <div class="card"><div class="tag">로그인은 새 창에서</div><p style="font-size:26px;margin-top:4px">터미널을 하나 더 열어 <code>gh auth login</code>, <code>vercel login</code> → 끝나면 에이전트에게 "다 했어"</p></div>
-    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">표에 네 도구의 버전이 있고, gh와 vercel 로그인이 "됨"이에요.</p></div>
+    <div class="card"><div class="tag">Windows에서는</div><p style="font-size:26px;margin-top:4px">설치 중 "이 앱이 디바이스를 변경하도록 허용" 창이 뜨면 <b>예</b>를 눌러요. 설치 뒤 에이전트를 껐다 켜라고 하면 그대로 해요.</p></div>
+    <div class="card"><div class="tag">macOS에서는</div><p style="font-size:26px;margin-top:4px">명령줄 도구 설치 창이 뜨면 <b>설치</b>를 눌러요. Mac 비밀번호가 필요한 단계는 에이전트가 알려 주는 대로 내가 직접 해요.</p></div>
+    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">표에 네 도구의 버전이 있고, GitHub와 Vercel 로그인이 "됨"이에요.</p></div>
   </div>
   <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></p></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
@@ -430,22 +469,24 @@ cd my-3d-world</pre></div>
 <section class="slide" data-title="입문 ① 셋팅">
   <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문 ①</span>셋팅 — 도구 설치와 로그인을 맡겨요</h2></div>
   <div class="body tall" style="top:192px">
-    <div class="prompt full"><div class="lbl">프롬프트 · 에이전트 공통</div><button class="copy" type="button">복사</button>
+    <div class="prompt full"><div class="lbl">프롬프트 · Windows · macOS 공통 · 그대로 붙여 넣기</div><button class="copy" type="button">복사</button>
 <pre>3D 웹 월드를 만들어 GitHub와 Vercel로 공개할 준비를 해 줘.
+먼저 내 컴퓨터 환경(Windows인지 macOS인지, 설치된 프로그램, PATH)을 살펴보고 여기에 맞는 방법으로 진행해 줘.
 
-1. 내 운영체제를 확인하고 아래 도구의 버전을 확인해 줘
-   git · node(LTS) · gh(GitHub CLI) · vercel(Vercel CLI)
-2. 없는 도구만 설치해 줘. 실행할 명령을 먼저 보여 주고 진행해
-   Windows: winget install --id Git.Git -e, OpenJS.NodeJS.LTS, GitHub.cli 도 같은 방식
-   macOS: xcode-select --install, brew install node gh (brew가 없으면 공식 설치 파일)
-   공통: npm install -g vercel
-3. 설치했는데 명령을 못 찾으면 "에이전트를 끄고 새 터미널에서 다시 실행"하라고
-   알려 주고 멈춰 줘
-4. git 사용자 이름·이메일이 비어 있으면 무엇을 넣을지 나에게 물어봐 줘
-5. gh auth status, vercel whoami 로 로그인을 확인해 줘
-   로그인이 필요하면 내가 새 터미널 창에서 칠 명령만 알려 주고 기다려 줘
-6. 마지막에 표로 정리해 줘: 도구 · 버전 · 로그인 · 남은 할 일</pre></div>
-    <div class="ok" style="margin-top:20px"><b>성공 기준</b> · 표에 네 도구의 버전이 있고, gh와 vercel 로그인이 "됨"이에요.</div>
+1. Git · Node.js(LTS) · GitHub CLI · Vercel CLI 가 설치돼 있고 실제로 실행되는지 확인해 줘
+2. 없는 것만 설치해 줘. 무엇을 어떻게 설치할지 먼저 한 줄씩 알려 주고 진행해
+   - Windows: winget을 먼저 쓰고, 안 되면 공식 설치 파일로
+   - macOS: Homebrew를 먼저 쓰고, 없으면 공식 설치 파일로
+   - 관리자 권한이나 Mac 비밀번호가 필요한 단계는 네가 하지 말고, 내가 할 일을 한 줄씩 알려 주고 기다려 줘
+3. 설치했는데 명령을 못 찾으면 설치된 위치를 직접 찾아 그 경로로 이어서 진행해 줘
+   그래도 안 되면 "에이전트를 껐다가 다시 켜 줘"라고 알려 주고 멈춰 줘
+4. Git 사용자 이름·이메일이 비어 있으면 무엇을 넣을지 나에게 물어봐 줘
+5. GitHub와 Vercel 로그인 상태를 확인해 줘
+   로그인이 필요하면 네가 로그인 절차를 시작해서 브라우저에서 내가 할 일(인증 코드 입력 등)을 알려 줘
+   그게 안 되면 내가 따로 해야 할 일을 한 줄씩 알려 주고 기다려 줘
+6. 보안 설정(실행 정책, 인증서 검사 등)은 바꾸지 마. 막히면 오류 내용을 그대로 알려 줘
+7. 마지막에 표로 정리해 줘: 도구 · 버전 · 로그인 · 남은 할 일</pre></div>
+    <div class="ok" style="margin-top:20px"><b>성공 기준</b> · 표에 네 도구의 버전이 있고, GitHub와 Vercel 로그인이 "됨"이에요.</div>
   </div>
   <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></span><span class="pg"></span></div>
 </section>
@@ -463,7 +504,7 @@ cd my-3d-world</pre></div>
     <div class="card"><div class="tag">노란 칸 바꾸는 법</div>
       <ul class="dots" style="margin-top:6px">
         <li><b>[내 월드]</b> · <b>[플레이 방식]</b>을 내 것으로</li>
-        <li><b>[my-3d-world]</b>는 저장소 이름이에요</li>
+        <li><b>[my-3d-world]</b>는 새 폴더 이름이자 저장소 이름이에요. 두 곳을 같은 이름으로 바꿔요</li>
       </ul>
       <p style="font-size:25px">예시: 우주 정거장 + 1인칭 탐험 · 공룡 섬 + 지프 운전 · 구름 위 성 + 하늘 날기</p></div>
     <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">에이전트가 배포 주소와 저장소 주소를 알려 주고, 배포 주소에서 내 월드가 열려요.</p></div>
@@ -478,26 +519,25 @@ cd my-3d-world</pre></div>
   <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문 ②</span>만들고 공개 — 노란 칸만 바꿔요</h2></div>
   <div class="body tall" style="top:192px">
     <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
-<pre>지금 폴더에 3D 월드를 만들고, GitHub와 Vercel로 공개까지 한 번에 해 줘.
+<pre>지금 폴더 안에 <span class="s">[my-3d-world]</span> 폴더를 새로 만들고, 그 안에 3D 월드를 만들어 GitHub와 Vercel로 공개까지 한 번에 해 줘.
 
 [내 월드] <span class="s">[노을 지는 바닷가 마을]</span>   [플레이 방식] <span class="s">[걸어서 탐험하며 조개 10개 줍기]</span>
 
 [만들기] index.html 파일 하나로. JS·CSS도 모두 그 안에 (다른 파일 0개)
-- 버전: npm view three version, npm view @dimforge/rapier3d-compat version 으로 최신 번호를 확인해
-  아래 주소의 "버전" 자리에 실제 숫자로 적어 줘 (확인이 안 되면 추측하지 말고 알려 줘)
-- 엔진: 반드시 three.js의 WebGLRenderer. importmap으로 jsDelivr에서 불러와 줘 (인터넷 연결됨)
+- 그리기: 반드시 three.js의 WebGLRenderer. importmap으로 jsDelivr에서 불러와 줘 (인터넷 연결됨)
   three → https://cdn.jsdelivr.net/npm/three@버전/build/three.module.js
   three/addons/ → https://cdn.jsdelivr.net/npm/three@버전/examples/jsm/
 - 물리: 기본 엔진은 Rapier (https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@버전/+esm)
   내 월드에 필요한 물리 방식(이동·충돌·중력·탈것·무너지는 물체 등)은 네가 판단해 가장 가볍고 안정적으로 최적화해 줘
+- "버전" 자리에는 npm에서 조회한 최신 번호를 실제 숫자로 적어 줘 (조회가 안 되면 추측하지 말고 알려 줘)
 - 구성: 땅·하늘·빛·그림자, 월드에 어울리는 건물·자연물 20개 이상, N 키로 낮/밤 전환
 - 조작: 플레이 방식에 맞게. 카메라가 주인공을 따라오고, 왼쪽 위에 조작법과 FPS 표시
-- 브라우저 자동화 도구는 설치하지 말고 코드를 점검해 줘
+- 사이트 아이콘을 넣고, 브라우저 자동화 도구는 새로 설치하지 말고 코드를 점검해 줘
 
-[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마
-1. git init 후 커밋 (메시지: 내 3D 월드 첫 버전)
-2. gh repo create <span class="s">[my-3d-world]</span> --public --source=. --remote=origin --push
-3. vercel --prod --yes 로 배포하고, 주소가 실제로 열리는지 확인
+[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마. 되묻는 화면에서 멈추지 않게 진행해 줘
+1. Git으로 첫 커밋을 만들어 줘
+2. GitHub CLI로 <span class="s">[my-3d-world]</span> 공개 저장소를 만들어 올려 줘
+3. Vercel CLI로 실제 서비스용(production)으로 배포하고, 주소가 실제로 열리는지 확인해 줘
 
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 고른 물리 방식과 이유 · 내가 브라우저에서 확인할 것</pre></div>
   </div>
@@ -512,10 +552,9 @@ cd my-3d-world</pre></div>
       <div class="prompt"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[바꿀 것]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
 <pre><span class="s">[바꿀 것]</span>을 고치고 다시 배포해 줘.
 
-1. 고친 뒤 코드를 점검해 줘 (프로젝트라면 npm run build 도)
-2. git add → 커밋(바뀐 내용 한 줄) → git push
-3. 배포한 곳에 다시 올려 줘
-   Vercel은 vercel --prod --yes, Cloudflare는 npm run build 후 npx wrangler deploy
+1. 고친 뒤 오류가 없는지 점검해 줘 (프로젝트라면 빌드도)
+2. 바뀐 내용을 한 줄로 요약해 커밋하고 GitHub에 올려 줘
+3. 처음 배포한 곳(Vercel 또는 Cloudflare)에 같은 방법으로 다시 배포해 줘
 4. 같은 주소에서 바뀐 내용이 보이는지 확인해 줘</pre></div>
       <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a></p>
     </div>
@@ -539,7 +578,8 @@ cd my-3d-world</pre></div>
       <tr><td><b>너무 느려요</b></td><td>"노트북에서 느려. 그림자 품질과 물체 수를 줄이고 FPS를 다시 확인해 줘"</td></tr>
       <tr><td><b>벽을 뚫고 지나가요</b></td><td>"벽에 막히지 않아. <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> 충돌 상자를 다시 맞춰 줘"</td></tr>
       <tr><td><b>설치가 안 돼요</b></td><td>"설치가 막혔어. 오류는 이거야: (오류 붙여 넣기). 다른 설치 방법으로 해 줘"</td></tr>
-      <tr><td><b>로그인 오류</b></td><td>새 터미널 창에서 <code>gh auth login</code> · <code>vercel login</code> · <code>npx wrangler login</code> 실행 후 "다 했어, 다시 해 줘"</td></tr>
+      <tr><td><b>명령을 못 찾는대요</b></td><td>"설치했는데 명령을 못 찾는대. 설치된 위치를 찾아서 이어서 해 줘" (Windows에서 흔해요)</td></tr>
+      <tr><td><b>로그인 오류</b></td><td>"로그인이 안 돼. 로그인 절차를 시작하고 내가 할 일을 알려 줘"</td></tr>
       <tr><td><b>사용 한도에 걸렸어요</b></td><td>다른 에이전트로 같은 폴더를 열고 "이어서 해 줘"</td></tr>
     </tbody></table>
     <div class="info" style="margin-top:24px"><b>콘솔 여는 법</b> — Windows는 F12 또는 Ctrl+Shift+J, Mac은 ⌘+⌥+J</div>
@@ -555,18 +595,14 @@ cd my-3d-world</pre></div>
         <thead><tr><th style="width:20%">항목</th><th style="width:34%">입문</th><th>중급</th></tr></thead>
         <tbody>
           <tr><td><b>구조</b></td><td>index.html 하나</td><td><a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> 프로젝트, 파일 나누기</td></tr>
+          <tr><td><b>그리기</b></td><td>WebGL</td><td>WebGPU, 안 되면 WebGL2로 자동 전환 (한양 1800 방식)</td></tr>
           <tr><td><b>물리</b></td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> 기본</td><td>캐릭터·강체·탈것까지 월드에 맞게</td></tr>
           <tr><td><b>스킬</b></td><td>없음</td><td><a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">three.js</a>·<a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">Cloudflare</a> 스킬</td></tr>
           <tr><td><b>공개</b></td><td><a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></td><td><a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a></td></tr>
         </tbody></table>
-    <div class="grid top" style="grid-template-columns:1.5fr 1fr;gap:28px;margin-top:36px">
-      <div class="flow">
-        <div class="st"><div class="t">새 폴더</div></div><div class="ar">›</div>
-        <div class="st"><div class="t">① 셋팅 프롬프트</div></div><div class="ar">›</div>
-        <div class="st end"><div class="t">② 주제 하나 골라 만들고 공개</div></div>
-      </div>
-      <div class="prompt cmd mini"><div class="lbl">터미널</div><button class="copy" type="button">복사</button><pre>mkdir my-3d-project
-cd my-3d-project</pre></div>
+    <div class="flow" style="margin-top:32px">
+      <div class="st"><div class="t">① 셋팅 프롬프트</div><div class="s">새 폴더도 만들어 줘요</div></div><div class="ar">›</div>
+      <div class="st end"><div class="t">② 주제 하나 골라 만들고 공개</div></div>
     </div>
     <div class="warn" style="margin-top:24px"><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a> 계정이 필요해요. 입문 ① 셋팅을 안 했다면 그것부터 해요.</div>
   </div>
@@ -599,11 +635,11 @@ cd my-3d-project</pre></div>
         <li><a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> 프로젝트를 만들어요</li>
         <li><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a>를 설치해요</li>
         <li>스킬 두 개를 요약해 보여 준 뒤 설치해요</li>
-        <li>Git을 준비하고 npm run build를 확인해요</li>
+        <li>Git을 준비하고 빌드가 되는지 확인해요</li>
       </ul></div>
     <div class="card"><div class="tag">스킬이 뭐예요?</div><p style="font-size:26px;margin-top:4px">에이전트에게 작업 요령을 알려 주는 파일이에요. <a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a>는 커뮤니티가 만든 것이라 요약을 읽고 설치해요.</p></div>
-    <div class="card"><div class="tag">노란 칸</div><h3>바꿀 곳이 없어요</h3><p>새 폴더 my-3d-project에서 그대로 붙여 넣어요.</p></div>
-    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">npm run build가 성공하고, 표의 남은 할 일(예: npx wrangler login)을 새 터미널에서 끝내요.</p></div>
+    <div class="card"><div class="tag">노란 칸</div><p style="font-size:26px;margin-top:4px"><b>[my-3d-project]</b>는 새로 만들 폴더 이름이에요. 그대로 써도 돼요.</p></div>
+    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">빌드가 성공해요. 표에 남은 할 일(예: Cloudflare 로그인)이 있으면 에이전트에게 "로그인 도와줘"라고 해요.</p></div>
   </div>
   <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a> · <a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a></p></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
@@ -613,25 +649,22 @@ cd my-3d-project</pre></div>
 <section class="slide" data-title="중급 ① 셋팅">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ①</span>셋팅 — 오픈소스를 한 번에 설치해요</h2></div>
   <div class="body tall" style="top:192px">
-    <div class="prompt full"><div class="lbl">프롬프트 · 새 폴더 my-3d-project에서</div><button class="copy" type="button">복사</button>
-<pre>지금 폴더를 3D 월드 프로젝트로 준비해 줘. 필요한 오픈소스를 한 번에 설치할게.
-명령은 되묻지 않는 옵션(-y, --yes)으로 실행하고, 실행할 명령은 먼저 보여 줘.
+    <div class="prompt full"><div class="lbl">프롬프트 · Windows · macOS 공통 · <span style="color:var(--gold)">[노란 칸]</span>은 새 폴더 이름</div><button class="copy" type="button">복사</button>
+<pre>지금 폴더 안에 <span class="s">[my-3d-project]</span> 폴더를 새로 만들고, 그 안을 3D 월드 프로젝트로 준비해 줘.
+내 컴퓨터 환경(Windows/macOS)에 맞는 방법으로, 되묻는 화면에서 멈추지 않게 진행해 줘.
 
-1. 프로젝트: npm init -y → npm install -D vite
-   package.json scripts 는 dev=vite, build=vite build, preview=vite preview
-   index.html 과 src/main.js 를 빈 화면이 뜨는 최소 코드로 만들어 줘
-2. 엔진: npm install three@latest @dimforge/rapier3d-compat@latest
-3. 배포 도구: npm install -D wrangler → npx wrangler whoami
+1. Vite 프로젝트로 만들어 줘 (개발 서버 · 빌드 · 미리보기가 되고, 빈 화면이 뜨는 최소 코드로)
+2. 엔진을 최신 버전으로 설치해 줘: three.js, Rapier(@dimforge/rapier3d-compat)
+3. 배포 도구 Wrangler를 이 프로젝트에 설치하고 Cloudflare 로그인 상태를 확인해 줘
    로그인이 안 돼 있어도 멈추지 말고 계속 진행하고, 마지막 표의 남은 할 일에 적어 줘
-4. 스킬: 설치 전에 각 스킬이 하는 일을 세 줄로 요약해 보여 주고, 이 프로젝트 폴더에만 설치해 줘
-   "에이전트" 자리에는 지금 너에게 맞는 이름을 넣어 (claude-code, codex 등)
-   npx --yes skills add CloudAI-X/threejs-skills -a 에이전트 -y
-   npx --yes skills add cloudflare/skills -s wrangler -a 에이전트 -y
-   오류가 나면 보안 설정은 바꾸지 말고, 오류 내용과 내가 새 터미널에서 칠 명령을 알려 줘
-5. Git: git init, .gitignore(node_modules · dist · .env · .wrangler), gh auth status 확인
-6. npm run build 가 성공하는지 확인해 줘
-7. 마지막에 표로 정리해 줘: 항목 · 버전 · 상태 · 남은 할 일</pre></div>
-    <div class="ok" style="margin-top:20px"><b>성공 기준</b> · npm run build가 성공하고, 표의 남은 할 일(예: npx wrangler login)을 새 터미널에서 끝내요.</div>
+4. skills CLI로 아래 스킬을 이 프로젝트 폴더에만, 지금 네가 쓰는 에이전트용으로 설치해 줘
+   CloudAI-X/threejs-skills 전체 · cloudflare/skills 의 wrangler
+   설치 전에 각 스킬이 하는 일을 세 줄로 요약해 보여 줘
+5. Git 저장소로 만들고, 올리면 안 되는 것(node_modules · dist · .env · .wrangler)은 제외해 줘
+6. 빌드가 성공하는지 확인해 줘
+7. 막히면 보안 설정은 바꾸지 말고, 오류 내용과 내가 할 일을 알려 줘
+8. 마지막에 표로 정리해 줘: 항목 · 버전 · 상태 · 남은 할 일</pre></div>
+    <div class="ok" style="margin-top:20px"><b>성공 기준</b> · 빌드가 성공해요. 표에 남은 할 일(예: Cloudflare 로그인)이 있으면 에이전트에게 "로그인 도와줘"라고 해요.</div>
   </div>
   <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a> · <a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a></span><span class="pg"></span></div>
 </section>
@@ -643,13 +676,15 @@ cd my-3d-project</pre></div>
     <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
       <ul class="dots" style="margin-top:6px">
         <li>Vite 프로젝트에 게임 월드를 만들어요</li>
+        <li>WebGPU로 그리고, 안 되면 WebGL2로 자동 전환해요</li>
         <li>목표와 점수, 소리, 낮/밤을 넣어요</li>
         <li>Cloudflare에 배포하고 GitHub에 올려요</li>
       </ul></div>
     <div class="card"><div class="tag">노란 칸 바꾸는 법</div>
       <ul class="dots" style="margin-top:6px">
         <li><b>[내 월드]</b> · <b>[플레이 방식]</b>을 내 것으로</li>
-        <li><b>[my-3d-world]</b>는 프로젝트 이름이에요. 두 곳을 같은 이름으로 바꿔요</li>
+        <li><b>[my-3d-project]</b>는 중급 ①에서 만든 폴더 이름이에요</li>
+        <li><b>[my-3d-world]</b>는 공개할 이름이에요. 두 곳을 같은 이름으로 바꿔요</li>
       </ul></div>
     <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">workers.dev 주소가 열리고, 에이전트가 저장소 주소 · 고른 물리 방식 표 · FPS를 알려 줘요.</p></div>
     <div class="card"><div class="tag">파일이 있으면</div><p style="font-size:26px;margin-top:4px">models · textures 폴더에 넣어 두면 써요. 없으면 도형과 색으로 만들어요.</p></div>
@@ -663,11 +698,13 @@ cd my-3d-project</pre></div>
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ② A</span>3D 게임 월드</h2></div>
   <div class="body tall" style="top:192px">
     <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
-<pre>이 프로젝트에 3D 게임 월드를 만들고 Cloudflare로 공개까지 해 줘.
+<pre><span class="s">[my-3d-project]</span> 폴더의 프로젝트에 3D 게임 월드를 만들고 Cloudflare로 공개까지 해 줘.
 
 [내 월드] <span class="s">[안개 낀 숲속 캠핑장]</span>   [플레이 방식] <span class="s">[지프를 몰고 깃발 5개 찾기]</span>
 
-[만들기] 설치된 Vite + three.js (WebGLRenderer) 그대로. src를 world · player · physics · ui 로 나눠 줘
+[만들기] 설치된 Vite + three.js 그대로. src를 world · player · physics · ui 로 나눠 줘
+- 그리기: WebGPURenderer(three/webgpu) + 노드 재질. WebGPU가 안 되는 브라우저는 WebGL2로 자동 전환,
+  주소 끝에 ?renderer=webgl 을 붙이면 WebGL2로 강제. 화면 구석에 지금 방식(WebGPU/WebGL2)을 표시해 줘
 - 물리: 기본 엔진은 Rapier (await RAPIER.init(), 고정 시간 간격으로 계산)
   주인공은 캐릭터 컨트롤러, 움직이는 물체는 강체로.
   탈것·관절·무너지는 물체·넓은 지형처럼 내 월드에 필요한 방식과 보조 도구는
@@ -675,14 +712,13 @@ cd my-3d-project</pre></div>
 - 월드: 땅·하늘·빛·그림자, 어울리는 건물·자연물, 낮/밤 전환, 돌아다니는 캐릭터 3명 이상
 - 놀거리: 목표와 점수. 진행 상황은 localStorage에 저장
 - 소리: 파일 없이 Web Audio로 합성 (화면을 처음 클릭한 뒤부터 재생)
-- models · textures 폴더에 파일이 있으면 쓰고, 없으면 도형과 색으로 만들어 줘. 사이트 아이콘(favicon)도 넣어 줘
-- 기능 하나를 끝낼 때마다 npm run build 확인 후 커밋
+- models · textures 폴더에 파일이 있으면 쓰고, 없으면 도형과 색으로 만들어 줘. 사이트 아이콘도 넣어 줘
+- 기능 하나를 끝낼 때마다 빌드를 확인하고 커밋해 줘
 
-[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마
-1. wrangler.jsonc: name <span class="s">[my-3d-world]</span> · compatibility_date 오늘 날짜 · assets.directory ./dist
-2. npm run build → npx wrangler deploy → workers.dev 주소가 열리는지 확인
-   내 입력이 필요하면 새 터미널에서 칠 명령만 알려 주고 기다려 줘
-3. gh repo create <span class="s">[my-3d-world]</span> --public --source=. --remote=origin --push
+[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마. 되묻는 화면에서 멈추지 않게 진행해 줘
+1. Wrangler로 Cloudflare Workers에 정적 사이트로 배포해 줘 (이름 <span class="s">[my-3d-world]</span>, 빌드 결과 폴더를 올리기)
+   주소가 실제로 열리는지 확인하고, 로그인처럼 내가 할 일이 있으면 알려 주고 기다려 줘
+2. GitHub CLI로 <span class="s">[my-3d-world]</span> 공개 저장소를 만들어 올려 줘
 
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 고른 물리 방식 표 · FPS · 내가 확인할 것</pre></div>
   </div>
@@ -696,14 +732,15 @@ cd my-3d-project</pre></div>
     <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
       <ul class="dots" style="margin-top:6px">
         <li>걸어 다니며 둘러보는 3D 홈페이지를 만들어요</li>
-        <li>PC는 WASD + 마우스, 휴대폰은 조이스틱</li>
+        <li>PC는 WASD + 마우스, 휴대폰은 조이스틱 (WebGPU, 안 되면 WebGL2)</li>
         <li>"일반 페이지로 보기"도 같이 만들어요</li>
         <li>Cloudflare에 배포하고 GitHub에 올려요</li>
       </ul></div>
     <div class="card"><div class="tag">노란 칸 바꾸는 법</div>
       <ul class="dots" style="margin-top:6px">
         <li><b>[누구의 홈페이지]</b> · <b>[공간]</b> · <b>[전시할 것]</b>을 내 것으로</li>
-        <li><b>[my-3d-home]</b>은 프로젝트 이름이에요. 두 곳을 같은 이름으로 바꿔요</li>
+        <li><b>[my-3d-project]</b>는 중급 ①에서 만든 폴더 이름이에요</li>
+        <li><b>[my-3d-home]</b>은 공개할 이름이에요. 두 곳을 같은 이름으로 바꿔요</li>
       </ul></div>
     <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">workers.dev 주소가 열리고, 에이전트가 저장소 주소와 휴대폰에서 확인할 것을 알려 줘요.</p></div>
     <div class="card"><div class="tag">글과 그림 고치기</div><p style="font-size:26px;margin-top:4px">글·그림·링크는 src/content.js 한 파일에서 고쳐요.</p></div>
@@ -717,27 +754,27 @@ cd my-3d-project</pre></div>
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ② B</span>3D 홈페이지</h2></div>
   <div class="body tall" style="top:192px">
     <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
-<pre>이 프로젝트에 걸어 다니며 둘러보는 3D 홈페이지를 만들고 Cloudflare로 공개까지 해 줘.
+<pre><span class="s">[my-3d-project]</span> 폴더의 프로젝트에 걸어 다니며 둘러보는 3D 홈페이지를 만들고 Cloudflare로 공개까지 해 줘.
 
 [누구의 홈페이지] <span class="s">[일러스트 작가 김노닥]</span>   [공간] <span class="s">[햇살 드는 2층 갤러리]</span>
 [전시할 것] <span class="s">[작품 6점 · 소개 영상 1개 · 자기소개 · 연락 폼]</span>
 
-[만들기] 설치된 Vite + three.js (WebGLRenderer) 그대로. 글·그림·링크는 src/content.js 한 파일에서 고치게 해 줘
+[만들기] 설치된 Vite + three.js 그대로. 글·그림·링크는 src/content.js 한 파일에서 고치게 해 줘
+- 그리기: WebGPURenderer(three/webgpu) + 노드 재질. WebGPU가 안 되는 브라우저는 WebGL2로 자동 전환,
+  주소 끝에 ?renderer=webgl 을 붙이면 WebGL2로 강제. 화면 구석에 지금 방식(WebGPU/WebGL2)을 표시해 줘
 - 물리: 기본 엔진은 Rapier. 방문자는 캡슐 캐릭터 컨트롤러, 벽·가구는 단순한 상자 충돌.
   경사·계단·문처럼 내 공간에 필요한 방식은 네가 골라 최적화하고, 고른 이유를 알려 줘
-- 조작: PC는 WASD + 마우스 (화면을 클릭하면 시점 이동, Esc로 해제)
-  휴대폰은 왼쪽 가상 조이스틱 + 오른쪽 드래그로 시점 이동
+- 조작: PC는 WASD + 마우스(클릭하면 시점 이동, Esc로 해제), 휴대폰은 왼쪽 가상 조이스틱 + 오른쪽 드래그
 - 전시물: 가까이 가서 클릭·탭하면 제목 · 설명 · 실제 링크가 있는 HTML 패널이 열려
 - 영상은 눌렀을 때만 재생. 연락 폼은 라벨이 있는 HTML 폼 (전송은 예시 화면까지만)
 - 누구나 보게: 위쪽에 HTML 메뉴, 3D 없이 같은 내용을 보는 "일반 페이지로 보기"
 - 가볍게: 메뉴와 일반 페이지를 먼저 띄우고 3D·물리 코드는 그 뒤에 따로 불러와. 픽셀 비율 최대 2, 가벼운 그림자와 질감
-- models 폴더에 GLB 파일이 있으면 쓰고, 없으면 도형과 색으로 만들어 줘. 사이트 아이콘(favicon)도 넣어 줘
+- models 폴더에 GLB 파일이 있으면 쓰고, 없으면 도형과 색으로 만들어 줘. 사이트 아이콘도 넣어 줘
 
-[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마
-1. wrangler.jsonc: name <span class="s">[my-3d-home]</span> · compatibility_date 오늘 날짜 · assets.directory ./dist
-2. npm run build → npx wrangler deploy → workers.dev 주소가 열리는지 확인
-   내 입력이 필요하면 새 터미널에서 칠 명령만 알려 주고 기다려 줘
-3. gh repo create <span class="s">[my-3d-home]</span> --public --source=. --remote=origin --push
+[공개] 비밀번호·토큰은 파일과 커밋에 넣지 마. 되묻는 화면에서 멈추지 않게 진행해 줘
+1. Wrangler로 Cloudflare Workers에 정적 사이트로 배포해 줘 (이름 <span class="s">[my-3d-home]</span>, 빌드 결과 폴더를 올리기)
+   주소가 실제로 열리는지 확인하고, 로그인처럼 내가 할 일이 있으면 알려 주고 기다려 줘
+2. GitHub CLI로 <span class="s">[my-3d-home]</span> 공개 저장소를 만들어 올려 줘
 
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 고른 물리 방식과 이유 · 휴대폰에서 확인할 것</pre></div>
   </div>
@@ -754,7 +791,7 @@ cd my-3d-project</pre></div>
       <tr><td><b>모델 가볍게</b></td><td>"glTF Transform CLI로 models 폴더의 GLB를 압축해 줘. 전후 용량을 알려 줘"</td><td><a href="https://gltf-transform.dev" target="_blank" rel="noopener">glTF Transform</a></td></tr>
       <tr><td><b>내 아바타</b></td><td>"VRoid Studio로 만든 VRM 아바타를 three-vrm으로 불러와 주인공으로 써 줘"</td><td><a href="https://vroid.com/en/studio" target="_blank" rel="noopener">VRoid Studio</a> · <a href="https://github.com/pixiv/three-vrm" target="_blank" rel="noopener">three-vrm</a></td></tr>
       <tr><td><b>여럿이 같이 접속</b></td><td>"방문자끼리 서로 보이게 실시간 접속을 붙여 줘. 무료 한도도 알려 줘"</td><td><a href="https://www.partykit.io" target="_blank" rel="noopener">PartyKit</a> · <a href="https://developers.cloudflare.com/durable-objects/" target="_blank" rel="noopener">Durable Objects</a></td></tr>
-      <tr><td><b>더 좋은 그래픽</b></td><td>"WebGPU 렌더러로 바꿔 보고, 안 되는 브라우저는 WebGL로 돌아가게 해 줘. FPS를 비교해 줘"</td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></td></tr>
+      <tr><td><b>입문 월드도 WebGPU로</b></td><td>"WebGPU 방식으로 바꾸고, 안 되는 브라우저는 WebGL2로 자동 전환되게 해 줘. FPS를 비교해 줘"</td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></td></tr>
       <tr><td><b>큰 작업은 기획부터</b></td><td>"spec-kit으로 기획서 → 계획 → 작업 목록부터 만들어 줘"</td><td><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">spec-kit</a></td></tr>
     </tbody></table>
     <div class="ok" style="margin-top:24px">한 번에 하나씩 요청하고, 끝날 때마다 <b>"다시 배포해 줘"</b>.</div>
