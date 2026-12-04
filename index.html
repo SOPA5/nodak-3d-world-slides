@@ -367,7 +367,7 @@ th { font-size: 24px; }
   <div class="body"><table>
     <thead><tr><th style="width:24%">도구</th><th style="width:42%">하는 일</th><th>이럴 때 써요</th></tr></thead>
     <tbody>
-      <tr><td><b><a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a></b></td><td>3D 모델을 직접 만들고 고치는 무료 오픈소스 프로그램. GLB 파일로 내보내요</td><td>건물·소품·캐릭터를 직접 만들 때</td></tr>
+      <tr><td><b><a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a> · <a href="https://www.blockbench.net" target="_blank" rel="noopener">Blockbench</a></b></td><td>3D 모델을 직접 만들고 고치는 무료 오픈소스 프로그램. GLB 파일로 내보내요. 블록 모양은 Blockbench가 더 쉬워요</td><td>건물·소품·캐릭터를 직접 만들 때</td></tr>
       <tr><td><b><a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy</a></b></td><td>글이나 그림으로 3D 모델을 만드는 AI 서비스. 무료는 조건이 있어요</td><td>모델링 없이 소품이 빨리 필요할 때</td></tr>
       <tr><td><b><a href="https://www.mixamo.com" target="_blank" rel="noopener">Mixamo</a></b></td><td>캐릭터에 뼈대와 걷기 같은 동작을 붙여요. 무료, Adobe 계정 필요</td><td>캐릭터를 움직이게 할 때</td></tr>
       <tr><td><b><a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> · <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a></b></td><td>무료로 받아 쓰는 모델·질감 모음. 받기 전에 라이선스를 확인해요</td><td>직접 만들 시간이 없을 때</td></tr>
@@ -412,7 +412,7 @@ th { font-size: 24px; }
       <div class="prompt cmd mini"><div class="lbl">macOS · Codex CLI</div><button class="copy" type="button">복사</button><pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre></div>
     </div>
   </div>
-  <div class="info" style="margin-top:32px">설치 뒤 <b>새 터미널</b>에서 <code>claude --version</code> 또는 <code>codex --version</code>. 이미 쓰는 에이전트가 있으면 그대로 써도 돼요.</div></div>
+  <div class="info" style="margin-top:32px">설치 뒤 <b>새 터미널</b>에서 <code>claude --version</code> 또는 <code>codex --version</code>. 이미 쓰는 에이전트나 데스크톱 앱이 있으면 그대로 써도 돼요.</div></div>
   <div class="foot"><span>출처: Claude Code · Codex 공식 설치 문서 (2026-12-03 확인)</span><span class="pg"></span></div>
 </section>
 
@@ -430,7 +430,7 @@ th { font-size: 24px; }
       <div>
         <div class="card"><div class="tag">에이전트 여는 법</div>
           <ul class="dots" style="margin-top:6px">
-            <li><b>앱</b>으로 쓰면: 작업할 폴더를 하나 고르고 시작해요</li>
+            <li><b>앱</b>: <a href="https://claude.com/download" target="_blank" rel="noopener">Claude 앱</a>은 Code에서 Local과 작업 폴더를, <a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT 앱</a>은 Codex에서 내 컴퓨터와 작업 폴더를 골라요</li>
             <li><b>Windows</b>: 시작 메뉴에서 "PowerShell"을 검색해 열고 <code>claude</code> 또는 <code>codex</code></li>
             <li><b>Mac</b>: ⌘+Space로 "터미널"을 열고 <code>claude</code> 또는 <code>codex</code></li>
           </ul>
@@ -660,9 +660,10 @@ th { font-size: 24px; }
 4. skills CLI로 아래 스킬을 이 프로젝트 폴더에만, 지금 네가 쓰는 에이전트용으로 설치해 줘
    CloudAI-X/threejs-skills 전체 · cloudflare/skills 의 wrangler
    설치 전에 각 스킬이 하는 일을 세 줄로 요약해 보여 줘
-5. Git 저장소로 만들고, 올리면 안 되는 것(node_modules · dist · .env · .wrangler)은 제외해 줘
+5. Git 저장소로 만들고, 올리면 안 되는 것(node_modules · dist · .env · .dev.vars · .wrangler)은 제외해 줘
 6. 빌드가 성공하는지 확인해 줘
-7. 막히면 보안 설정은 바꾸지 말고, 오류 내용과 내가 할 일을 알려 줘
+7. 막히면 보안 설정은 바꾸지 마. Git 내려받기가 막히면 같은 공식 저장소의 압축 파일로 받아 줘
+   그래도 안 되면 오류 내용과 내가 할 일을 알려 줘
 8. 마지막에 표로 정리해 줘: 항목 · 버전 · 상태 · 남은 할 일</pre></div>
     <div class="ok" style="margin-top:20px"><b>성공 기준</b> · 빌드가 성공해요. 표에 남은 할 일(예: Cloudflare 로그인)이 있으면 에이전트에게 "로그인 도와줘"라고 해요.</div>
   </div>
@@ -704,7 +705,7 @@ th { font-size: 24px; }
 
 [만들기] 설치된 Vite + three.js 그대로. src를 world · player · physics · ui 로 나눠 줘
 - 그리기: WebGPURenderer(three/webgpu) + 노드 재질. WebGPU가 안 되는 브라우저는 WebGL2로 자동 전환,
-  주소 끝에 ?renderer=webgl 을 붙이면 WebGL2로 강제. 화면 구석에 지금 방식(WebGPU/WebGL2)을 표시해 줘
+  주소 끝에 ?renderer=webgl 을 붙이면 WebGL2로 강제. 화면 구석에 지금 방식을 표시하고 두 방식 모두 확인해 줘
 - 물리: 기본 엔진은 Rapier (await RAPIER.init(), 고정 시간 간격으로 계산)
   주인공은 캐릭터 컨트롤러, 움직이는 물체는 강체로.
   탈것·관절·무너지는 물체·넓은 지형처럼 내 월드에 필요한 방식과 보조 도구는
@@ -761,10 +762,10 @@ th { font-size: 24px; }
 
 [만들기] 설치된 Vite + three.js 그대로. 글·그림·링크는 src/content.js 한 파일에서 고치게 해 줘
 - 그리기: WebGPURenderer(three/webgpu) + 노드 재질. WebGPU가 안 되는 브라우저는 WebGL2로 자동 전환,
-  주소 끝에 ?renderer=webgl 을 붙이면 WebGL2로 강제. 화면 구석에 지금 방식(WebGPU/WebGL2)을 표시해 줘
+  주소 끝에 ?renderer=webgl 을 붙이면 WebGL2로 강제. 화면 구석에 지금 방식을 표시하고 두 방식 모두 확인해 줘
 - 물리: 기본 엔진은 Rapier. 방문자는 캡슐 캐릭터 컨트롤러, 벽·가구는 단순한 상자 충돌.
   경사·계단·문처럼 내 공간에 필요한 방식은 네가 골라 최적화하고, 고른 이유를 알려 줘
-- 조작: PC는 WASD + 마우스(클릭하면 시점 이동, Esc로 해제), 휴대폰은 왼쪽 가상 조이스틱 + 오른쪽 드래그
+- 조작: PC는 WASD + 마우스(클릭하면 시점 이동, Esc로 해제), 휴대폰은 왼쪽 가상 조이스틱 + 오른쪽 드래그(화면 밖으로 잘리지 않게)
 - 전시물: 가까이 가서 클릭·탭하면 제목 · 설명 · 실제 링크가 있는 HTML 패널이 열려
 - 영상은 눌렀을 때만 재생. 연락 폼은 라벨이 있는 HTML 폼 (전송은 예시 화면까지만)
 - 누구나 보게: 위쪽에 HTML 메뉴, 3D 없이 같은 내용을 보는 "일반 페이지로 보기"
