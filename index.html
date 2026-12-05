@@ -311,7 +311,7 @@ th { font-size: 24px; }
     <thead><tr><th style="width:18%">엔진</th><th style="width:31%">어울리는 작업</th><th style="width:27%">비용</th><th>웹으로 공유</th></tr></thead>
     <tbody>
       <tr><td><b><a href="https://unity.com" target="_blank" rel="noopener">Unity 6</a></b></td><td>모바일 게임, VR·AR, 스토어에 올릴 게임 (C#)</td><td>개인용 무료 (연 매출·자금 20만 달러까지)</td><td>웹 내보내기 공식 지원</td></tr>
-      <tr><td><b><a href="https://www.unrealengine.com" target="_blank" rel="noopener">Unreal Engine 5</a></b></td><td>대형 게임, 실사 같은 건축·영상 시각화</td><td>무료로 시작, 게임 매출 100만 달러 초과분에 5%</td><td>공식 웹 내보내기 없음 (서버 화면을 스트리밍하는 방식뿐)</td></tr>
+      <tr><td><b><a href="https://www.unrealengine.com" target="_blank" rel="noopener">Unreal Engine 5</a></b></td><td>대형 게임, 실사 같은 건축·영상 시각화</td><td>무료로 시작, 게임 총매출 첫 100만 달러 이후 5% 로열티 (예외 있음)</td><td>공식 웹 내보내기 없음 (서버 화면을 스트리밍하는 방식뿐)</td></tr>
       <tr><td><b><a href="https://godotengine.org" target="_blank" rel="noopener">Godot 4</a></b></td><td>2D 게임, 인디 게임, 작은 3D</td><td>완전 무료 오픈소스 (MIT)</td><td>웹 내보내기 지원 (GDScript 프로젝트)</td></tr>
       <tr class="pick"><td><b><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (오늘)</b></td><td>설치 없이 링크로 여는 웹 월드·3D 홈페이지</td><td>완전 무료 오픈소스 (MIT)</td><td>브라우저가 곧 실행 환경</td></tr>
     </tbody></table>
@@ -328,7 +328,7 @@ th { font-size: 24px; }
     <tbody>
       <tr><td><b>걷는 주인공</b> (마을·영화관 계단)</td><td><a href="https://rapier.rs/docs/user_guides/javascript/character_controller" target="_blank" rel="noopener">캐릭터 컨트롤러</a>(캡슐) + 계단 자동 오르기 + 고정 충돌체</td><td>부딪힘만 필요하면 <a href="https://threejs.org/examples/#games_fps" target="_blank" rel="noopener">three.js 내장 Octree·Capsule</a></td></tr>
       <tr><td><b>던지고 쌓기</b> (팝콘·상자 탑)</td><td>강체 + 빠른 물체 뚫림 방지(CCD)</td><td>—</td></tr>
-      <tr><td><b>탈것</b> (지프·카트)</td><td>차량 컨트롤러(바퀴를 광선으로 계산)</td><td>수백 대·정밀한 차량은 <a href="https://github.com/jrouwe/JoltPhysics.js" target="_blank" rel="noopener">Jolt Physics</a></td></tr>
+      <tr><td><b>탈것</b> (지프·카트)</td><td>차량 컨트롤러(바퀴를 광선으로 계산)</td><td>차량이 아주 많으면 <a href="https://github.com/jrouwe/JoltPhysics.js" target="_blank" rel="noopener">Jolt Physics</a>도 후보 (기기에서 재 보고 선택)</td></tr>
       <tr><td><b>문·다리·줄</b> (흔들다리)</td><td>관절(joint)</td><td>—</td></tr>
       <tr><td><b>감지 구역</b> (깃발 줍기·자리 앉기)</td><td>센서 충돌체(겹침만 감지)</td><td>—</td></tr>
       <tr><td><b>넓은 지형</b> (섬·산·오픈 월드)</td><td>높이맵 충돌체 + 구역별로 불러오기</td><td>—</td></tr>
@@ -401,7 +401,7 @@ th { font-size: 24px; }
       <ul class="dots" style="margin-top:10px">
         <li><a href="https://claude.com/download" target="_blank" rel="noopener">Claude 데스크톱 앱</a> 설치</li>
         <li><b>Code</b> → Local → 작업 폴더</li>
-        <li>Pro 이상 · <b>Opus 5.5</b><br>Fable 5.2는 Max 이상</li>
+        <li>Pro 이상 · <b>Opus 5.5</b><br>Fable 5.2는 Pro 추가 크레딧 · Max부터 포함</li>
       </ul></div>
     <div class="card"><div class="tag">ChatGPT</div>
       <ul class="dots" style="margin-top:10px">
@@ -541,7 +541,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
     <div class="flow">
       <div class="st"><div class="k">내 컴퓨터</div><div class="t">에이전트 앱</div><div class="s">도구 설치·로그인은 에이전트가</div></div><div class="ar">›</div>
       <div class="st"><div class="k"><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Workers</a></div><div class="t">화면 + /api 하나로</div><div class="s">싱가포르 가까이에서 실행</div></div><div class="ar">›</div>
-      <div class="st"><div class="k"><a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a></div><div class="t">DB 연결 재사용</div><div class="s">빠르고 연결이 덜 끊겨요</div></div><div class="ar">›</div>
+      <div class="st"><div class="k"><a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a></div><div class="t">DB 연결 재사용</div><div class="s">새 연결 만드는 시간을 줄여요</div></div><div class="ar">›</div>
       <div class="st end"><div class="k" style="color:#fff">Neon</div><div class="t">Postgres DB</div><div class="s">싱가포르 · 기록·랭킹·방명록</div></div>
     </div>
     <div class="grid g3" style="margin-top:36px">
@@ -560,7 +560,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
     <tbody>
       <tr><td><b>1. 설치</b></td><td colspan="3">14번 장의 앱 하나</td></tr>
       <tr><td><b>2. 열기</b></td><td>Code → Local → 작업 폴더</td><td>Codex → 내 컴퓨터 → 작업 폴더</td><td>작업 폴더 열기</td></tr>
-      <tr><td><b>3. 요금제·모델</b></td><td>Pro 이상 · Opus 5.5 (Max 이상은 Fable 5.2)</td><td>Plus 이상 · GPT-6.2 Astra</td><td>Google AI Pro 이상 · Gemini 4 Neon</td></tr>
+      <tr><td><b>3. 요금제·모델</b></td><td>Pro 이상 · Opus 5.5 (Fable 5.2는 Pro 추가 크레딧 · Max부터 포함)</td><td>Plus 이상 · GPT-6.2 Astra</td><td>Google AI Pro 이상 · Gemini 4 Neon</td></tr>
       <tr><td><b>4. 규칙 파일</b></td><td>CLAUDE.md → AGENTS.md를 불러와요</td><td>AGENTS.md를 바로 읽어요</td><td>AGENTS.md를 바로 읽어요</td></tr>
       <tr><td><b>5. 연결 프롬프트</b></td><td colspan="3">다음 장 프롬프트를 붙여 넣으면 GitHub · Cloudflare · Neon 로그인과 스킬 설치를 맞춰 줘요</td></tr>
       <tr><td><b>6. 이어서 하기</b></td><td colspan="3">같은 폴더를 다시 열면 규칙 파일을 읽고 이어서 해요. 다른 에이전트로 바꿔도 같아요</td></tr>
