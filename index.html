@@ -791,15 +791,19 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
 [만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 자동화 도구는 새로 설치하지 마
 [공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre></div>
-    <div class="prompt full" style="margin-top:20px"><div class="lbl">우리 집 햇빛 시뮬레이터 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
-<pre>우리 집 햇빛 시뮬레이터를 만들어 공개해 줘.
-[집] <span class="s">[서울, 남향 아파트 10층 거실, 창 폭 3m]</span>   [더 넣을 것] <span class="s">[없음]</span>
-- 날짜·시간 슬라이더로 해 위치를 실제로 계산해, 창으로 드는 빛과 바닥 그림자를 보여 줘
-- 앞 건물 높이를 바꿀 수 있게, 하루 동안 해가 드는 시간 합계 표시
+    <div class="prompt full scroll" style="margin-top:20px"><div class="lbl">우리 집 햇빛 시뮬레이터 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기 · 길어요, 안에서 스크롤 ↓</div><button class="copy" type="button">복사</button>
+<pre tabindex="0" style="height:355px">우리 집 햇빛 시뮬레이터를 만들어 공개해 줘.
+[집] <span class="s">[서울 성동구 아크로 서울포레스트 23층 거실]</span>
+[더 넣을 것] <span class="s">[없음]</span>
+- 실제 단지·주변 건물·한강을 공개 지도(OpenStreetMap)에서 가져와 층 높이와 창 방향을 맞추고, 날짜·시간 슬라이더로 해 위치를 실제로 계산해 창으로 드는 빛과 바닥 그림자를 보여 줘
+- 앞 건물 높이를 바꿀 수 있게, 하루 동안 해가 드는 시간 합계와 그래프 표시, 실내·바깥 보기 전환
+- 실제 집처럼 가구(소파·TV·식탁·책장·화분 등)를 놓고 끌어서 옮기기·90° 돌리기, 가구별 해 드는 시간과 배치 조언, 바닥 햇빛 지도, 배치는 브라우저에 저장
+- 장난감처럼 보이지 않게: 무료(CC0) 실물 가구 모델과 바닥 질감, 하늘빛 반사, 부드러운 그림자, 햇빛 자국이 또렷하게
+- 지금 장면을 .glb로 저장하는 버튼과 블렌더로 사진처럼 렌더링하는 스크립트(blender/render.py), 블렌더가 깔려 있으면 샘플 사진 1장
 [먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개), 답을 담아 AI 개발용 PRD를 PRD.md로 써서 보여 줘. 내가 좋다고 하면 시작해
-[만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 자동화 도구는 새로 설치하지 마
+[만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 지도·모델 출처 표기, 자동화 도구는 새로 설치하지 마
 [공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
-끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre></div>
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 샘플 사진 · 내가 확인할 것</pre></div>
   </div>
   <div class="foot"><span><b>먼저 나에게 물어보고 PRD(요청서)를 보여 줘요</b> → "좋아" 하면 만들고 공개해요 · 바쁘면 "나머지는 추천대로" · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></span><span class="pg"></span></div>
 </section>
