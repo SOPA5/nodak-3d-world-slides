@@ -315,7 +315,7 @@ th { font-size: 24px; }
     <thead><tr><th style="width:18%">엔진</th><th style="width:31%">어울리는 작업</th><th style="width:27%">비용</th><th>웹으로 공유</th></tr></thead>
     <tbody>
       <tr><td><b><a href="https://unity.com" target="_blank" rel="noopener">Unity 6</a></b></td><td>모바일 게임, VR·AR, 스토어에 올릴 게임 (C#)</td><td>개인용 무료 (연 매출·자금 20만 달러까지)</td><td>웹 내보내기 공식 지원</td></tr>
-      <tr><td><b><a href="https://www.unrealengine.com" target="_blank" rel="noopener">Unreal Engine 5</a></b></td><td>대형 게임, 실사 같은 건축·영상 시각화</td><td>무료로 시작, 게임 매출 100만 달러 초과분에 5%</td><td>웹 내보내기는 아직 실험 단계</td></tr>
+      <tr><td><b><a href="https://www.unrealengine.com" target="_blank" rel="noopener">Unreal Engine 5</a></b></td><td>대형 게임, 실사 같은 건축·영상 시각화</td><td>무료로 시작, 게임 매출 100만 달러 초과분에 5%</td><td>공식 웹 내보내기 없음 (서버 화면을 스트리밍하는 방식뿐)</td></tr>
       <tr><td><b><a href="https://godotengine.org" target="_blank" rel="noopener">Godot 4</a></b></td><td>2D 게임, 인디 게임, 작은 3D</td><td>완전 무료 오픈소스 (MIT)</td><td>웹 내보내기 지원 (GDScript 프로젝트)</td></tr>
       <tr class="pick"><td><b><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (오늘)</b></td><td>설치 없이 링크로 여는 웹 월드·3D 홈페이지</td><td>완전 무료 오픈소스 (MIT)</td><td>브라우저가 곧 실행 환경</td></tr>
     </tbody></table>
@@ -580,7 +580,7 @@ th { font-size: 24px; }
       <tr><td><b>설치가 안 돼요</b></td><td>"설치가 막혔어. 오류는 이거야: (오류 붙여 넣기). 다른 설치 방법으로 해 줘"</td></tr>
       <tr><td><b>명령을 못 찾는대요</b></td><td>"설치했는데 명령을 못 찾는대. 설치된 위치를 찾아서 이어서 해 줘" (Windows에서 흔해요)</td></tr>
       <tr><td><b>로그인 오류</b></td><td>"로그인이 안 돼. 로그인 절차를 시작하고 내가 할 일을 알려 줘"</td></tr>
-      <tr><td><b>사용 한도에 걸렸어요</b></td><td>다른 에이전트로 같은 폴더를 열고 "이어서 해 줘"</td></tr>
+      <tr><td><b>사용 한도에 걸렸어요</b></td><td>다른 에이전트로 같은 폴더를 열고 "파일과 Git 기록을 보고 하던 작업을 이어서 해 줘"</td></tr>
     </tbody></table>
     <div class="info" style="margin-top:24px"><b>콘솔 여는 법</b> — Windows는 F12 또는 Ctrl+Shift+J, Mac은 ⌘+⌥+J</div>
   </div>
@@ -685,7 +685,7 @@ th { font-size: 24px; }
       <ul class="dots" style="margin-top:6px">
         <li><b>[내 월드]</b> · <b>[플레이 방식]</b>을 내 것으로</li>
         <li><b>[my-3d-project]</b>는 중급 ①에서 만든 폴더 이름이에요</li>
-        <li><b>[my-3d-world]</b>는 공개할 이름이에요. 두 곳을 같은 이름으로 바꿔요</li>
+        <li><b>[my-3d-game]</b>은 공개할 이름이에요. 입문 저장소와 겹치지 않게 다른 이름으로, 두 곳을 같게 바꿔요</li>
       </ul></div>
     <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">workers.dev 주소가 열리고, 에이전트가 저장소 주소 · 고른 물리 방식 표 · FPS를 알려 줘요.</p></div>
     <div class="card"><div class="tag">파일이 있으면</div><p style="font-size:26px;margin-top:4px">models · textures 폴더에 넣어 두면 써요. 없으면 도형과 색으로 만들어요.</p></div>
@@ -717,9 +717,9 @@ th { font-size: 24px; }
 - 기능 하나를 끝낼 때마다 빌드를 확인하고 커밋해 줘
 
 [공개] 비밀번호·토큰은 파일과 커밋에 넣지 마. 되묻는 화면에서 멈추지 않게 진행해 줘
-1. Wrangler로 Cloudflare Workers에 정적 사이트로 배포해 줘 (이름 <span class="s">[my-3d-world]</span>, 빌드 결과 폴더를 올리기)
+1. Wrangler로 Cloudflare Workers에 정적 사이트로 배포해 줘 (이름 <span class="s">[my-3d-game]</span>, 빌드 결과 폴더를 올리기)
    주소가 실제로 열리는지 확인하고, 로그인처럼 내가 할 일이 있으면 알려 주고 기다려 줘
-2. GitHub CLI로 <span class="s">[my-3d-world]</span> 공개 저장소를 만들어 올려 줘
+2. GitHub CLI로 <span class="s">[my-3d-game]</span> 공개 저장소를 만들어 올려 줘
 
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 고른 물리 방식 표 · FPS · 내가 확인할 것</pre></div>
   </div>
