@@ -164,6 +164,18 @@ code { font-family: var(--mono); font-size: .92em; }
 /* v2 가독성: 본문 24px 이상 */
 th { font-size: 24px; }
 .flow .st .s, .tl .ds, .stat .d, .cap, .note { font-size: 24px; }
+/* v3 가독성: 빈자리가 많은 장은 글자를 키워요 */
+.roomy .lead { font-size: 31px; }
+.roomy table { font-size: 29px; } .roomy th { font-size: 26px; } .roomy td { padding: 18px 20px; }
+.roomy .card { padding: 32px 34px; } .roomy .card h3 { font-size: 34px; } .roomy .card .tag { font-size: 23px; }
+.roomy .card p { font-size: 29px !important; }
+.roomy ul.dots li, .roomy .card ul.dots li { font-size: 30px; padding-left: 34px; } .roomy ul.dots li::before { top: 18px; width: 13px; height: 13px; }
+.roomy .info, .roomy .ok, .roomy .warn { font-size: 28px; padding: 22px 28px; }
+.roomy .flow .st { padding: 28px 22px; } .roomy .flow .st .k { font-size: 23px; } .roomy .flow .st .t { font-size: 31px; } .roomy .flow .st .s { font-size: 26px; }
+.roomy .tl .tm { font-size: 25px; } .roomy .tl .nm { font-size: 34px; } .roomy .tl .ds { font-size: 27px; } .roomy .tl .mn { font-size: 25px; }
+.roomy .stat .n { font-size: 80px; } .roomy .stat .l { font-size: 32px; } .roomy .stat .d { font-size: 28px; }
+.roomy .links { font-size: 27px; }
+.roomy .prompt .lbl { font-size: 22px; } .roomy .prompt.full pre { font-size: 25px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -187,16 +199,16 @@ th { font-size: 24px; }
 </section>
 
 <!-- ===== 2. 흐름 ===== -->
-<section class="slide" data-title="오늘 90분 흐름">
+<section class="slide roomy" data-title="오늘 90분 흐름">
   <div class="head"><div class="sec"><i></i>시작</div><h2>오늘 90분은 이렇게 흘러가요</h2>
-    <p class="lead">보고 → 배우고 → 따라 만들고 → 내 것으로 키우고 → 보여 줘요</p></div>
+    <p class="lead">보고 → 배우고 → 따라 만들고 → 내 것으로 키우고 → 서로 나눠요</p></div>
   <div class="body">
     <div class="tl">
       <div class="blk"><div class="tm">11:00–11:15</div><div class="nm">결과물 보기</div><div class="ds">한양 1800과 좌석 시야</div><div class="mn">15분</div></div>
       <div class="blk"><div class="tm">11:15–11:35</div><div class="nm">엔진과 준비</div><div class="ds">3D 월드의 부품, 도구, 계정</div><div class="mn">20분</div></div>
       <div class="blk"><div class="tm">11:35–11:55</div><div class="nm">입문 실습</div><div class="ds">3D 영화관 좌석 시야, 프롬프트 하나</div><div class="mn">20분</div></div>
       <div class="blk"><div class="tm">11:55–12:15</div><div class="nm">내 월드 키우기 (중급)</div><div class="ds">나만의 오픈 월드, Cloudflare + Neon</div><div class="mn">20분</div></div>
-      <div class="blk"><div class="tm">12:15–12:30</div><div class="nm">1분 발표</div><div class="ds">링크를 띄우고 하나만 자랑하기</div><div class="mn">15분</div></div>
+      <div class="blk"><div class="tm">12:15–12:30</div><div class="nm">제작물 공유</div><div class="ds">링크 올리고 서로 둘러보기</div><div class="mn">15분</div></div>
     </div>
     <div class="ok" style="margin-top:40px">입문은 다 같이 따라 하고, 중급은 되는 만큼. <b>오후 모각 시간에 이어서 해요.</b></div>
     <div class="info" style="margin-top:20px">프롬프트는 이 슬라이드 링크에서 <b>복사</b> 버튼으로 가져가요 → <b><span class="self-url">단톡방에 공유한 링크</span></b></div>
@@ -237,7 +249,7 @@ th { font-size: 24px; }
 <section class="slide" data-title="결과물 ② 영화관 좌석 시야">
   <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>결과물 ② 용산 IMAX 좌석 시야 미리보기</h2></div>
   <div class="body tall" style="display:grid;grid-template-columns:1.55fr 1fr;gap:40px">
-    <div><a href="https://cinema-seat-view-seven.vercel.app" target="_blank" rel="noopener"><img class="shot" style="height:600px" src="assets/cinema-seat-view.webp" alt="CGV 용산아이파크몰 IMAX관 M열 22번에서 본 3D 시야. 스크린까지 23m, 시야의 57%를 채운다는 숫자가 함께 뜬다"></a></div>
+    <div><a href="https://cinema-seat-view-seven.vercel.app" target="_blank" rel="noopener"><img class="shot" style="height:577px" src="assets/cinema-seat-view.webp" alt="실제 조작 움짤. 좌석 배치도에서 M열 22번을 누르면 그 자리 3D 시야와 거리 23m 같은 숫자가 뜨고, 드래그로 둘러본 뒤 배치도로 돌아가 C열 22번을 누르면 스크린이 훨씬 크게 보인다"></a><div class="cap" style="margin-top:16px;font-size:24px"><b>① 좌석 누르기</b> → <b>② 그 자리 3D 시야와 숫자</b> → <b>③ 드래그로 둘러보기</b> → <b>④ 앞자리 C열과 비교</b></div></div>
     <div>
       <ul class="dots">
         <li>예매 앱처럼 영화 → 시간 → 인원 → <b>좌석</b> 순서로 골라요</li>
@@ -252,7 +264,7 @@ th { font-size: 24px; }
 </section>
 
 <!-- ===== 5. 만든 과정 ===== -->
-<section class="slide" data-title="한양 1800은 이렇게 만들었어요">
+<section class="slide roomy" data-title="한양 1800은 이렇게 만들었어요">
   <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>한양 1800은 이렇게 만들었어요</h2></div>
   <div class="body tall">
     <div class="flow">
@@ -275,7 +287,7 @@ th { font-size: 24px; }
 </section>
 
 <!-- ===== 6. 6가지 부품 ===== -->
-<section class="slide" data-title="3D 월드의 6가지 부품">
+<section class="slide roomy" data-title="3D 월드의 6가지 부품">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>3D 월드는 6가지 부품으로 돼 있어요</h2></div>
   <div class="body tall"><div class="grid g3">
     <div class="card"><div class="tag">① 그리기</div><h3>화면에 3D를 그려요</h3><p>오늘 쓰는 것 · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></p></div>
@@ -289,7 +301,7 @@ th { font-size: 24px; }
 </section>
 
 <!-- ===== 6-2. 그리기와 물리 ===== -->
-<section class="slide" data-title="그리기와 물리: WebGL · WebGPU · Rapier">
+<section class="slide roomy" data-title="그리기와 물리: WebGL · WebGPU · Rapier">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>그리기와 물리는 서로 다른 일이에요</h2>
     <p class="lead">WebGL·WebGPU는 화면을 그리고, <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>는 움직임을 계산해요. 둘 중 하나를 고르는 게 아니라 같이 써요.</p></div>
   <div class="body"><table>
@@ -305,7 +317,7 @@ th { font-size: 24px; }
 </section>
 
 <!-- ===== 7. 다른 엔진 ===== -->
-<section class="slide" data-title="유니티·언리얼·고도는 언제?">
+<section class="slide roomy" data-title="유니티·언리얼·고도는 언제?">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>유니티·언리얼·고도는 언제 쓰나요?</h2></div>
   <div class="body tall"><table>
     <thead><tr><th style="width:18%">엔진</th><th style="width:31%">어울리는 작업</th><th style="width:27%">비용</th><th>웹으로 공유</th></tr></thead>
@@ -338,7 +350,7 @@ th { font-size: 24px; }
   <div class="foot"><span>출처: Rapier · three.js · Jolt Physics 공식 문서 (2026-12-05 확인)</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="오늘 쓰는 도구">
+<section class="slide roomy" data-title="오늘 쓰는 도구">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>오늘 쓰는 도구</h2></div>
   <div class="body tall"><table>
     <thead><tr><th style="width:18%">역할</th><th style="width:34%">입문 (영화관)</th><th>중급 (오픈 월드)</th></tr></thead>
@@ -373,7 +385,7 @@ th { font-size: 24px; }
   <div class="foot"><span>출처: 각 도구 공식 사이트 (2026-12-03 확인)</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="준비물: 계정">
+<section class="slide roomy" data-title="준비물: 계정">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ① 계정</h2>
     <p class="lead">AI는 유료 요금제 하나가 필요해요. 오늘 쓰는 모델이 무료에는 없어요</p></div>
   <div class="body"><div class="grid g2">
@@ -393,7 +405,7 @@ th { font-size: 24px; }
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="준비물: 에이전트 앱">
+<section class="slide roomy" data-title="준비물: 에이전트 앱">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ② 에이전트 앱 (아직 없다면, 하나만)</h2>
     <p class="lead">평소 쓰는 앱 하나만 설치해 두면 돼요. 터미널은 열지 않아요</p></div>
   <div class="body"><div class="grid g3">
@@ -420,7 +432,7 @@ th { font-size: 24px; }
   <div class="foot"><span>출처: 각 공식 다운로드·요금제 페이지, OpenAI GPT-6.2 발표 보도 (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="입문 지도">
+<section class="slide roomy" data-title="입문 지도">
   <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2>입문 지도: 프롬프트 하나로 좌석 시야 미리보기 만들기</h2></div>
   <div class="body tall">
     <div class="flow">
@@ -470,7 +482,7 @@ th { font-size: 24px; }
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="입문 · 영화관 프롬프트">
+<section class="slide roomy" data-title="입문 · 영화관 프롬프트">
   <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문</span>좌석 시야 미리보기 — 노란 칸만 바꿔요</h2></div>
   <div class="body tall" style="top:192px">
     <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기 · Windows · macOS 공통</div><button class="copy" type="button">복사</button>
@@ -535,7 +547,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="중급 지도">
+<section class="slide roomy" data-title="중급 지도">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>중급 지도: 나만의 오픈 월드를 Cloudflare + Neon으로</h2></div>
   <div class="body tall">
     <div class="flow">
@@ -588,7 +600,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="중급 ① 연결">
+<section class="slide roomy" data-title="중급 ① 연결">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ①</span>연결 — 설치·로그인·규칙을 한 번에</h2></div>
   <div class="body tall" style="top:192px">
     <div class="prompt full"><div class="lbl">프롬프트 · 어느 에이전트 앱이든 공통 · 그대로 붙여 넣기</div><button class="copy" type="button">복사</button>
@@ -609,7 +621,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a></span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="중급 ② 만들고 공개 — 설명">
+<section class="slide roomy" data-title="중급 ② 만들고 공개 — 설명">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ②</span>오픈 월드 프롬프트, 이렇게 써요</h2></div>
   <div class="body tall"><div class="grid g2">
     <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
@@ -632,7 +644,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="foot"><span>출처: Cloudflare Workers·Hyperdrive 요금 문서, Neon 무료 플랜 안내 (2026-12-05 확인)</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="중급 ② 만들고 공개">
+<section class="slide roomy" data-title="중급 ② 만들고 공개">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ②</span>나만의 3D 오픈 월드</h2></div>
   <div class="body tall" style="top:192px">
     <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
@@ -652,7 +664,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="foot"><span><b>먼저 물어보고 PRD를 보여 줘요</b> → "좋아" 하면 시작 · 바쁘면 "나머지는 추천대로" · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a></span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="더 키우기">
+<section class="slide roomy" data-title="더 키우기">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>더 키우고 싶을 때, 모듈을 하나씩 켜요</h2></div>
   <div class="body tall"><table>
     <thead><tr><th style="width:17%">하고 싶은 것</th><th>에이전트에게 할 말</th><th style="width:19%">쓰는 것</th></tr></thead>
@@ -670,13 +682,13 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
 
 <!-- ===== 15-①. 다른 주제 ① ===== -->
 <section class="slide" data-title="다른 주제 ① 보고 고르기">
-  <div class="head"><div class="sec"><i></i>더 해 보기 · 게임 말고 다른 주제</div><h2><span class="stepno">다른 주제 ①</span>보고 고르기: 좌석 시야 미리보기 · 상품 360도 뷰어</h2></div>
+  <div class="head"><div class="sec"><i></i>더 해 보기 · 게임 말고 다른 주제</div><h2><span class="stepno">다른 주제 ①</span>보고 고르기: TV 크기 비교기 · 상품 360도 뷰어</h2></div>
   <div class="body tall" style="top:192px">
-    <div class="prompt full"><div class="lbl">좌석 시야 미리보기 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
-<pre>좌석 시야 미리보기를 만들어 공개해 줘.
-[장소] <span class="s">[12줄 × 16석 계단식 영화관]</span>   [더 넣을 것] <span class="s">[없음]</span>
-- 배치도에서 자리를 누르면 그 자리 눈높이로 이동, 마우스·손가락 드래그로 360도 둘러보기
-- 앞사람 머리에 화면이 가리는 정도, 화면까지 거리와 시야각 표시
+    <div class="prompt full"><div class="lbl">TV 크기 비교기 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
+<pre>TV 크기 비교기를 만들어 공개해 줘.
+[거실] <span class="s">[소파에서 TV 벽까지 2.5m · 벽 폭 4m · 55·65·75·85인치 비교]</span>   [더 넣을 것] <span class="s">[없음]</span>
+- 소파에 앉은 눈높이에서 벽에 걸린 TV를 보고, 크기 버튼을 누르면 바로 바뀌기
+- 화면이 시야를 채우는 각도와 권장 시청 거리 표시, 위에서 본 배치도로 바꿔 보기
 [먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개), 답을 담아 AI 개발용 PRD를 PRD.md로 써서 보여 줘. 내가 좋다고 하면 시작해
 [만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 자동화 도구는 새로 설치하지 마
 [공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
@@ -746,20 +758,20 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="foot"><span><b>먼저 나에게 물어보고 PRD(요청서)를 보여 줘요</b> → "좋아" 하면 만들고 공개해요 · 바쁘면 "나머지는 추천대로" · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></span><span class="pg"></span></div>
 </section>
 
-<!-- ===== 21. 1분 발표 ===== -->
-<section class="slide" data-title="1분 발표">
-  <div class="head"><div class="sec"><i></i>5부 · 발표</div><h2>1분 발표: 링크 띄우고 하나만 자랑해요</h2></div>
+<!-- ===== 21. 제작물 공유 ===== -->
+<section class="slide roomy" data-title="제작물 공유">
+  <div class="head"><div class="sec"><i></i>5부 · 공유</div><h2>서로 만든 걸 열어 보며 구경해요</h2></div>
   <div class="body"><div class="grid g3">
-    <div class="stat"><div class="n">1</div><div class="l">링크 띄우기</div><div class="d">공개 주소(workers.dev · vercel.app)나 내 화면을 띄워요</div></div>
-    <div class="stat"><div class="n">2</div><div class="l">하나만 자랑</div><div class="d">제일 마음에 드는 장면이나 기능 하나</div></div>
-    <div class="stat"><div class="n">3</div><div class="l">다음에 할 것</div><div class="d">막혔던 점이나 다음에 더할 엔진</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">단톡방에 올리기</div><div class="d">공개 주소(workers.dev · vercel.app)와 한 줄 소개. 주소가 없으면 화면 캡처도 좋아요</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">서로 열어 보기</div><div class="d">올라온 링크를 눌러 직접 걸어 보고, 옆자리 화면도 구경해요</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">한마디 남기기</div><div class="d">좋았던 점 하나, 궁금한 프롬프트 하나. 잘 된 프롬프트는 같이 나눠요</div></div>
   </div>
-  <div class="info" style="margin-top:40px">오전에는 <b>10명까지</b> 발표해요. 나머지는 오후 공유 시간(14:00–18:00)에 이어서 봐요.</div></div>
+  <div class="info" style="margin-top:40px">앞 화면에서는 올라온 링크 몇 개를 같이 열어 봐요. 나머지는 오후 공유 시간(14:00–18:00)에 이어서 둘러봐요.</div></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
 <!-- ===== 22. 정리 ===== -->
-<section class="slide" data-title="정리와 주의할 점">
+<section class="slide roomy" data-title="정리와 주의할 점">
   <div class="head"><div class="sec"><i></i>정리</div><h2>정리, 그리고 주의할 점</h2></div>
   <div class="body tall"><div class="grid g2">
     <div class="card"><h3>오늘 한 것</h3>
