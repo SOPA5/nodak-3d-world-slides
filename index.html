@@ -192,7 +192,7 @@ th { font-size: 24px; }
     <p class="lead">보고 → 배우고 → 따라 만들고 → 내 것으로 키우고 → 보여 줘요</p></div>
   <div class="body">
     <div class="tl">
-      <div class="blk"><div class="tm">11:00–11:15</div><div class="nm">결과물 보기</div><div class="ds">한양 1800과 3D 홈페이지</div><div class="mn">15분</div></div>
+      <div class="blk"><div class="tm">11:00–11:15</div><div class="nm">결과물 보기</div><div class="ds">한양 1800과 좌석 시야</div><div class="mn">15분</div></div>
       <div class="blk"><div class="tm">11:15–11:35</div><div class="nm">엔진과 준비</div><div class="ds">3D 월드의 부품, 도구, 계정</div><div class="mn">20분</div></div>
       <div class="blk"><div class="tm">11:35–11:55</div><div class="nm">입문 실습</div><div class="ds">3D 영화관 좌석 시야, 프롬프트 하나</div><div class="mn">20분</div></div>
       <div class="blk"><div class="tm">11:55–12:15</div><div class="nm">내 월드 키우기 (중급)</div><div class="ds">나만의 오픈 월드, Cloudflare + Neon</div><div class="mn">20분</div></div>
@@ -213,7 +213,7 @@ th { font-size: 24px; }
       <ul class="dots">
         <li>보부상이 되어 물건을 나르고, 말을 타고, 집 안에 들어가요</li>
         <li>설치 없이 <b>브라우저에서 바로</b> 실행돼요</li>
-        <li>특정 게임을 따라 만든 게 아니라 오픈월드 장르를 참고한 <b>오리지널 작품</b>이에요</li>
+        <li>레퍼런스는 <b>GTA6</b>. "GTA6 같은 3D 오픈월드"를 요청하고 무대를 조선 한양으로 바꾼 <b>조선판 GTA6</b>예요</li>
       </ul>
       <div class="card" style="margin-top:28px"><div class="tag">직접 해 보기</div><h3 style="font-size:28px;word-break:break-all"><a href="https://hanyang-1800.cma4278.workers.dev" target="_blank" rel="noopener">한양 1800 열기</a></h3><p style="word-break:break-all">hanyang-1800.cma4278.workers.dev</p><p>WASD 이동 · Shift 달리기 · F 말 타기</p></div>
     </div>
@@ -233,23 +233,19 @@ th { font-size: 24px; }
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<!-- ===== 4. 3D 홈페이지 ===== -->
-<section class="slide" data-title="결과물 ② 3D 홈페이지">
-  <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>결과물 ② 걸어 다니는 3D 홈페이지</h2></div>
-  <div class="body tall" style="display:grid;grid-template-columns:1.4fr 1fr;gap:40px">
-    <!-- DEMO-SLOT: 스크린샷 assets/home3d.webp, 링크 주소를 넣는 자리 -->
-    <!-- 넣는 법: 아래 div 안의 글자를 지우고 <a href="데모 주소" target="_blank" rel="noopener"><img class="shot" style="height:640px" src="assets/home3d.webp" alt="3D 홈페이지 화면"></a> 로 바꿔요. 걸어 다니는 모습은 움짤(애니메이션 WebP)로 넣어요 -->
-    <div id="demo-slot" class="demo">시연에서 보여 드려요<small>(스크린샷과 링크가 들어갈 자리)</small></div>
+<!-- ===== 4. 영화관 좌석 시야 ===== -->
+<section class="slide" data-title="결과물 ② 영화관 좌석 시야">
+  <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>결과물 ② 용산 IMAX 좌석 시야 미리보기</h2></div>
+  <div class="body tall" style="display:grid;grid-template-columns:1.55fr 1fr;gap:40px">
+    <div><a href="https://cinema-seat-view-seven.vercel.app" target="_blank" rel="noopener"><img class="shot" style="height:600px" src="assets/cinema-seat-view.webp" alt="CGV 용산아이파크몰 IMAX관 M열 22번에서 본 3D 시야. 스크린까지 23m, 시야의 57%를 채운다는 숫자가 함께 뜬다"></a></div>
     <div>
-      <h4 style="margin:0 0 18px;font-size:28px;font-weight:800">3D 홈페이지는 이런 거예요</h4>
       <ul class="dots">
-        <li>방문자가 공간을 걸어 다니며 둘러봐요</li>
-        <li>전시물을 누르면 설명과 실제 링크가 열려요</li>
-        <li>휴대폰에서는 화면 조이스틱으로 움직여요</li>
-        <li>3D가 어려운 사람을 위해 "일반 페이지로 보기"를 같이 둬요</li>
+        <li>예매 앱처럼 영화 → 시간 → 인원 → <b>좌석</b> 순서로 골라요</li>
+        <li>좌석을 누르면 <b>그 자리 눈높이의 3D 시야</b>로 바뀌어요</li>
+        <li>스크린까지 거리 · 올려다보는 각도 · 앞사람에 가리는 정도를 숫자로 보여 줘요</li>
+        <li>좌석 2개 비교, 입구부터 걸어서 앉기도 돼요</li>
       </ul>
-      <div class="info" style="margin-top:24px"><b>어울리는 곳</b> — 포트폴리오 · 작품 전시 · 브랜드 쇼룸 · 행사 안내</div>
-      <p class="links"><b>참고</b> · <a href="https://bruno-simon.com" target="_blank" rel="noopener">Bruno Simon 포트폴리오</a> · <a href="https://artsandculture.google.com" target="_blank" rel="noopener">Google Arts &amp; Culture</a>(포켓 갤러리)</p>
+      <div class="card" style="margin-top:28px"><div class="tag">직접 해 보기</div><h3 style="font-size:28px;word-break:break-all"><a href="https://cinema-seat-view-seven.vercel.app" target="_blank" rel="noopener">좌석 시야 미리보기 열기</a></h3><p style="word-break:break-all">cinema-seat-view-seven.vercel.app</p><p>입문 실습에서 이걸 프롬프트 하나로 만들어요</p></div>
     </div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
