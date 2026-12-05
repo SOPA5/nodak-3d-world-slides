@@ -340,7 +340,7 @@ th { font-size: 24px; }
     </tbody></table>
     <div class="info" style="margin-top:28px"><b>한양 1800</b>은 <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>의 WebGPU 방식으로 그리고(안 되는 브라우저는 WebGL2로 자동 전환), 물리는 Rapier로 계산해요. 오늘 실습 1·2 프롬프트가 모두 같은 방식이에요.</div>
   </div>
-  <div class="foot"><span>출처: three.js WebGPURenderer 공식 안내 (2026-12-03 확인)</span><span class="pg"></span></div>
+  <div class="foot"><span>출처: three.js WebGPURenderer 공식 안내(r187), caniuse (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
 <!-- ===== 7. 다른 엔진 ===== -->
@@ -356,7 +356,7 @@ th { font-size: 24px; }
     </tbody></table>
     <div class="info" style="margin-top:32px">오늘 목표는 <b>링크 하나로 보여 주기</b>라서 웹(<a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>)으로 만들어요. 스토어에 올릴 게임이 목표면 세 엔진을 살펴보세요.</div>
   </div>
-  <div class="foot"><span>출처: Unity · Epic Games · Godot 공식 사이트 (2026-12-03 확인)</span><span class="pg"></span></div>
+  <div class="foot"><span>출처: Unity · Epic Games · Godot 공식 사이트 (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="역할별 물리 방식">
@@ -374,7 +374,7 @@ th { font-size: 24px; }
     </tbody></table>
     <div class="info" style="margin-top:24px">프롬프트에는 역할만 적고 <b>"알맞은 방식을 골라 이유를 알려 줘"</b>라고 해요. 에이전트가 이 표처럼 골라요.</div>
   </div>
-  <div class="foot"><span>출처: Rapier · three.js · Jolt Physics 공식 문서 (2026-12-05 확인)</span><span class="pg"></span></div>
+  <div class="foot"><span>출처: Rapier · three.js · Jolt Physics 공식 문서 (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
 <section class="slide roomy" data-title="오늘 쓰는 도구">
@@ -385,10 +385,10 @@ th { font-size: 24px; }
       <tr><td><b>그리기</b></td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · WebGPU (안 되면 WebGL)</td><td>같은 방식 + <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a></td></tr>
       <tr><td><b>물리</b></td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> (주소로 불러오기, 설치 없음)</td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> (프로젝트에 설치)</td></tr>
       <tr><td><b>서버·DB</b></td><td>없음</td><td><a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a></td></tr>
-      <tr><td><b>공개·저장</b></td><td>원하면 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></td><td><a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · Cloudflare · Neon (도구 설치·연결은 에이전트가)</td></tr>
+      <tr><td><b>공개·저장</b></td><td><a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> (도구 설치는 에이전트가)</td><td><a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · Cloudflare · Neon (도구 설치·연결은 에이전트가)</td></tr>
       <tr><td><b>에이전트 스킬</b></td><td>없음</td><td><a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a> · <a href="https://neon.com/docs/ai/agent-skills" target="_blank" rel="noopener">Neon 스킬</a> (에이전트가 설치)</td></tr>
     </tbody></table>
-    <div class="ok" style="margin-top:36px">실습 1은 <b>설치할 게 없어요</b>. 실습 2는 <b>연결 프롬프트 하나</b>가 설치와 로그인을 해요.</div>
+    <div class="ok" style="margin-top:36px">실습 1은 만들 때 설치가 없고, <b>공개할 때만</b> Git·Vercel 도구를 에이전트가 설치해요. 실습 2는 <b>연결 프롬프트 하나</b>가 설치와 로그인을 해요.</div>
   </div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
@@ -401,15 +401,15 @@ th { font-size: 24px; }
     <thead><tr><th style="width:24%">도구</th><th style="width:42%">하는 일</th><th>이럴 때 써요</th></tr></thead>
     <tbody>
       <tr><td><b><a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a> · <a href="https://www.blockbench.net" target="_blank" rel="noopener">Blockbench</a></b></td><td>3D 모델을 직접 만들고 고치는 무료 오픈소스 프로그램. GLB 파일로 내보내요. 블록 모양은 Blockbench가 더 쉬워요</td><td>건물·소품·캐릭터를 직접 만들 때</td></tr>
-      <tr><td><b><a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy</a></b></td><td>글이나 그림으로 3D 모델을 만드는 AI 서비스. 무료는 조건이 있어요</td><td>모델링 없이 소품이 빨리 필요할 때</td></tr>
+      <tr><td><b><a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy</a></b></td><td>글이나 그림으로 3D 모델을 만드는 AI 서비스. 무료는 다운로드 월 10회, 출처 표기(CC BY)가 필요해요</td><td>모델링 없이 소품이 빨리 필요할 때</td></tr>
       <tr><td><b><a href="https://www.mixamo.com" target="_blank" rel="noopener">Mixamo</a></b></td><td>캐릭터에 뼈대와 걷기 같은 동작을 붙여요. 무료, Adobe 계정 필요</td><td>캐릭터를 움직이게 할 때</td></tr>
-      <tr><td><b><a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> · <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a></b></td><td>무료로 받아 쓰는 모델·질감 모음. 받기 전에 라이선스를 확인해요</td><td>직접 만들 시간이 없을 때</td></tr>
+      <tr><td><b><a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> · <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a></b></td><td>무료로 받아 쓰는 모델·질감 모음. Poly Haven·Kenney는 CC0, Quaternius는 자산 재배포 금지</td><td>직접 만들 시간이 없을 때</td></tr>
       <tr><td><b>이미지 생성 AI</b></td><td>벽·바닥·지붕 같은 질감 그림을 만들어요</td><td>한양 1800은 질감 6장을 이렇게 만들었어요</td></tr>
       <tr><td><b><a href="https://spline.design" target="_blank" rel="noopener">Spline</a></b></td><td>코드 없이 웹 3D 장면을 디자인하는 서비스. 오픈소스가 아니고 무료는 로고가 붙어요</td><td>걸어 다니는 월드보다 장식용 3D 장면에</td></tr>
     </tbody></table>
-    <div class="ok" style="margin-top:24px">모델 파일(GLB)을 <b>models 폴더</b>에 넣어 두면 실습 2 프롬프트가 알아서 써요.</div>
+    <div class="ok" style="margin-top:24px">모델 파일(GLB)이 있으면 <b>models 폴더</b>에 넣고, 실습 2 프롬프트의 [더 넣을 것]에 "models 폴더의 GLB 쓰기"라고 적어요.</div>
   </div>
-  <div class="foot"><span>출처: 각 도구 공식 사이트 (2026-12-03 확인)</span><span class="pg"></span></div>
+  <div class="foot"><span>출처: 각 도구 공식 사이트·라이선스 페이지 (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
 <section class="slide roomy" data-title="준비물: 계정">
@@ -419,7 +419,7 @@ th { font-size: 24px; }
     <div class="card"><div class="tag">실습 1</div>
       <ul class="dots" style="margin-top:10px">
         <li>AI 요금제 하나: Claude Pro · ChatGPT Plus · Google AI Pro 이상</li>
-        <li>공개하고 싶으면 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> (GitHub로 가입)</li>
+        <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> (Vercel은 GitHub로 가입)</li>
       </ul></div>
     <div class="card"><div class="tag">실습 2</div>
       <ul class="dots" style="margin-top:10px">
@@ -440,13 +440,13 @@ th { font-size: 24px; }
       <ul class="dots" style="margin-top:10px">
         <li><a href="https://claude.com/download" target="_blank" rel="noopener">Claude 데스크톱 앱</a> 설치</li>
         <li><b>Code</b> → Local → 작업 폴더</li>
-        <li>Pro 이상 · <b>Opus 5.5</b><br>Fable 5.2는 Pro 추가 크레딧 · Max부터 포함</li>
+        <li>Pro 이상 · <b>Opus 5.5</b><br>Fable 5.2는 Pro 추가 크레딧 · Max는 주간 한도 절반까지 포함</li>
       </ul></div>
     <div class="card"><div class="tag">ChatGPT</div>
       <ul class="dots" style="margin-top:10px">
         <li><a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT 데스크톱 앱</a> 설치</li>
-        <li><b>Codex</b> → 내 컴퓨터 → 작업 폴더</li>
-        <li>Plus 이상 · <b>GPT-6.2 Astra</b></li>
+        <li><b>Codex</b> → 폴더 열기 → This computer</li>
+        <li>Plus 이상 · <b>GPT-6.2 Astra</b><br>일반 채팅이 아니라 Codex에서</li>
       </ul></div>
     <div class="card"><div class="tag">그 밖에</div>
       <ul class="dots" style="margin-top:10px">
@@ -456,11 +456,11 @@ th { font-size: 24px; }
       </ul></div>
   </div>
   <div class="warn" style="margin-top:32px">3D 월드는 <b>Fable 5.2 · GPT-6.2 Astra · Opus 5.5 · Gemini 4 Neon</b> 중 하나로만 만들어요. 앱의 모델 선택에서 골라요. 설치 뒤 <b>작업 폴더</b>도 하나 골라 두세요.</div></div>
-  <div class="foot"><span>출처: 각 공식 다운로드·요금제 페이지, OpenAI GPT-6.2 발표 보도 (2026-12-06 확인)</span><span class="pg"></span></div>
+  <div class="foot"><span>출처: Anthropic·OpenAI·Google 공식 요금제·모델 안내, 각 다운로드 페이지 (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
 <section class="slide roomy" data-title="실습 1 지도">
-  <div class="head"><div class="sec"><i></i>3부 · 실습 1</div><h2>실습 1 지도: 프롬프트 하나로 좌석 시야 미리보기 만들기</h2></div>
+  <div class="head"><div class="sec"><i></i>3부 · 실습 1</div><h2>실습 1 지도: 프롬프트 하나로 예매부터 관람까지</h2></div>
   <div class="body tall">
     <div class="flow">
       <div class="st"><div class="k">준비</div><div class="t">에이전트 열기</div></div><div class="ar">›</div>
@@ -472,7 +472,7 @@ th { font-size: 24px; }
       <div class="card"><div class="tag">에이전트 여는 법</div>
         <ul class="dots" style="margin-top:6px">
           <li><a href="https://claude.com/download" target="_blank" rel="noopener">Claude 앱</a>: Code → Local → 작업 폴더</li>
-          <li><a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT 앱</a>: Codex → 내 컴퓨터 → 작업 폴더</li>
+          <li><a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT 앱</a>: Codex → 폴더 열기 → This computer</li>
           <li>다른 에이전트 앱도 작업 폴더만 고르면 돼요</li>
         </ul></div>
       <div class="card hl"><div class="tag">결과</div>
@@ -487,7 +487,7 @@ th { font-size: 24px; }
 </section>
 
 <section class="slide roomy" data-title="실습 1 · 영화관 설명">
-  <div class="head"><div class="sec"><i></i>3부 · 실습 1</div><h2><span class="stepno">실습 1</span>예매할 때 보는 좌석 시야, 이렇게 따라 해요</h2></div>
+  <div class="head"><div class="sec"><i></i>3부 · 실습 1</div><h2><span class="stepno">실습 1</span>예매부터 관람까지, 이렇게 따라 해요</h2></div>
   <div class="body tall"><div class="grid g2">
     <div class="card"><div class="tag">만들어지는 것</div>
       <ul class="dots" style="margin-top:6px">
@@ -498,7 +498,7 @@ th { font-size: 24px; }
       </ul></div>
     <div class="card"><div class="tag">노란 칸 바꾸는 법</div>
       <ul class="dots" style="margin-top:6px">
-        <li><b>상영관 이름</b> 두 곳: 자주 가는 상영관으로</li>
+        <li><b>상영관 이름</b>: 자주 가는 상영관으로</li>
         <li><b>크기·좌석 수</b>: 모르면 비워도 에이전트가 찾아봐요</li>
       </ul></div>
     <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">예매하고 좌석을 누르면 그 자리 시야가 뜨고, 입장해서 내 자리에 앉아요. 공개 주소도 열려요.</p></div>
@@ -519,7 +519,7 @@ th { font-size: 24px; }
 - 앞쪽은 완만하고 뒤쪽은 가파른 계단식으로 만들어, 앞사람 머리가 실제로 시야를 가리게
 
 [예매 흐름 — CGV처럼]
-1. 영화: 지금 <span class="s">[용산 IMAX]</span>에서 실제로 상영·예매 중인 영화만 보여 줌. CGV 공식 포스터, 관람 등급, 상영 시간을 넣고 확인한 날짜를 표시
+1. 영화: 지금 이 상영관에서 실제로 상영·예매 중인 영화만 보여 줌. CGV 공식 포스터, 관람 등급, 상영 시간을 넣고 확인한 날짜를 표시
 2. 날짜·회차: 실제 시간표와 남은 좌석 수. 매진된 회차는 고를 수 없게
 3. 인원: 일반·청소년·우대. 남은 좌석 수보다 많이 고를 수 없게
 4. 좌석: 위에서 본 좌석 지도. 팔린 자리는 고를 수 없게
@@ -544,12 +544,12 @@ th { font-size: 24px; }
 [보기·기술]
 - 실사 느낌: 카펫과 좌석 천 질감, 계단 LED, 벽등, 영사기 빛줄기, 은은하게 번지는 빛
 - three.js는 WebGPU로 그리고 안 되면 WebGL로 자동 전환, 걷기·계단·충돌은 Rapier 물리로. 둘 다 jsDelivr 주소로 불러오고 버전은 npm 저장소에서 확인한 최신 번호로 고정
-- 더블클릭으로 열려야 하고, 사이트 아이콘을 넣고, 새 프로그램은 설치하지 마
+- 더블클릭으로 열려야 하고, 사이트 아이콘을 넣고, 만들 때는 새 프로그램을 설치하지 마
 
 [검증·배포]
 - 브라우저로 직접 열어 확인: 예매 → 입장 → 걷기 → 앉기, 둘러보기, 파일 올리기를 WebGPU와 WebGL에서 모두
 - 모든 열의 양 끝 좌석과 통로 옆 좌석까지 걸어갈 수 있는지, 콘솔 오류가 없는지 확인
-- 끝나면 git 커밋·푸시하고 Vercel에 배포. 주소와 확인할 것 세 가지를 알려 줘</pre></div>
+- 끝나면 공개: 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 주소와 확인할 것 세 가지를 알려 줘</pre></div>
   </div>
   <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a></span><span class="pg"></span></div>
 </section>
@@ -577,22 +577,21 @@ th { font-size: 24px; }
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="고쳐 보고, 원하면 공개">
-  <div class="head"><div class="sec"><i></i>3부 · 실습 1</div><h2>고쳐 보고, 원하면 공개해요</h2></div>
+<section class="slide" data-title="고쳐 보고 다시 배포">
+  <div class="head"><div class="sec"><i></i>3부 · 실습 1</div><h2>고쳐 보고, 다시 배포해요</h2></div>
   <div class="body tall" style="top:200px"><div class="split">
     <div>
       <div class="prompt"><div class="lbl">고치기 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기</div><button class="copy" type="button">복사</button>
 <pre><span class="s">[바꿀 것]</span>으로 고쳐 줘.
 고치기 전에 지금 파일을 백업해 두고, 고친 뒤 다시 열어 이상 없는지 확인해 줘</pre></div>
-      <div class="prompt" style="margin-top:20px"><div class="lbl">공개하고 싶으면 · Vercel</div><button class="copy" type="button">복사</button>
-<pre>방금 만든 좌석 시야 미리보기를 Vercel로 공개해 줘.
-Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내가 브라우저에서 할게.
-비밀번호·토큰은 파일에 넣지 말고, 공개 주소가 실제로 열리는지 확인해 줘</pre></div>
+      <div class="prompt" style="margin-top:20px"><div class="lbl">다시 배포 · 그대로 붙여 넣기</div><button class="copy" type="button">복사</button>
+<pre>고친 내용을 Git에 커밋하고 GitHub에 올린 뒤 Vercel production에 다시 배포해 줘.
+토큰은 파일에 넣지 말고, 공개 주소에서 바뀐 내용이 보이는지 확인해 줘</pre></div>
       <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></p>
     </div>
     <div class="side">
-      <div class="card"><h4>먼저 확인</h4><p style="font-size:24px">index.html을 더블클릭하고, 앞줄·가운데·뒷줄 좌석을 눌러 비교해 봐요.</p></div>
-      <div class="card"><h4>[바꿀 것] 예시</h4><p style="font-size:24px">스크린에 영화 장면 띄우기 · 좌석 등급별 색 · 다른 상영관 추가</p></div>
+      <div class="card"><h4>먼저 확인</h4><p style="font-size:24px">cinema/index.html을 더블클릭하고, 앞줄·가운데·뒷줄 좌석을 눌러 비교해 봐요.</p></div>
+      <div class="card"><h4>[바꿀 것] 예시</h4><p style="font-size:24px">좌석 등급별 색 · 다른 상영관 추가 · 매점에서 팝콘 사기</p></div>
       <div class="card"><h4>망가졌을 때</h4><p style="font-size:24px">"백업으로 되돌려 줘" 한마디면 돌아가요.</p></div>
     </div>
   </div></div>
@@ -643,8 +642,8 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
     <thead><tr><th style="width:19%">단계</th><th style="width:27%">Claude 앱 (Code)</th><th style="width:27%">ChatGPT 앱 (Codex)</th><th>그 밖의 앱 (예: Antigravity)</th></tr></thead>
     <tbody>
       <tr><td><b>1. 설치</b></td><td colspan="3">14번 장의 앱 하나</td></tr>
-      <tr><td><b>2. 열기</b></td><td>Code → Local → 작업 폴더</td><td>Codex → 내 컴퓨터 → 작업 폴더</td><td>작업 폴더 열기</td></tr>
-      <tr><td><b>3. 요금제·모델</b></td><td>Pro 이상 · Opus 5.5 (Fable 5.2는 Pro 추가 크레딧 · Max부터 포함)</td><td>Plus 이상 · GPT-6.2 Astra</td><td>Google AI Pro 이상 · Gemini 4 Neon</td></tr>
+      <tr><td><b>2. 열기</b></td><td>Code → Local → 작업 폴더</td><td>Codex → 폴더 열기 → This computer</td><td>작업 폴더 열기</td></tr>
+      <tr><td><b>3. 요금제·모델</b></td><td>Pro 이상 · Opus 5.5 (Fable 5.2 조건은 14번 장)</td><td>Plus 이상 · GPT-6.2 Astra (Codex에서)</td><td>Google AI Pro 이상 · Gemini 4 Neon</td></tr>
       <tr><td><b>4. 규칙 파일</b></td><td>CLAUDE.md → AGENTS.md를 불러와요</td><td>AGENTS.md를 바로 읽어요</td><td>AGENTS.md를 바로 읽어요</td></tr>
       <tr><td><b>5. 연결 프롬프트</b></td><td colspan="3">다음 장 프롬프트를 붙여 넣으면 GitHub · Cloudflare · Neon 로그인과 스킬 설치를 맞춰 줘요</td></tr>
       <tr><td><b>6. 이어서 하기</b></td><td colspan="3">같은 폴더를 다시 열면 규칙 파일을 읽고 이어서 해요. 다른 에이전트로 바꿔도 같아요</td></tr>
@@ -710,10 +709,10 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
       </ul>
       <p style="font-size:24px">예시: 우주 정거장 + 산소 모으기 · 공룡 섬 + 지프로 알 찾기</p></div>
     <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:25px;margin-top:4px">workers.dev 주소에서 플레이하고, 랭킹을 남긴 뒤 새로고침해도 남아 있어요.</p></div>
-    <div class="warn" style="align-self:start">무료 한도: Workers 하루 10만 요청, Hyperdrive 하루 10만 쿼리. Neon도 무료 한도가 있어요. 저장소는 공개돼요.</div>
+    <div class="warn" style="align-self:start">무료 한도: Workers 하루 10만 요청, Hyperdrive 하루 10만 쿼리. Neon 무료는 프로젝트당 1GB · 월 100 CU-시간. 저장소는 공개돼요.</div>
   </div>
   <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a></p></div>
-  <div class="foot"><span>출처: Cloudflare Workers·Hyperdrive 요금 문서, Neon 무료 플랜 안내 (2026-12-05 확인)</span><span class="pg"></span></div>
+  <div class="foot"><span>출처: Cloudflare Workers·Hyperdrive 요금 문서, Neon 요금제 (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
 <section class="slide roomy" data-title="실습 2-② 만들고 공개">
@@ -842,7 +841,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
     <div class="stat"><div class="n">2</div><div class="l">서로 열어 보기</div><div class="d">올라온 링크를 눌러 직접 걸어 보고, 옆자리 화면도 구경해요</div></div>
     <div class="stat"><div class="n">3</div><div class="l">한마디 남기기</div><div class="d">좋았던 점 하나, 궁금한 프롬프트 하나. 잘 된 프롬프트는 같이 나눠요</div></div>
   </div>
-  <div class="info" style="margin-top:40px">앞 화면에서는 올라온 링크 몇 개를 같이 열어 봐요. 나머지는 오후 공유 시간(14:00–18:00)에 이어서 둘러봐요.</div></div>
+  <div class="info" style="margin-top:40px">앞 화면에서는 올라온 링크 몇 개를 같이 열어 봐요. 나머지는 오후 모각 시간(14:00–18:00)에 이어서 둘러봐요.</div></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
@@ -853,14 +852,14 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
     <div class="card"><h3>오늘 한 것</h3>
       <ul class="dots" style="margin-top:16px">
         <li>그리기 <b><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></b> · 물리 <b><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a></b>(방식은 월드에 맞게)</li>
-        <li>실습 1: 프롬프트 하나로 좌석 시야 미리보기 (원하면 Vercel 공개)</li>
+        <li>실습 1: 프롬프트 하나로 예매부터 관람까지, GitHub · Vercel 공개</li>
         <li>실습 2: Vite → <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a> Workers + <a href="https://neon.com" target="_blank" rel="noopener">Neon</a></li>
         <li>실습 2 프롬프트는 연결 하나, 만들고 공개 하나</li>
       </ul></div>
     <div class="card"><h3>주의할 점</h3>
       <ul class="dots" style="margin-top:16px">
         <li>비밀번호·DB 연결 문자열은 시크릿에만, 저장소에 넣지 마세요</li>
-        <li><a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> 무료(Hobby)는 개인·비상업용이에요</li>
+        <li><a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> 무료(Hobby)는 이용약관상 개인·비상업용이에요</li>
         <li><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a>·Neon은 무료 한도를 확인하고, 안 쓰는 건 내려요</li>
         <li>스킬은 설치 전에 내용을 읽어요</li>
         <li>AI 결과는 직접 실행해서 확인해요</li>
