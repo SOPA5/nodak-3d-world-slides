@@ -175,6 +175,7 @@ th { font-size: 24px; }
 .roomy .tl .tm { font-size: 25px; } .roomy .tl .nm { font-size: 34px; } .roomy .tl .ds { font-size: 27px; } .roomy .tl .mn { font-size: 25px; }
 .roomy .stat .n { font-size: 80px; } .roomy .stat .l { font-size: 32px; } .roomy .stat .d { font-size: 28px; }
 .roomy .links { font-size: 27px; }
+.slide { word-break: keep-all; overflow-wrap: anywhere; } /* 한국어는 낱말 단위로 줄바꿈 */
 .roomy .prompt .lbl { font-size: 22px; } .roomy .prompt.full pre { font-size: 25px; line-height: 1.5; }
 </style>
 </head>
@@ -207,7 +208,7 @@ th { font-size: 24px; }
       <div class="blk"><div class="tm">11:00–11:15</div><div class="nm">결과물 보기</div><div class="ds">한양 1800과 좌석 시야</div><div class="mn">15분</div></div>
       <div class="blk"><div class="tm">11:15–11:35</div><div class="nm">엔진과 준비</div><div class="ds">3D 월드의 부품, 도구, 계정</div><div class="mn">20분</div></div>
       <div class="blk"><div class="tm">11:35–11:55</div><div class="nm">입문 실습</div><div class="ds">3D 영화관 좌석 시야, 프롬프트 하나</div><div class="mn">20분</div></div>
-      <div class="blk"><div class="tm">11:55–12:15</div><div class="nm">내 월드 키우기 (중급)</div><div class="ds">나만의 오픈 월드, Cloudflare + Neon</div><div class="mn">20분</div></div>
+      <div class="blk"><div class="tm">11:55–12:15</div><div class="nm">중급 실습</div><div class="ds">나만의 오픈 월드, Cloudflare + Neon</div><div class="mn">20분</div></div>
       <div class="blk"><div class="tm">12:15–12:30</div><div class="nm">제작물 공유</div><div class="ds">링크 올리고 서로 둘러보기</div><div class="mn">15분</div></div>
     </div>
     <div class="ok" style="margin-top:40px">입문은 다 같이 따라 하고, 중급은 되는 만큼. <b>오후 모각 시간에 이어서 해요.</b></div>
@@ -249,7 +250,7 @@ th { font-size: 24px; }
 <section class="slide" data-title="결과물 ② 영화관 좌석 시야">
   <div class="head"><div class="sec"><i></i>1부 · 결과물</div><h2>결과물 ② 용산 IMAX 좌석 시야 미리보기</h2></div>
   <div class="body tall" style="display:grid;grid-template-columns:1.55fr 1fr;gap:40px">
-    <div><a href="https://cinema-seat-view-seven.vercel.app" target="_blank" rel="noopener"><img class="shot" style="height:577px" src="assets/cinema-seat-view.webp" alt="실제 조작 움짤. 좌석 배치도에서 M열 22번을 누르면 그 자리 3D 시야와 거리 23m 같은 숫자가 뜨고, 드래그로 둘러본 뒤 배치도로 돌아가 C열 22번을 누르면 스크린이 훨씬 크게 보인다"></a><div class="cap" style="margin-top:16px;font-size:24px"><b>① 좌석 누르기</b> → <b>② 그 자리 3D 시야와 숫자</b> → <b>③ 드래그로 둘러보기</b> → <b>④ 앞자리 C열과 비교</b></div></div>
+    <div><a href="https://cinema-seat-view-seven.vercel.app" target="_blank" rel="noopener"><img class="shot" style="height:577px" src="assets/cinema-seat-view.gif" alt="실제 조작 움짤. 좌석 배치도에서 M열 22번을 누르면 그 자리 3D 시야와 거리 23m 같은 숫자가 뜨고, 드래그로 둘러본 뒤 배치도로 돌아가 C열 22번을 누르면 스크린이 훨씬 크게 보인다"></a><div class="cap" style="margin-top:16px;font-size:24px"><b>① 좌석 누르기</b> → <b>② 그 자리 3D 시야와 숫자</b> → <b>③ 드래그로 둘러보기</b> → <b>④ 앞자리 C열과 비교</b></div></div>
     <div>
       <ul class="dots">
         <li>예매 앱처럼 영화 → 시간 → 인원 → <b>좌석</b> 순서로 골라요</li>
@@ -459,7 +460,7 @@ th { font-size: 24px; }
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="입문 · 영화관 설명">
+<section class="slide roomy" data-title="입문 · 영화관 설명">
   <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문</span>예매할 때 보는 좌석 시야, 이렇게 따라 해요</h2></div>
   <div class="body tall"><div class="grid g2">
     <div class="card"><div class="tag">만들어지는 것</div>
@@ -565,7 +566,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="에이전트별 연결 가이드">
+<section class="slide roomy" data-title="에이전트별 연결 가이드">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>에이전트별 연결 가이드: 어떤 에이전트든 같은 프롬프트</h2></div>
   <div class="body tall"><table>
     <thead><tr><th style="width:19%">단계</th><th style="width:27%">Claude 앱 (Code)</th><th style="width:27%">ChatGPT 앱 (Codex)</th><th>그 밖의 앱 (예: Antigravity)</th></tr></thead>
@@ -582,7 +583,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="중급 ① 연결 — 설명">
+<section class="slide roomy" data-title="중급 ① 연결 — 설명">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ①</span>연결 프롬프트, 이렇게 써요</h2></div>
   <div class="body tall"><div class="grid g2">
     <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
