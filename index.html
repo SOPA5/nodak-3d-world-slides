@@ -350,8 +350,8 @@ th { font-size: 24px; }
       <tr><td><b>그리기</b></td><td><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · WebGPU (안 되면 WebGL)</td><td>같은 방식 + <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a></td></tr>
       <tr><td><b>물리</b></td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> (주소로 불러오기, 설치 없음)</td><td><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> (프로젝트에 설치)</td></tr>
       <tr><td><b>서버·DB</b></td><td>없음</td><td><a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a></td></tr>
-      <tr><td><b>기록·공개</b></td><td>원하면 <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></td><td><a href="https://git-scm.com" target="_blank" rel="noopener">Git</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://neon.com/docs/reference/neon-cli" target="_blank" rel="noopener">Neon CLI</a></td></tr>
-      <tr><td><b>에이전트 스킬</b></td><td>없음</td><td><a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a> · <a href="https://neon.com/docs/ai/agent-skills" target="_blank" rel="noopener">Neon 스킬</a> (<a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a>로 설치)</td></tr>
+      <tr><td><b>공개·저장</b></td><td>원하면 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></td><td><a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · Cloudflare · Neon (도구 설치·연결은 에이전트가)</td></tr>
+      <tr><td><b>에이전트 스킬</b></td><td>없음</td><td><a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a> · <a href="https://neon.com/docs/ai/agent-skills" target="_blank" rel="noopener">Neon 스킬</a> (에이전트가 설치)</td></tr>
     </tbody></table>
     <div class="ok" style="margin-top:36px">입문은 <b>설치할 게 없어요</b>. 중급은 <b>연결 프롬프트 하나</b>가 설치와 로그인을 해요.</div>
   </div>
@@ -379,11 +379,11 @@ th { font-size: 24px; }
 
 <section class="slide" data-title="준비물: 계정">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ① 계정</h2>
-    <p class="lead">입문은 AI 계정 하나면 돼요</p></div>
+    <p class="lead">AI는 유료 요금제 하나가 필요해요. 오늘 쓰는 모델이 무료에는 없어요</p></div>
   <div class="body"><div class="grid g2">
     <div class="card"><div class="tag">입문</div>
       <ul class="dots" style="margin-top:10px">
-        <li>AI 계정 하나: Claude(개인 구독은 Pro 이상) · ChatGPT · Google(Antigravity)</li>
+        <li>AI 요금제 하나: Claude Pro · ChatGPT Plus · Google AI Pro 이상</li>
         <li>공개하고 싶으면 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> (GitHub로 가입)</li>
       </ul></div>
     <div class="card"><div class="tag">중급</div>
@@ -393,31 +393,39 @@ th { font-size: 24px; }
         <li><a href="https://console.neon.tech/signup" target="_blank" rel="noopener">Neon</a> (GitHub로 가입 가능)</li>
       </ul></div>
   </div>
-  <div class="info" style="margin-top:32px">Claude 말고는 모두 무료로 시작할 수 있어요(무료는 사용 한도가 작아요). 브라우저는 Chrome·Edge 최신을 권장해요.</div></div>
+  <div class="info" style="margin-top:32px">GitHub · Vercel · Cloudflare · Neon은 무료로 시작해요. 브라우저는 Chrome·Edge 최신을 권장해요.</div></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="준비물: 에이전트 설치">
-  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ② 에이전트 설치 (아직 없다면, 하나만)</h2>
-    <p class="lead">내 컴퓨터에 맞는 블록 하나만 복사해 터미널에 붙여 넣어요 · <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code</a> · <a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">Codex</a> · <a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener">Antigravity CLI</a></p></div>
-  <div class="body"><div class="grid g2 top">
-    <div class="col"><h4>Windows · PowerShell</h4>
-      <div class="prompt cmd mini"><div class="lbl">Windows · Claude Code</div><button class="copy" type="button">복사</button><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">Windows · Codex CLI</div><button class="copy" type="button">복사</button><pre>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">Windows · Antigravity CLI</div><button class="copy" type="button">복사</button><pre>irm https://antigravity.google/cli/install.ps1 | iex</pre></div>
-    </div>
-    <div class="col"><h4>macOS · 터미널</h4>
-      <div class="prompt cmd mini"><div class="lbl">macOS · Claude Code</div><button class="copy" type="button">복사</button><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">macOS · Codex CLI</div><button class="copy" type="button">복사</button><pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre></div>
-      <div class="prompt cmd mini"><div class="lbl">macOS · Antigravity CLI</div><button class="copy" type="button">복사</button><pre>curl -fsSL https://antigravity.google/cli/install.sh | bash</pre></div>
-    </div>
+<section class="slide" data-title="준비물: 에이전트 앱">
+  <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>준비물 ② 에이전트 앱 (아직 없다면, 하나만)</h2>
+    <p class="lead">평소 쓰는 앱 하나만 설치해 두면 돼요. 터미널은 열지 않아요</p></div>
+  <div class="body"><div class="grid g3">
+    <div class="card"><div class="tag">Claude</div>
+      <ul class="dots" style="margin-top:10px">
+        <li><a href="https://claude.com/download" target="_blank" rel="noopener">Claude 데스크톱 앱</a> 설치</li>
+        <li><b>Code</b> → Local → 작업 폴더</li>
+        <li>Pro 이상 · <b>Opus 5.5</b><br>Fable 5.2는 Max 이상</li>
+      </ul></div>
+    <div class="card"><div class="tag">ChatGPT</div>
+      <ul class="dots" style="margin-top:10px">
+        <li><a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT 데스크톱 앱</a> 설치</li>
+        <li><b>Codex</b> → 내 컴퓨터 → 작업 폴더</li>
+        <li>Plus 이상 · <b>GPT-6.2 Astra</b></li>
+      </ul></div>
+    <div class="card"><div class="tag">그 밖에</div>
+      <ul class="dots" style="margin-top:10px">
+        <li>이미 쓰는 에이전트 그대로</li>
+        <li>예: <a href="https://antigravity.google/download/" target="_blank" rel="noopener">Antigravity 앱</a></li>
+        <li>Google AI Pro 이상 · <b>Gemini 4 Neon</b></li>
+      </ul></div>
   </div>
-  <div class="info" style="margin-top:28px">설치 뒤 <b>새 터미널</b>에서 <code>claude</code> · <code>codex</code> · <code>agy</code>. Gemini CLI는 개인 계정 지원이 끝나 Antigravity CLI로 바뀌었어요. 이미 쓰는 에이전트나 앱이 있으면 그대로 써요.</div></div>
-  <div class="foot"><span>출처: Claude Code · Codex · Antigravity CLI 공식 설치 문서 (2026-12-05 확인)</span><span class="pg"></span></div>
+  <div class="warn" style="margin-top:32px">3D 월드는 <b>Fable 5.2 · GPT-6.2 Astra · Opus 5.5 · Gemini 4 Neon</b> 중 하나로만 만들어요. 앱의 모델 선택에서 골라요. 설치 뒤 <b>작업 폴더</b>도 하나 골라 두세요.</div></div>
+  <div class="foot"><span>출처: 각 공식 다운로드·요금제 페이지, OpenAI GPT-6.2 발표 보도 (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="입문 지도">
-  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2>입문 지도: 프롬프트 하나로 3D 영화관 만들기</h2></div>
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2>입문 지도: 프롬프트 하나로 좌석 시야 미리보기 만들기</h2></div>
   <div class="body tall">
     <div class="flow">
       <div class="st"><div class="k">준비</div><div class="t">에이전트 열기</div></div><div class="ar">›</div>
@@ -428,9 +436,9 @@ th { font-size: 24px; }
     <div class="grid g2 top" style="margin-top:40px">
       <div class="card"><div class="tag">에이전트 여는 법</div>
         <ul class="dots" style="margin-top:6px">
-          <li><b>앱</b>: <a href="https://claude.com/download" target="_blank" rel="noopener">Claude 앱</a>은 Code에서 Local과 작업 폴더를, <a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT 앱</a>은 Codex에서 내 컴퓨터와 작업 폴더를 골라요</li>
-          <li><b>Windows</b>: 시작 메뉴에서 "PowerShell"을 열고 <code>claude</code> · <code>codex</code> · <code>agy</code></li>
-          <li><b>Mac</b>: ⌘+Space로 "터미널"을 열고 같은 명령</li>
+          <li><a href="https://claude.com/download" target="_blank" rel="noopener">Claude 앱</a>: Code → Local → 작업 폴더</li>
+          <li><a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT 앱</a>: Codex → 내 컴퓨터 → 작업 폴더</li>
+          <li>다른 에이전트 앱도 작업 폴더만 고르면 돼요</li>
         </ul></div>
       <div class="card hl"><div class="tag">결과</div>
         <ul class="dots" style="margin-top:6px">
@@ -444,42 +452,44 @@ th { font-size: 24px; }
 </section>
 
 <section class="slide" data-title="입문 · 영화관 설명">
-  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문</span>3D 영화관 좌석 시야, 이렇게 따라 해요</h2></div>
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문</span>예매할 때 보는 좌석 시야, 이렇게 따라 해요</h2></div>
   <div class="body tall"><div class="grid g2">
     <div class="card"><div class="tag">만들어지는 것</div>
       <ul class="dots" style="margin-top:6px">
-        <li>계단식 영화관과 큰 스크린</li>
-        <li>입구에서 걸어 계단을 올라 내 자리에 앉기</li>
-        <li>앉으면 마우스로 360도, 앞사람에 가리는 정도</li>
-        <li>F를 누르면 팝콘이 날아가 튀어요</li>
+        <li>예매 앱 같은 좌석 배치도 (용산 IMAX 624석)</li>
+        <li>좌석을 누르면 그 자리에서 본 스크린</li>
+        <li>거리·올려다보는 각도·가림 정도를 숫자로</li>
+        <li>"걸어서 앉아 보기"는 버튼으로 따로</li>
       </ul></div>
     <div class="card"><div class="tag">노란 칸 바꾸는 법</div>
       <ul class="dots" style="margin-top:6px">
-        <li><b>[상영관]</b>: 크기와 모양</li>
+        <li><b>[상영관]</b>: 자주 가는 상영관 이름</li>
         <li><b>[더 넣을 것]</b>: 원하는 것 한 줄</li>
       </ul>
-      <p style="font-size:25px">예시: 아이맥스관 · 야구장 1루 내야석 · 공연장 2층 · 커플석</p></div>
-    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">index.html을 더블클릭하면 영화관이 열리고, 걸어가서 앉아 화면을 볼 수 있어요.</p></div>
-    <div class="card"><div class="tag">조작</div><p style="font-size:26px;margin-top:4px">WASD 걷기 · E 앉기/일어서기 · 드래그 둘러보기 · F 팝콘</p></div>
+      <p style="font-size:25px">크기를 모르면 이름만 써도 에이전트가 찾아봐요</p></div>
+    <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">index.html을 열고 좌석을 누르면, 그 자리에서 본 스크린과 숫자가 바로 바뀌어요.</p></div>
+    <div class="card"><div class="tag">조작</div><p style="font-size:26px;margin-top:4px">좌석 클릭 · 드래그 둘러보기 · 두 좌석 비교 · 걷기 모드는 WASD·E</p></div>
   </div>
-  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (WebGPU, 안 되면 WebGL) · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> (걷기·충돌·팝콘)</p></div>
+  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (WebGPU, 안 되면 WebGL) · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> (걷기 모드의 계단·충돌)</p></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="입문 · 영화관 프롬프트">
-  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문</span>3D 영화관 — 노란 칸만 바꿔요</h2></div>
+  <div class="head"><div class="sec"><i></i>3부 · 입문</div><h2><span class="stepno">입문</span>좌석 시야 미리보기 — 노란 칸만 바꿔요</h2></div>
   <div class="body tall" style="top:192px">
     <div class="prompt full"><div class="lbl">프롬프트 · <span style="color:var(--gold)">[노란 칸]</span>만 바꾸기 · Windows · macOS 공통</div><button class="copy" type="button">복사</button>
-<pre>지금 폴더 안에 <span class="s">[cinema]</span> 폴더를 만들고, 그 안에 3D 영화관을 index.html 파일 하나로 만들어 줘.
+<pre>지금 폴더 안에 <span class="s">[cinema]</span> 폴더를 만들고, 그 안에 영화 예매용 "좌석 시야 미리보기"를 index.html 파일 하나로 만들어 줘.
 
-[상영관] <span class="s">[12줄 × 16석 계단식 영화관]</span>   [더 넣을 것] <span class="s">[없음]</span>
+[상영관] <span class="s">[CGV 용산아이파크몰 IMAX관 · 스크린 가로 31m × 세로 22.4m · A~P열 624석 · A~H열 3~43번, I~O열 1~45번, P열은 양 끝만 · 15·30번 자리가 세로 통로]</span>
+[더 넣을 것] <span class="s">[없음]</span>
 
-- 입구에서 WASD로 걸어 계단을 오르고, 좌석 앞에서 E를 누르면 앉고 다시 누르면 일어서기
-- 앉으면 마우스 드래그로 360도 둘러보기, 화면까지 거리와 앞사람 머리에 가리는 정도 표시
-- F를 누르면 팝콘이 날아가 좌석과 바닥에 튀기
-- 화면 구석에 조작법 표시
+- 첫 화면은 예매 앱처럼 위에서 본 좌석 배치도. 좌석을 누르면 그 자리 눈높이에서 스크린을 본 3D 시야로 바로 바꾸기
+- 시야 화면: 드래그로 둘러보기, 스크린까지 거리 · 올려다보는 각도 · 시야를 채우는 정도 · 앞사람에 가리는 정도를 숫자로
+- 좌석 두 개 나란히 비교하기, 배치도로 돌아가기
+- "걸어서 앉아 보기" 버튼을 누를 때만 입구에서 WASD로 걸어 계단을 올라 E로 앉기
+- [상영관] 정보와 실제 좌석 배치도를 찾아 같게 만들고, 확인 못 한 치수(경사·스크린까지 거리)는 화면에 "추정"으로 표시
 
-[이 줄은 그대로] three.js는 WebGPU로 그리고 안 되면 WebGL로 자동 전환, 걷기·계단·충돌·팝콘은 Rapier 물리로.
+[이 줄은 그대로] three.js는 WebGPU로 그리고 안 되면 WebGL로 자동 전환, 걷기·계단·충돌은 Rapier 물리로.
 둘 다 jsDelivr 주소로 불러오고 버전은 npm 저장소에서 확인한 최신 번호로 고정. 더블클릭으로 열려야 하고, 사이트 아이콘을 넣고, 새 프로그램은 설치하지 마
 
 끝나면 열어 볼 파일 위치와 확인할 것 세 가지를 알려 줘</pre></div>
@@ -498,11 +508,11 @@ th { font-size: 24px; }
 <pre>이 <span class="s">[cinema]</span> 폴더를 Vercel로 공개해 줘.
 Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내가 브라우저에서 할게.
 비밀번호·토큰은 파일에 넣지 말고, 공개 주소가 실제로 열리는지 확인해 줘</pre></div>
-      <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></p>
+      <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></p>
     </div>
     <div class="side">
-      <div class="card"><h4>먼저 확인</h4><p style="font-size:24px">index.html을 더블클릭하고, 화면을 한 번 클릭한 뒤 걸어 봐요.</p></div>
-      <div class="card"><h4>[바꿀 것] 예시</h4><p style="font-size:24px">스크린에 노을 풍경 띄우기 · 좌석을 리클라이너로 · 팝콘 대신 콜라 컵</p></div>
+      <div class="card"><h4>먼저 확인</h4><p style="font-size:24px">index.html을 더블클릭하고, 앞줄·가운데·뒷줄 좌석을 눌러 비교해 봐요.</p></div>
+      <div class="card"><h4>[바꿀 것] 예시</h4><p style="font-size:24px">스크린에 영화 장면 띄우기 · 좌석 등급별 색 · 다른 상영관 추가</p></div>
       <div class="card"><h4>망가졌을 때</h4><p style="font-size:24px">"백업으로 되돌려 줘" 한마디면 돌아가요.</p></div>
     </div>
   </div></div>
@@ -533,7 +543,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>중급 지도: 나만의 오픈 월드를 Cloudflare + Neon으로</h2></div>
   <div class="body tall">
     <div class="flow">
-      <div class="st"><div class="k">내 컴퓨터</div><div class="t">에이전트 + CLI</div><div class="s">Git · GitHub CLI · Wrangler · Neon CLI</div></div><div class="ar">›</div>
+      <div class="st"><div class="k">내 컴퓨터</div><div class="t">에이전트 앱</div><div class="s">도구 설치·로그인은 에이전트가</div></div><div class="ar">›</div>
       <div class="st"><div class="k"><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Workers</a></div><div class="t">화면 + /api 하나로</div><div class="s">싱가포르 가까이에서 실행</div></div><div class="ar">›</div>
       <div class="st"><div class="k"><a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a></div><div class="t">DB 연결 재사용</div><div class="s">빠르고 연결이 덜 끊겨요</div></div><div class="ar">›</div>
       <div class="st end"><div class="k" style="color:#fff">Neon</div><div class="t">Postgres DB</div><div class="s">싱가포르 · 기록·랭킹·방명록</div></div>
@@ -550,14 +560,14 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
 <section class="slide" data-title="에이전트별 연결 가이드">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2>에이전트별 연결 가이드: 어떤 에이전트든 같은 프롬프트</h2></div>
   <div class="body tall"><table>
-    <thead><tr><th style="width:19%">단계</th><th style="width:27%">Claude Code</th><th style="width:27%">Codex</th><th>Antigravity CLI</th></tr></thead>
+    <thead><tr><th style="width:19%">단계</th><th style="width:27%">Claude 앱 (Code)</th><th style="width:27%">ChatGPT 앱 (Codex)</th><th>그 밖의 앱 (예: Antigravity)</th></tr></thead>
     <tbody>
-      <tr><td><b>1. 설치</b></td><td colspan="3">14번 장의 블록 하나</td></tr>
-      <tr><td><b>2. 실행</b></td><td><code>claude</code></td><td><code>codex</code></td><td><code>agy</code></td></tr>
-      <tr><td><b>3. 에이전트 로그인</b></td><td>Claude 계정 (Pro 이상)</td><td>ChatGPT 계정</td><td>Google 계정</td></tr>
+      <tr><td><b>1. 설치</b></td><td colspan="3">14번 장의 앱 하나</td></tr>
+      <tr><td><b>2. 열기</b></td><td>Code → Local → 작업 폴더</td><td>Codex → 내 컴퓨터 → 작업 폴더</td><td>작업 폴더 열기</td></tr>
+      <tr><td><b>3. 요금제·모델</b></td><td>Pro 이상 · Opus 5.5 (Max 이상은 Fable 5.2)</td><td>Plus 이상 · GPT-6.2 Astra</td><td>Google AI Pro 이상 · Gemini 4 Neon</td></tr>
       <tr><td><b>4. 규칙 파일</b></td><td>CLAUDE.md → AGENTS.md를 불러와요</td><td>AGENTS.md를 바로 읽어요</td><td>AGENTS.md를 바로 읽어요</td></tr>
       <tr><td><b>5. 연결 프롬프트</b></td><td colspan="3">다음 장 프롬프트를 붙여 넣으면 GitHub · Cloudflare · Neon 로그인과 스킬 설치를 맞춰 줘요</td></tr>
-      <tr><td><b>6. 이어서 하기</b></td><td colspan="3">같은 폴더에서 다시 실행하면 규칙 파일을 읽고 이어서 해요. 다른 에이전트로 바꿔도 같아요</td></tr>
+      <tr><td><b>6. 이어서 하기</b></td><td colspan="3">같은 폴더를 다시 열면 규칙 파일을 읽고 이어서 해요. 다른 에이전트로 바꿔도 같아요</td></tr>
     </tbody></table>
     <div class="info" style="margin-top:24px">명령 실행 허락을 물으면 <b>내용을 읽고</b> 허용해요. 로그인은 브라우저에서 내가 승인해요.</div>
   </div>
@@ -569,8 +579,8 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
   <div class="body tall"><div class="grid g2">
     <div class="card"><div class="tag">이 프롬프트가 하는 일</div>
       <ul class="dots" style="margin-top:6px">
-        <li>없는 프로그램(Node.js·Git·GitHub CLI) 설치</li>
-        <li><a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> 프로젝트 + <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>·<a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>·<a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a>·<a href="https://neon.com/docs/reference/neon-cli" target="_blank" rel="noopener">Neon CLI</a></li>
+        <li>필요한 프로그램은 에이전트가 설치</li>
+        <li><a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> 프로젝트 + <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>·<a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>·<a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a>·Neon 연결 도구</li>
         <li>GitHub·Cloudflare·Neon 로그인, 스킬 3개</li>
         <li>프로젝트 규칙을 AGENTS.md에 써요</li>
       </ul></div>
@@ -578,14 +588,14 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
     <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:26px;margin-top:4px">표에 세 로그인이 "됨"이고 빌드가 성공해요. 남은 할 일이 있으면 "로그인 도와줘"라고 해요.</p></div>
     <div class="card"><div class="tag">노란 칸</div><p style="font-size:26px;margin-top:4px"><b>[my-world]</b>는 새 폴더 이름이에요. 그대로 써도 돼요.</p></div>
   </div>
-  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a> · <a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a> · <a href="https://neon.com/docs/ai/agent-skills" target="_blank" rel="noopener">Neon 스킬</a></p></div>
+  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a> · <a href="https://neon.com/docs/ai/agent-skills" target="_blank" rel="noopener">Neon 스킬</a></p></div>
   <div class="foot"><span>노닥 오픈하우스 · 2026.12.06</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="중급 ① 연결">
   <div class="head"><div class="sec"><i></i>4부 · 중급</div><h2><span class="stepno">중급 ①</span>연결 — 설치·로그인·규칙을 한 번에</h2></div>
   <div class="body tall" style="top:192px">
-    <div class="prompt full"><div class="lbl">프롬프트 · Claude Code · Codex · Antigravity CLI 공통 · <span style="color:var(--gold)">[노란 칸]</span>은 새 폴더 이름</div><button class="copy" type="button">복사</button>
+    <div class="prompt full"><div class="lbl">프롬프트 · 어느 에이전트 앱이든 공통 · <span style="color:var(--gold)">[노란 칸]</span>은 새 폴더 이름</div><button class="copy" type="button">복사</button>
 <pre>지금 폴더 안에 <span class="s">[my-world]</span> 폴더를 새로 만들고, 3D 오픈 월드 프로젝트로 연결해 줘.
 내 컴퓨터(Windows/macOS)와 지금 쓰는 에이전트를 먼저 살펴보고 맞는 방법으로, 되묻는 화면에서 멈추지 않게 진행해 줘.
 1. Node.js(LTS)·Git·GitHub CLI가 없으면 설치해 줘 (Windows는 winget, macOS는 Homebrew 먼저). 관리자 권한·비밀번호가 필요하면 내가 할 일을 알려 주고 기다려 줘
@@ -600,7 +610,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
 6. Git 저장소로 만들고 node_modules · dist · .env · .dev.vars · .wrangler 는 제외, 빌드가 되는지 확인해 줘
 7. 보안 설정은 바꾸지 마. 마지막에 표로 정리해 줘: 항목 · 버전 · 로그인 · 남은 할 일</pre></div>
   </div>
-  <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://neon.com/docs/reference/neon-cli" target="_blank" rel="noopener">Neon CLI</a> · <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a> · <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">skills CLI</a></span><span class="pg"></span></div>
+  <div class="foot"><span><b>이 장에서 쓰는 것</b> · <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> · <a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a></span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="중급 ② 만들고 공개 — 설명">
@@ -622,7 +632,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
     <div class="card hl"><div class="tag">성공 기준</div><p style="font-size:25px;margin-top:4px">workers.dev 주소에서 플레이하고, 랭킹을 남긴 뒤 새로고침해도 남아 있어요.</p></div>
     <div class="warn" style="align-self:start">무료 한도: Workers 하루 10만 요청, Hyperdrive 하루 10만 쿼리. Neon도 무료 한도가 있어요. 저장소는 공개돼요.</div>
   </div>
-  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a></p></div>
+  <p class="links"><b>이 장에서 쓰는 것</b> · <a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a></p></div>
   <div class="foot"><span>출처: Cloudflare Workers·Hyperdrive 요금 문서, Neon 무료 플랜 안내 (2026-12-05 확인)</span><span class="pg"></span></div>
 </section>
 
@@ -643,7 +653,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
 2. GitHub CLI로 <span class="s">[my-world]</span> 공개 저장소를 만들어 올려 줘
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 물리 방식 표 · DB 표 구조 · FPS · 무료 한도에서 주의할 점</pre></div>
   </div>
-  <div class="foot"><span><b>먼저 물어보고 PRD를 보여 줘요</b> → "좋아" 하면 시작 · 바쁘면 "나머지는 추천대로" · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a> · <a href="https://neon.com/docs/reference/neon-cli" target="_blank" rel="noopener">Neon CLI</a></span><span class="pg"></span></div>
+  <div class="foot"><span><b>먼저 물어보고 PRD를 보여 줘요</b> → "좋아" 하면 시작 · 바쁘면 "나머지는 추천대로" · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> · <a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers</a> · <a href="https://neon.com" target="_blank" rel="noopener">Neon</a></span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="더 키우기">
@@ -685,7 +695,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
 [공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 <span class="s">[product-view]</span> 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre></div>
   </div>
-  <div class="foot"><span><b>먼저 나에게 물어보고 PRD(요청서)를 보여 줘요</b> → "좋아" 하면 만들고 공개해요 · 바쁘면 "나머지는 추천대로" · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></span><span class="pg"></span></div>
+  <div class="foot"><span><b>먼저 나에게 물어보고 PRD(요청서)를 보여 줘요</b> → "좋아" 하면 만들고 공개해요 · 바쁘면 "나머지는 추천대로" · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></span><span class="pg"></span></div>
 </section>
 
 <!-- ===== 15-②. 다른 주제 ② ===== -->
@@ -711,7 +721,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
 [공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 <span class="s">[sunlight]</span> 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre></div>
   </div>
-  <div class="foot"><span><b>먼저 나에게 물어보고 PRD(요청서)를 보여 줘요</b> → "좋아" 하면 만들고 공개해요 · 바쁘면 "나머지는 추천대로" · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></span><span class="pg"></span></div>
+  <div class="foot"><span><b>먼저 나에게 물어보고 PRD(요청서)를 보여 줘요</b> → "좋아" 하면 만들고 공개해요 · 바쁘면 "나머지는 추천대로" · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></span><span class="pg"></span></div>
 </section>
 
 <!-- ===== 15-③. 다른 주제 ③ ===== -->
@@ -737,7 +747,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
 [공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 <span class="s">[travel-globe]</span> 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
 끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre></div>
   </div>
-  <div class="foot"><span><b>먼저 나에게 물어보고 PRD(요청서)를 보여 줘요</b> → "좋아" 하면 만들고 공개해요 · 바쁘면 "나머지는 추천대로" · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a> · <a href="https://vercel.com/docs/cli" target="_blank" rel="noopener">Vercel CLI</a></span><span class="pg"></span></div>
+  <div class="foot"><span><b>먼저 나에게 물어보고 PRD(요청서)를 보여 줘요</b> → "좋아" 하면 만들고 공개해요 · 바쁘면 "나머지는 추천대로" · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></span><span class="pg"></span></div>
 </section>
 
 <!-- ===== 21. 1분 발표 ===== -->
@@ -759,7 +769,7 @@ Vercel CLI가 없으면 설치하고(필요하면 Node.js도), 로그인은 내�
     <div class="card"><h3>오늘 한 것</h3>
       <ul class="dots" style="margin-top:16px">
         <li>그리기 <b><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></b> · 물리 <b><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a></b>(방식은 월드에 맞게)</li>
-        <li>입문: 프롬프트 하나로 HTML 영화관 (원하면 Vercel 공개)</li>
+        <li>입문: 프롬프트 하나로 좌석 시야 미리보기 (원하면 Vercel 공개)</li>
         <li>중급: Vite → <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a> Workers + <a href="https://neon.com" target="_blank" rel="noopener">Neon</a></li>
         <li>중급 프롬프트는 연결 하나, 만들고 공개 하나</li>
       </ul></div>
