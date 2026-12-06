@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 월드 만들어보기 · 실습 가이드</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root { --ink:#1C1E27; --sub:#5A6072; --line:#E3E6EE; --bg:#F5F6FA; --card:#fff; --blue:#1A5AFF; --blue-soft:#EDF2FF; --gold:#FFCD4D; --ok:#13B38E; --ok-soft:#E8F8F3; --warn-soft:#FFF5E1; --code:#121726; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.7; color: var(--ink); background: var(--bg); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+.hero { background: linear-gradient(135deg, #0D1A44 0%, #1A5AFF 100%); color: #fff; padding: 52px 20px 44px; }
+.wrap { max-width: 880px; margin: 0 auto; }
+.hero .eyebrow { color: var(--gold); }
+.hero h1 { font-size: 40px; line-height: 1.25; margin: 8px 0 14px; letter-spacing: -0.02em; }
+.hero p { margin: 4px 0; color: #DCE4FF; }
+.hero .goal { margin-top: 18px; display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 10px 16px; color: #fff; font-weight: 600; }
+.hero .how { margin-top: 14px; font-size: 16px; }
+.hero .how mark { background: var(--gold); color: #111; padding: 0 4px; border-radius: 4px; font-weight: 700; }
+
+.toc { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding: 10px 20px; scrollbar-width: thin; }
+.toc a { white-space: nowrap; padding: 6px 13px; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; }
+.toc a:hover { background: var(--blue-soft); color: var(--blue); }
+
+main { padding: 0 20px 80px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px 30px 26px; margin-top: 24px; scroll-margin-top: 64px; }
+.eyebrow { color: var(--blue); font-weight: 700; font-size: 14px; letter-spacing: .02em; margin: 0; }
+h2 { font-size: 27px; line-height: 1.35; margin: 4px 0 12px; letter-spacing: -0.01em; }
+h3 { font-size: 20px; margin: 30px 0 10px; padding-top: 22px; border-top: 1px dashed var(--line); }
+h2 + h3, .lead + h3 { border-top: 0; padding-top: 0; }
+h4 { font-size: 16px; margin: 0 0 6px; color: var(--sub); }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 22px; }
+li { margin: 3px 0; }
+.lead { color: var(--sub); }
+.muted { color: var(--sub); font-size: 15px; }
+
+.steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 10px; margin: 14px 0; }
+.steps > li { counter-increment: s; position: relative; padding: 12px 16px 12px 58px; background: var(--bg); border-radius: 12px; margin: 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+.steps b { display: block; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #fff; }
+.card ul { padding-left: 18px; }
+.card .big { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+
+.callout { border-radius: 12px; padding: 14px 18px; margin: 14px 0; background: var(--blue-soft); }
+.callout.ok { background: var(--ok-soft); }
+.callout.warn { background: var(--warn-soft); }
+.callout > b:first-child { display: block; margin-bottom: 2px; }
+
+.prompt { margin: 16px 0; border-radius: 14px; background: var(--code); color: #E9EDF7; }
+/* 긴 프롬프트를 내려 읽어도 제목 줄과 복사 버튼이 목차 아래에 붙어 따라온다 */
+.prompt .lbl { position: sticky; top: 58px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; color: #AEB7CC; padding: 9px 10px 9px 18px; background: var(--code); border-bottom: 1px solid #252C40; border-radius: 14px 14px 0 0; }
+.prompt .lbl .y { color: var(--gold); }
+.prompt pre { margin: 0; padding: 18px; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 16px; line-height: 1.75; }
+.prompt .s { background: var(--gold); color: #111; border-radius: 4px; padding: 0 3px; font-weight: 700; }
+.copy { flex: none; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: var(--blue); border: 0; border-radius: 999px; padding: 6px 18px; cursor: pointer; }
+.copy:hover { background: #3D74FF; }
+.copy.done { background: var(--ok); }
+
+.tw { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font-size: 14px; color: var(--sub); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0; }
+.flow .node { flex: 1 1 150px; background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+.flow .node b { display: block; }
+.flow .node span { font-size: 14.5px; color: var(--sub); }
+.flow .arrow { align-self: center; color: var(--sub); font-weight: 700; }
+
+kbd { font-family: inherit; font-size: 14px; font-weight: 700; background: #fff; border: 1px solid #C9CEDB; border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+
+details { border: 1px solid var(--line); border-radius: 14px; margin: 12px 0; background: #fff; }
+summary { cursor: pointer; padding: 15px 18px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "펼치기 ▾"; font-size: 14px; color: var(--blue); white-space: nowrap; }
+details[open] summary::after { content: "접기 ▴"; }
+summary small { display: block; font-weight: 500; color: var(--sub); font-size: 14.5px; }
+details > .body { padding: 0 18px 8px; }
+
+.timeline td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.timeline tr.now td { background: var(--blue-soft); }
+
+footer { text-align: center; color: var(--sub); font-size: 14px; padding: 30px 20px 50px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero { padding: 38px 18px 32px; }
+  .hero h1 { font-size: 30px; }
+  main { padding: 0 12px 60px; }
+  section { padding: 22px 18px 18px; border-radius: 14px; }
+  h2 { font-size: 23px; }
+  .prompt pre { font-size: 15px; padding: 14px; }
+  .steps > li { padding-left: 52px; }
+}
+@media print {
+  .toc, .copy { display: none; }
+  body { background: #fff; }
+  section { break-inside: auto; border: 0; padding: 0; }
+  .prompt { background: #fff; color: #000; border: 1px solid #999; }
+  .prompt .lbl { color: #333; }
+  details > .body { display: block; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">노닥 오픈하우스 · 3D월드 만들어보기 · 참가자용 실습 가이드</p>
+    <h1>AI에게 말해서 만드는<br>3D 월드</h1>
+    <p>2026년 12월 6일(일) 11:00 · 역삼 마루360 · 진행 소파</p>
+    <p class="goal">오늘 끝나면 손에 남는 것: 내가 만든 3D 월드 공개 링크 1개</p>
+    <p class="how">프롬프트를 <b>복사</b> 버튼으로 가져가 에이전트 앱에 붙여 넣어요. <mark>[노란 칸]</mark>만 내 것으로 바꾸면 돼요.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap">
+    <a href="#prep">준비물</a>
+    <a href="#flow">오늘 흐름</a>
+    <a href="#demo">먼저 구경</a>
+    <a href="#lab1">실습 1</a>
+    <a href="#help">막혔을 때</a>
+    <a href="#lab2">실습 2</a>
+    <a href="#more">더 키우기</a>
+    <a href="#topics">다른 주제</a>
+    <a href="#share">공유·주의</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 준비물 -->
+<section id="prep">
+  <p class="eyebrow">시작 전에</p>
+  <h2>준비물: 계정, 에이전트 앱 하나</h2>
+  <p class="lead">평소 쓰는 앱 하나만 있으면 돼요. 터미널은 열지 않아요.</p>
+
+  <h3>① 계정</h3>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">꼭 필요</span>
+      <p class="big">AI 유료 요금제 하나</p>
+      <p>Claude Pro · ChatGPT Plus · Google AI Pro 이상. 오늘 쓰는 모델은 무료 요금제에 없어요.</p>
+    </div>
+    <div class="card">
+      <span class="tag">실습 1</span>
+      <p class="big">GitHub · Vercel</p>
+      <p><a href="https://github.com" target="_blank" rel="noopener">GitHub</a> 가입 후 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a>은 GitHub로 가입해요.</p>
+    </div>
+    <div class="card">
+      <span class="tag">실습 2</span>
+      <p class="big">GitHub · Cloudflare · Neon</p>
+      <p><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a> · <a href="https://console.neon.tech/signup" target="_blank" rel="noopener">Neon</a> (Neon은 GitHub로 가입 가능)</p>
+    </div>
+  </div>
+  <p class="muted">GitHub · Vercel · Cloudflare · Neon은 무료로 시작해요. 브라우저는 Chrome·Edge 최신을 권장해요.</p>
+
+  <h3>② 에이전트 앱 (아직 없다면, 하나만)</h3>
+  <div class="grid">
+    <div class="card">
+      <p class="big">Claude</p>
+      <p><a href="https://claude.com/download" target="_blank" rel="noopener">Claude 데스크톱 앱 설치</a></p>
+      <p><b>여는 법</b> Code → Local → 작업 폴더</p>
+      <p><b>모델</b> Pro 이상 · Opus 5.5</p>
+      <p class="muted">Fable 5.2는 Pro 추가 크레딧 · Max는 주간 한도 절반까지 포함</p>
+    </div>
+    <div class="card">
+      <p class="big">ChatGPT</p>
+      <p><a href="https://chatgpt.com/download/" target="_blank" rel="noopener">ChatGPT 데스크톱 앱 설치</a></p>
+      <p><b>여는 법</b> Codex → 폴더 열기 → This computer</p>
+      <p><b>모델</b> Plus 이상 · GPT-6.2 Astra</p>
+      <p class="muted">일반 채팅이 아니라 Codex에서 해요</p>
+    </div>
+    <div class="card">
+      <p class="big">그 밖에</p>
+      <p>이미 쓰는 에이전트 그대로<br>예: <a href="https://antigravity.google/download/" target="_blank" rel="noopener">Antigravity 앱</a></p>
+      <p><b>모델</b> Google AI Pro 이상 · Gemini 4 Neon</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>모델은 이 넷 중 하나로</b>
+    Fable 5.2 · GPT-6.2 Astra · Opus 5.5 · Gemini 4 Neon. 앱의 모델 선택에서 골라요. 설치한 뒤 새 작업 폴더도 하나 골라 두세요.
+  </div>
+</section>
+
+<!-- 흐름 -->
+<section id="flow">
+  <p class="eyebrow">오늘 90분</p>
+  <h2>보고 → 따라 만들고 → 내 것으로 키우고 → 나눠요</h2>
+  <div class="tw">
+    <table class="timeline">
+      <thead><tr><th>시간</th><th>할 일</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>11:00–11:15</td><td>결과물 보기</td><td>한양 1800과 좌석 시야</td></tr>
+        <tr><td>11:15–11:25</td><td>엔진과 준비</td><td>3D 월드의 부품, 도구, 계정</td></tr>
+        <tr class="now"><td>11:25–11:45</td><td>실습 1</td><td>3D 영화관 좌석 시야, 프롬프트 하나</td></tr>
+        <tr><td>11:45–11:55</td><td>쉬는 시간</td><td>물 한 잔, 막힌 곳 물어보기</td></tr>
+        <tr class="now"><td>11:55–12:15</td><td>실습 2</td><td>나만의 오픈 월드, Cloudflare + Neon</td></tr>
+        <tr><td>12:15–12:30</td><td>제작물 공유</td><td>링크 올리고 서로 둘러보기</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">실습 1은 다 같이 따라 하고, 실습 2는 되는 만큼. 오후 모각 시간(14:00–18:00)에 이어서 해요.</p>
+</section>
+
+<!-- 구경 -->
+<section id="demo">
+  <p class="eyebrow">먼저 구경하기</p>
+  <h2>오늘 만들 것과 비슷한 결과물</h2>
+  <div class="grid">
+    <div class="card">
+      <p class="big">한양 1800</p>
+      <p>1800년 한양을 걷는 오픈 월드. 설치 없이 브라우저에서 바로 열려요.</p>
+      <p><a href="https://hanyang-1800.cma4278.workers.dev" target="_blank" rel="noopener">한양 1800 열기 ↗</a></p>
+      <p class="muted"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동 · <kbd>Shift</kbd> 달리기 · 말 옆에서 <kbd>F</kbd> 말 타기 · <kbd>T</kbd> 시간 넘기기 · 한옥 안에서 <kbd>V</kbd> 방 안 보기</p>
+    </div>
+    <div class="card">
+      <p class="big">용산 IMAX 좌석 시야 미리보기</p>
+      <p>좌석을 누르면 그 자리 눈높이의 3D 시야와 숫자가 나와요. <b>실습 1에서 이걸 프롬프트 하나로 만들어요.</b></p>
+      <p><a href="https://cinema-seat-view-seven.vercel.app" target="_blank" rel="noopener">좌석 시야 미리보기 열기 ↗</a></p>
+      <p class="muted">좌석 누르기 → 3D 시야와 숫자 → 드래그로 둘러보기 → 다른 좌석과 비교</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>AI 결과는 직접 돌려 봐야 해요</b>
+    만들라고 하고 끝내지 말고 "직접 실행해서 확인해 줘"까지 요청하세요.
+  </div>
+</section>
+
+<!-- 실습 1 -->
+<section id="lab1">
+  <p class="eyebrow">실습 1 · 20분 · 다 같이</p>
+  <h2>프롬프트 하나로 예매부터 관람까지</h2>
+  <ol class="steps">
+    <li><b>에이전트 앱을 열고 작업 폴더를 골라요</b>Claude 앱: Code → Local → 작업 폴더 · ChatGPT 앱: Codex → 폴더 열기 → This computer · 다른 앱도 작업 폴더만 고르면 돼요</li>
+    <li><b>아래 프롬프트를 복사해 노란 칸을 바꾸고 붙여 넣어요</b>상영관 이름은 자주 가는 곳으로. 크기·좌석 수는 모르면 비워도 에이전트가 찾아봐요</li>
+    <li><b>끝나면 cinema/index.html을 더블클릭해요</b>내 컴퓨터에서 바로 열려요</li>
+    <li><b>고쳐 보고 공개 주소를 열어요</b>에이전트가 GitHub · Vercel 공개 주소까지 알려 줘요</li>
+  </ol>
+
+  <div class="grid">
+    <div class="card">
+      <h4>만들어지는 것</h4>
+      <ul>
+        <li>CGV처럼 영화 → 회차 → 인원 → 좌석 → 결제 → 입장</li>
+        <li>좌석을 누르면 그 자리 3D 시야와 숫자 4개</li>
+        <li>예매 없이 "상영관 둘러보기"로 걷고 앉기</li>
+        <li>스크린에 내 이미지·영상 틀기</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>조작</h4>
+      <p>좌석 클릭 · 드래그로 둘러보기 · 두 좌석 비교</p>
+      <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 걷기 · <kbd>Shift</kbd> 달리기 · <kbd>E</kbd> 앉기</p>
+    </div>
+  </div>
+  <div class="callout ok">
+    <b>성공 기준</b>
+    예매하고 좌석을 누르면 그 자리 시야가 뜨고, 입장해서 내 자리에 앉아요. 공개 주소도 열려요.
+  </div>
+
+  <div class="prompt">
+    <div class="lbl"><span>실습 1 프롬프트 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre><span class="s">[CGV 용산아이파크몰 IMAX관]</span>을 온라인 예매부터 관람까지 체험하는 웹페이지를 cinema/index.html 한 파일로 만들어 줘.
+
+[상영관]
+- <span class="s">[스크린 31×22.4m, A~P열 624석]</span>. 통로와 빠진 번호까지 실제 좌석 배치에 맞추고, 확인하지 못한 치수는 화면에 "추정"으로 표시
+- 앞쪽은 완만하고 뒤쪽은 가파른 계단식으로 만들어, 앞사람 머리가 실제로 시야를 가리게
+
+[예매 흐름 — CGV처럼]
+1. 영화: 지금 이 상영관에서 실제로 상영·예매 중인 영화만 보여 줌. CGV 공식 포스터, 관람 등급, 상영 시간을 넣고 확인한 날짜를 표시
+2. 날짜·회차: 실제 시간표와 남은 좌석 수. 매진된 회차는 고를 수 없게
+3. 인원: 일반·청소년·우대. 남은 좌석 수보다 많이 고를 수 없게
+4. 좌석: 위에서 본 좌석 지도. 팔린 자리는 고를 수 없게
+   - 좌석을 누르면 그 자리에서 본 3D 시야가 열리고, 드래그로 둘러봄
+   - 숫자 4개: 스크린까지 거리, 올려다보는 각도, 시야에서 스크린이 차지하는 비율, 앞사람이 가리는 비율
+   - 두 좌석을 나란히 비교하고, 지도로 돌아가기
+5. 결제: 가짜 결제. 가격은 예시라고 표시. 결제 후 모바일 티켓
+6. 입장: 입구에서 내 좌석까지 안내 표시와 자동 걷기. 앉으면 조명이 어두워지고 상영 시작
+
+[걸어 다니기]
+- 첫 화면에 "상영관 둘러보기" 버튼: 예매하지 않아도 입구에서 시작
+- W·A·S·D로 걷기, Shift로 달리기, 드래그로 둘러보기, 계단 오르기
+- 빈자리 앞에서 E로 앉고, 버튼으로 일어나기
+- 팔린 자리에는 관객이 앉아 있고, 그 자리에는 앉을 수 없게
+
+[스크린에 직접 틀기]
+- 이미지나 영상을 올리거나 끌어다 놓으면 스크린에 바로 나옴
+- 크기를 줄여 부드럽게 재생하고, 스크린 비율을 파일에 맞춤
+- 소리 켜기·끄기, 원래 화면으로 되돌리기
+- 스크린 빛이 객석을 비추게
+
+[보기·기술]
+- 실사 느낌: 카펫과 좌석 천 질감, 계단 LED, 벽등, 영사기 빛줄기, 은은하게 번지는 빛
+- three.js는 WebGPU로 그리고 안 되면 WebGL로 자동 전환, 걷기·계단·충돌은 Rapier 물리로. 둘 다 jsDelivr 주소로 불러오고 버전은 npm 저장소에서 확인한 최신 번호로 고정
+- 더블클릭으로 열려야 하고, 사이트 아이콘을 넣고, 만들 때는 새 프로그램을 설치하지 마
+
+[검증·배포]
+- 브라우저로 직접 열어 확인: 예매 → 입장 → 걷기 → 앉기, 둘러보기, 파일 올리기를 WebGPU와 WebGL에서 모두
+- 모든 열의 양 끝 좌석과 통로 옆 좌석까지 걸어갈 수 있는지, 콘솔 오류가 없는지 확인
+- 끝나면 공개: 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 주소와 확인할 것 세 가지를 알려 줘</pre>
+  </div>
+  <p class="muted">쓰는 것 · <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (WebGPU, 안 되면 WebGL) · <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> (걷기 모드의 계단·충돌) · 공개할 때 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a></p>
+
+  <h3>고쳐 보고, 다시 배포해요</h3>
+  <p><b>먼저 확인</b> cinema/index.html을 더블클릭하고, 앞줄·가운데·뒷줄 좌석을 눌러 비교해 봐요.</p>
+  <div class="prompt">
+    <div class="lbl"><span>고치기 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre><span class="s">[바꿀 것]</span>으로 고쳐 줘.
+고치기 전에 지금 파일을 백업해 두고, 고친 뒤 다시 열어 이상 없는지 확인해 줘</pre>
+  </div>
+  <p class="muted">[바꿀 것] 예시: 좌석 등급별 색 · 다른 상영관 추가 · 매점에서 팝콘 사기</p>
+  <div class="prompt">
+    <div class="lbl"><span>다시 배포 · 그대로 붙여 넣기</span><button class="copy" type="button">복사</button></div>
+<pre>고친 내용을 Git에 커밋하고 GitHub에 올린 뒤 Vercel production에 다시 배포해 줘.
+토큰은 파일에 넣지 말고, 공개 주소에서 바뀐 내용이 보이는지 확인해 줘</pre>
+  </div>
+  <div class="callout warn">
+    <b>망가졌을 때</b>
+    "백업으로 되돌려 줘" 한마디면 돌아가요.
+  </div>
+</section>
+
+<!-- 막혔을 때 -->
+<section id="help">
+  <p class="eyebrow">실습 1·2 공통</p>
+  <h2>막혔을 때는 이렇게 말해요</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>증상</th><th>에이전트에게 할 말</th></tr></thead>
+      <tbody>
+        <tr><td>화면이 하얗거나 까매요</td><td>"화면에 아무것도 안 보여. 브라우저 콘솔 오류는 이거야: (오류 붙여 넣기)"</td></tr>
+        <tr><td>캐릭터가 안 움직여요</td><td>"WASD가 안 먹어. 화면을 한 번 클릭한 뒤에는 키 입력이 되게 고쳐 줘"</td></tr>
+        <tr><td>너무 느려요</td><td>"노트북에서 느려. 그림자 품질과 물체 수를 줄이고 FPS를 다시 확인해 줘"</td></tr>
+        <tr><td>벽을 뚫고 지나가요</td><td>"벽에 막히지 않아. Rapier 충돌 상자를 다시 맞춰 줘"</td></tr>
+        <tr><td>설치가 안 돼요</td><td>"설치가 막혔어. 오류는 이거야: (오류 붙여 넣기). 다른 설치 방법으로 해 줘"</td></tr>
+        <tr><td>명령을 못 찾는대요</td><td>"설치했는데 명령을 못 찾는대. 설치된 위치를 찾아서 이어서 해 줘" (Windows에서 흔해요)</td></tr>
+        <tr><td>로그인 오류</td><td>"로그인이 안 돼. 로그인 절차를 시작하고 내가 할 일을 알려 줘"</td></tr>
+        <tr><td>사용 한도에 걸렸어요</td><td>다른 에이전트로 같은 폴더를 열고 "파일과 Git 기록을 보고 하던 작업을 이어서 해 줘"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">콘솔 여는 법 · Windows는 <kbd>F12</kbd> 또는 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd>, Mac은 <kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>J</kbd></p>
+</section>
+
+<!-- 실습 2 -->
+<section id="lab2">
+  <p class="eyebrow">실습 2 · 20분 · 되는 만큼</p>
+  <h2>나만의 오픈 월드를 Cloudflare + Neon으로</h2>
+  <p class="lead">프롬프트 두 개를 순서대로 붙여 넣어요. ① 연결(설치·로그인·규칙) → ② 만들고 공개. 결과는 workers.dev 주소에서 플레이하고 랭킹이 남는 월드예요.</p>
+  <div class="flow" aria-label="구성도">
+    <div class="node"><b>내 컴퓨터</b><span>에이전트 앱. 도구 설치·로그인은 에이전트가</span></div>
+    <div class="arrow" aria-hidden="true">›</div>
+    <div class="node"><b><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Workers</a></b><span>화면 + /api 하나로, 싱가포르 가까이에서 실행</span></div>
+    <div class="arrow" aria-hidden="true">›</div>
+    <div class="node"><b><a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/" target="_blank" rel="noopener">Hyperdrive</a></b><span>DB 연결을 재사용해 새 연결 만드는 시간을 줄여요</span></div>
+    <div class="arrow" aria-hidden="true">›</div>
+    <div class="node"><b><a href="https://neon.com" target="_blank" rel="noopener">Neon</a></b><span>Postgres DB · 싱가포르 · 기록·랭킹·방명록</span></div>
+  </div>
+
+  <h3>에이전트별로 다른 점</h3>
+  <p>프롬프트는 어떤 에이전트든 같아요. 여는 법과 규칙 파일만 달라요.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th></th><th>Claude 앱 (Code)</th><th>ChatGPT 앱 (Codex)</th><th>그 밖의 앱 (예: Antigravity)</th></tr></thead>
+      <tbody>
+        <tr><td>열기</td><td>Code → Local → 작업 폴더</td><td>Codex → 폴더 열기 → This computer</td><td>작업 폴더 열기</td></tr>
+        <tr><td>모델</td><td>Pro 이상 · Opus 5.5</td><td>Plus 이상 · GPT-6.2 Astra</td><td>Google AI Pro 이상 · Gemini 4 Neon</td></tr>
+        <tr><td>규칙 파일</td><td>CLAUDE.md → AGENTS.md를 불러와요</td><td>AGENTS.md를 바로 읽어요</td><td>AGENTS.md를 바로 읽어요</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>명령 실행 허락을 물으면 내용을 읽고 허용해요. 로그인은 브라우저에서 내가 승인해요.</li>
+    <li>같은 폴더를 다시 열면 규칙 파일을 읽고 이어서 해요. 다른 에이전트로 바꿔도 같아요.</li>
+  </ul>
+
+  <h3>2-① 연결: 설치·로그인·규칙을 한 번에</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>이 프롬프트가 하는 일</h4>
+      <ul>
+        <li>필요한 프로그램은 에이전트가 설치</li>
+        <li><a href="https://vite.dev" target="_blank" rel="noopener">Vite</a> 프로젝트 + three.js·Rapier·<a href="https://developers.cloudflare.com/workers/wrangler/" target="_blank" rel="noopener">Wrangler</a>·Neon 연결 도구</li>
+        <li>GitHub·Cloudflare·Neon 로그인, 스킬 3개(<a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">threejs-skills</a> · <a href="https://github.com/cloudflare/skills" target="_blank" rel="noopener">cloudflare/skills</a> · <a href="https://neon.com/docs/ai/agent-skills" target="_blank" rel="noopener">Neon 스킬</a>)</li>
+        <li>프로젝트 규칙을 AGENTS.md에 써요</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>프로젝트 규칙이 뭐예요?</h4>
+      <p>에이전트가 매번 읽는 약속이에요. 켠 기능만 만들기, 서버는 하나, DB는 싱가포르, 비밀값은 시크릿에만, 3D 파일은 가볍게.</p>
+      <h4 style="margin-top:12px">노란 칸</h4>
+      <p>없어요. 그대로 붙여 넣으면 돼요.</p>
+    </div>
+  </div>
+  <div class="callout ok">
+    <b>성공 기준</b>
+    마지막 표에 세 로그인이 "됨"이고 빌드가 성공해요. 남은 할 일이 있으면 "로그인 도와줘"라고 해요.
+  </div>
+  <div class="prompt">
+    <div class="lbl"><span>2-① 연결 프롬프트 · 어느 에이전트 앱이든 공통 · 그대로 붙여 넣기</span><button class="copy" type="button">복사</button></div>
+<pre>3D 오픈 월드 프로젝트를 새로 만들어 연결해 줘.
+내 컴퓨터(Windows/macOS)와 지금 쓰는 에이전트를 먼저 살펴보고 맞는 방법으로, 되묻는 화면에서 멈추지 않게 진행해 줘.
+1. Node.js(LTS)·Git·GitHub CLI가 없으면 설치해 줘 (Windows는 winget, macOS는 Homebrew 먼저). 관리자 권한·비밀번호가 필요하면 내가 할 일을 알려 주고 기다려 줘
+2. Vite 프로젝트를 만들고 three.js · Rapier(@dimforge/rapier3d-compat) · Wrangler · Neon CLI(neonctl)를 이 프로젝트에 최신 버전으로 설치해 줘
+3. GitHub · Cloudflare · Neon 로그인을 확인하고, 필요하면 로그인을 시작해 브라우저에서 내가 할 일을 알려 줘. 안 돼도 멈추지 말고 남은 할 일에 적어 줘
+4. skills CLI로 이 프로젝트에만, 지금 쓰는 에이전트용으로 설치해 줘: CloudAI-X/threejs-skills · cloudflare/skills · neondatabase/agent-skills (설치 전 각각 세 줄 요약)
+5. AGENTS.md에 아래 프로젝트 규칙을 쓰고, CLAUDE.md에는 @AGENTS.md 한 줄만 넣어 세 에이전트가 같은 규칙을 읽게 해 줘
+   - 유형 3D 월드. 모듈: DB on · 3D 에셋 on · 실시간·업로드·영상·비공개 미디어 off. 켠 모듈 규칙만 지키고 꺼진 모듈 리소스는 만들지 않기
+   - Worker 1개(화면 정적 파일 + /api), placement region은 aws:ap-southeast-1. DB는 Neon(aws-ap-southeast-1) + Hyperdrive
+   - 비밀값은 wrangler secret과 .dev.vars에만. 빌드 파일은 해시 이름 + 1년 immutable 캐시, 에셋 주소는 mediaUrl 함수 하나로
+   - 3D 에셋은 GLB(Meshopt/Draco)·KTX2, 첫 화면 10MB 이내, 품질 3단계, 모바일 30fps·데스크톱 60fps, 글자는 Pretendard. 움직임 같은 순간 상태는 DB에 쓰지 않기
+6. Git 저장소로 만들고 node_modules · dist · .env · .dev.vars · .wrangler 는 제외, 빌드가 되는지 확인해 줘
+7. 보안 설정은 바꾸지 마. 마지막에 표로 정리해 줘: 항목 · 버전 · 로그인 · 남은 할 일</pre>
+  </div>
+
+  <h3>2-② 나만의 3D 오픈 월드: 만들고 공개</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>이 프롬프트가 하는 일</h4>
+      <ul>
+        <li>먼저 몇 가지 묻고 PRD.md(요청서)를 보여 줘요</li>
+        <li>월드·놀거리·역할별 물리 방식을 정해요</li>
+        <li>기록·랭킹·방명록을 Neon에 저장해요</li>
+        <li>Cloudflare에 공개하고 GitHub에 올려요</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>노란 칸 바꾸는 법</h4>
+      <p>[내 월드] · [놀거리] · [더 넣을 것]을 내 것으로. 공개 이름은 에이전트가 월드에 맞게 정해요.</p>
+      <p class="muted">예시: 우주 정거장 + 산소 모으기 · 공룡 섬 + 지프로 알 찾기</p>
+      <p class="muted">모델 파일(GLB)이 있으면 models 폴더에 넣고 [더 넣을 것]에 "models 폴더의 GLB 쓰기"라고 적어요.</p>
+    </div>
+  </div>
+  <div class="callout ok">
+    <b>성공 기준</b>
+    workers.dev 주소에서 플레이하고, 랭킹을 남긴 뒤 새로고침해도 남아 있어요.
+  </div>
+  <div class="prompt">
+    <div class="lbl"><span>2-② 오픈 월드 프롬프트 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre>실습 2-①에서 만든 프로젝트에 나만의 3D 오픈 월드를 만들고 Cloudflare로 공개해 줘. AGENTS.md 규칙을 따라 줘.
+[내 월드] <span class="s">[조선 시대 장터 마을]</span>   [놀거리] <span class="s">[말 타고 심부름 5개 끝내기]</span>   [더 넣을 것] <span class="s">[없음]</span>
+[먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개) PRD.md를 써서 보여 줘. 내가 좋다고 하면 시작해
+[화면] WebGPURenderer(three/webgpu), 안 되면 WebGL2로 자동 전환. 주소 끝에 ?renderer=webgl 을 붙이면 WebGL2로 강제
+[물리] 기본은 Rapier. 주인공·탈것·던지는 물체·문·감지 구역·지형마다 알맞은 방식(캐릭터 컨트롤러·차량·강체+CCD·관절·센서·높이맵)을 골라 이유를 표로
+[저장] 플레이 기록·랭킹·방명록. Neon CLI로 싱가포르 DB를 만들고 표는 마이그레이션 파일로, Wrangler로 Hyperdrive를 만들어 연결해 줘
+  /api는 입력을 검사하고, 랭킹·방명록은 한 사람당 횟수를 제한해 줘
+[확인] 기능 하나마다 빌드하고 wrangler dev로 실행해 조작·충돌·저장을 확인한 뒤 커밋해 줘
+[공개] 비밀번호·연결 문자열은 파일과 커밋에 넣지 마
+1. Wrangler로 배포하고(이름은 월드에 맞게 영어로), 주소에서 플레이와 랭킹 저장까지 확인해 줘
+2. GitHub CLI로 같은 이름의 공개 저장소를 만들어 올려 줘
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 물리 방식 표 · DB 표 구조 · FPS · 무료 한도에서 주의할 점</pre>
+  </div>
+  <p><b>진행 순서</b> 먼저 물어보고 PRD를 보여 줘요 → "좋아" 하면 시작해요. 바쁘면 "나머지는 추천대로"라고 답해요.</p>
+  <div class="callout warn">
+    <b>무료 한도와 공개 범위</b>
+    Workers 하루 10만 요청, Hyperdrive 하루 10만 쿼리. Neon 무료는 프로젝트당 1GB · 월 100 CU-시간. 저장소는 공개돼요.
+    <span class="muted" style="display:block;margin-top:4px">출처: Cloudflare Workers·Hyperdrive 요금 문서, Neon 요금제 (2026-12-06 확인)</span>
+  </div>
+</section>
+
+<!-- 더 키우기 -->
+<section id="more">
+  <p class="eyebrow">실습 2 다음에</p>
+  <h2>더 키우고 싶을 때, 모듈을 하나씩 켜요</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>하고 싶은 것</th><th>에이전트에게 할 말</th><th>쓰는 것</th></tr></thead>
+      <tbody>
+        <tr><td>여럿이 같이</td><td>"실시간 모듈을 켜 줘. 방 하나 = 객체 하나, Hibernation으로. 움직임은 DB에 쓰지 말고, Worker는 화면용·API용으로 나눠 줘"</td><td><a href="https://developers.cloudflare.com/durable-objects/" target="_blank" rel="noopener">Durable Objects</a></td></tr>
+        <tr><td>사진 올리기</td><td>"업로드 모듈을 켜 줘. incoming/에 올리면 Queue로 WebP 변환, 상태는 DB에, 한 사람당 횟수·용량 제한"</td><td><a href="https://developers.cloudflare.com/r2/" target="_blank" rel="noopener">R2</a> · <a href="https://developers.cloudflare.com/queues/" target="_blank" rel="noopener">Queues</a></td></tr>
+        <tr><td>모델 가볍게</td><td>"models의 GLB는 Meshopt로, 텍스처는 KTX2로 줄이고 전후 용량을 알려 줘"</td><td><a href="https://gltf-transform.dev" target="_blank" rel="noopener">glTF Transform</a></td></tr>
+        <tr><td>자동 검사·배포</td><td>"PR마다 타입 검사·테스트, main에 합치면 dev 자동 배포, prod는 수동 승인으로 해 줘"</td><td><a href="https://docs.github.com/actions" target="_blank" rel="noopener">GitHub Actions</a></td></tr>
+        <tr><td>큰 작업</td><td>"spec-kit으로 기획서 → 계획 → 작업 목록부터 만들어 줘"</td><td><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">spec-kit</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">한 번에 하나씩 요청하고, 끝날 때마다 "다시 배포해 줘". 비용이 생기는 기능은 무료 한도를 먼저 물어봐요.</p>
+
+  <details>
+    <summary><span>3D 모델·질감이 필요할 때 쓰는 도구<small>오늘 실습에는 필요 없어요. 도형과 색으로 먼저 만들고, 필요해지면 하나씩 더해요</small></span></summary>
+    <div class="body">
+      <div class="tw">
+        <table>
+          <thead><tr><th>도구</th><th>하는 일</th><th>이럴 때 써요</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a> · <a href="https://www.blockbench.net" target="_blank" rel="noopener">Blockbench</a></td><td>3D 모델을 직접 만들고 고치는 무료 오픈소스 프로그램. GLB 파일로 내보내요. 블록 모양은 Blockbench가 더 쉬워요</td><td>건물·소품·캐릭터를 직접 만들 때</td></tr>
+            <tr><td><a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy</a></td><td>글이나 그림으로 3D 모델을 만드는 AI 서비스. 무료는 다운로드 월 10회, 출처 표기(CC BY)가 필요해요</td><td>모델링 없이 소품이 빨리 필요할 때</td></tr>
+            <tr><td><a href="https://www.mixamo.com" target="_blank" rel="noopener">Mixamo</a></td><td>캐릭터에 뼈대와 걷기 같은 동작을 붙여요. 무료, Adobe 계정 필요</td><td>캐릭터를 움직이게 할 때</td></tr>
+            <tr><td><a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> · <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> · <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a></td><td>무료로 받아 쓰는 모델·질감 모음. Poly Haven·Kenney는 CC0, Quaternius는 자산 재배포 금지</td><td>직접 만들 시간이 없을 때</td></tr>
+            <tr><td>이미지 생성 AI</td><td>벽·바닥·지붕 같은 질감 그림을 만들어요</td><td>한양 1800은 질감 6장을 이렇게 만들었어요</td></tr>
+            <tr><td><a href="https://spline.design" target="_blank" rel="noopener">Spline</a></td><td>코드 없이 웹 3D 장면을 디자인하는 서비스. 오픈소스가 아니고 무료는 로고가 붙어요</td><td>걸어 다니는 월드보다 장식용 3D 장면에</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">출처: 각 도구 공식 사이트·라이선스 페이지 (2026-12-06 확인)</p>
+    </div>
+  </details>
+</section>
+
+<!-- 다른 주제 -->
+<section id="topics">
+  <p class="eyebrow">더 해 보기 · 게임 말고 다른 주제</p>
+  <h2>같은 방식으로 다른 것도 만들어요</h2>
+  <p class="lead">눌러서 펼친 뒤 복사해요. 모두 먼저 나에게 물어보고 PRD(요청서)를 보여 줘요 → "좋아" 하면 만들고 GitHub · Vercel로 공개해요. 바쁘면 "나머지는 추천대로".</p>
+
+  <h3>보고 고르기</h3>
+  <details>
+    <summary><span>TV 크기 비교기<small>소파에 앉은 눈높이에서 55~85인치 TV를 바꿔 보기</small></span></summary>
+    <div class="body"><div class="prompt"><div class="lbl"><span>TV 크기 비교기 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre>TV 크기 비교기를 만들어 공개해 줘.
+[거실] <span class="s">[소파에서 TV 벽까지 2.5m · 벽 폭 4m · 55·65·75·85인치 비교]</span>   [더 넣을 것] <span class="s">[없음]</span>
+- 소파에 앉은 눈높이에서 벽에 걸린 TV를 보고, 크기 버튼을 누르면 바로 바뀌기
+- 화면이 시야를 채우는 각도와 권장 시청 거리 표시, 위에서 본 배치도로 바꿔 보기
+[먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개), 답을 담아 AI 개발용 PRD를 PRD.md로 써서 보여 줘. 내가 좋다고 하면 시작해
+[만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 자동화 도구는 새로 설치하지 마
+[공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre>
+    </div></div>
+  </details>
+  <details>
+    <summary><span>상품 360도 뷰어<small>돌리고 확대하며 색·옵션 조합과 가격 보기</small></span></summary>
+    <div class="body"><div class="prompt"><div class="lbl"><span>상품 360도 뷰어 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre>상품 360도 뷰어를 만들어 공개해 줘.
+[상품] <span class="s">[스테인리스 텀블러, 색 5가지 · 뚜껑 2종]</span>   [더 넣을 것] <span class="s">[없음]</span>
+- 드래그로 돌리고 휠·두 손가락으로 확대, 옵션을 누르면 바로 바뀌고 고른 조합과 가격 표시
+- 스튜디오 조명과 바닥 그림자. 모델 파일이 없으면 도형으로 모양을 만들어 줘
+[먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개), 답을 담아 AI 개발용 PRD를 PRD.md로 써서 보여 줘. 내가 좋다고 하면 시작해
+[만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 자동화 도구는 새로 설치하지 마
+[공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre>
+    </div></div>
+  </details>
+
+  <h3>집과 공간</h3>
+  <details>
+    <summary><span>방 배치 미리보기<small>평면에서 가구를 놓고 1인칭으로 걸어 보기</small></span></summary>
+    <div class="body"><div class="prompt"><div class="lbl"><span>방 배치 미리보기 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre>방 배치 미리보기를 만들어 공개해 줘.
+[공간] <span class="s">[4m × 3m 원룸, 침대 · 책상 · 옷장 · 소파]</span>   [더 넣을 것] <span class="s">[없음]</span>
+- 위에서 본 평면에서 가구를 끌어 놓고 돌리기, 겹치거나 벽을 넘으면 빨갛게, 치수는 m 단위
+- "걸어 보기"를 누르면 1인칭으로 방 안을 걷기, 배치는 브라우저에 저장
+[먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개), 답을 담아 AI 개발용 PRD를 PRD.md로 써서 보여 줘. 내가 좋다고 하면 시작해
+[만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 자동화 도구는 새로 설치하지 마
+[공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre>
+    </div></div>
+  </details>
+  <details>
+    <summary><span>우리 집 햇빛 시뮬레이터<small>날짜·시간별로 창으로 드는 햇빛과 그림자, 가구 배치 조언</small></span></summary>
+    <div class="body"><div class="prompt"><div class="lbl"><span>우리 집 햇빛 시뮬레이터 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre>우리 집 햇빛 시뮬레이터를 만들어 공개해 줘.
+[집] <span class="s">[서울 성동구 아크로 서울포레스트 23층 거실]</span>
+[더 넣을 것] <span class="s">[없음]</span>
+- 실제 단지·주변 건물·한강을 공개 지도(OpenStreetMap)에서 가져와 층 높이와 창 방향을 맞추고, 날짜·시간 슬라이더로 해 위치를 실제로 계산해 창으로 드는 빛과 바닥 그림자를 보여 줘
+- 앞 건물 높이를 바꿀 수 있게, 하루 동안 해가 드는 시간 합계와 그래프 표시, 실내·바깥 보기 전환
+- 실제 집처럼 가구(소파·TV·식탁·책장·화분 등)를 놓고 끌어서 옮기기·90° 돌리기, 가구별 해 드는 시간과 배치 조언, 바닥 햇빛 지도, 배치는 브라우저에 저장
+- 장난감처럼 보이지 않게: 무료(CC0) 실물 가구 모델과 바닥 질감, 하늘빛 반사, 부드러운 그림자, 햇빛 자국이 또렷하게
+- 지금 장면을 .glb로 저장하는 버튼과 블렌더로 사진처럼 렌더링하는 스크립트(blender/render.py), 블렌더가 깔려 있으면 샘플 사진 1장
+[먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개), 답을 담아 AI 개발용 PRD를 PRD.md로 써서 보여 줘. 내가 좋다고 하면 시작해
+[만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 지도·모델 출처 표기, 자동화 도구는 새로 설치하지 마
+[공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 샘플 사진 · 내가 확인할 것</pre>
+    </div></div>
+  </details>
+
+  <h3>안내와 기록</h3>
+  <details>
+    <summary><span>공간 길 안내<small>3D 지도에서 장소를 누르면 길과 설명 보기</small></span></summary>
+    <div class="body"><div class="prompt"><div class="lbl"><span>공간 길 안내 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre>공간 길 안내 지도를 만들어 공개해 줘.
+[장소] <span class="s">[공유 오피스 한 층, 라운지 · 회의실 4개 · 부스 6개]</span>   [더 넣을 것] <span class="s">[없음]</span>
+- 위에서 본 3D 지도, 장소를 누르면 카메라가 그곳으로 가고 설명 패널이 열려
+- 입구에서 목적지까지 길을 선으로 표시, 휴대폰 세로 화면에서도 보기 좋게
+[먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개), 답을 담아 AI 개발용 PRD를 PRD.md로 써서 보여 줘. 내가 좋다고 하면 시작해
+[만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 자동화 도구는 새로 설치하지 마
+[공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre>
+    </div></div>
+  </details>
+  <details>
+    <summary><span>내 여행 지구본<small>다녀온 도시를 지구본에 핀과 비행 경로로</small></span></summary>
+    <div class="body"><div class="prompt"><div class="lbl"><span>내 여행 지구본 · <span class="y">[노란 칸]</span>만 바꾸기</span><button class="copy" type="button">복사</button></div>
+<pre>내 여행 지구본을 만들어 공개해 줘.
+[다녀온 곳] <span class="s">[도쿄 2023 · 파리 2024 · 방콕 2025]</span>   [더 넣을 것] <span class="s">[없음]</span>
+- 드래그로 돌리는 지구본, 도시 핀을 누르면 날짜와 한 줄 메모
+- 다녀온 순서대로 도시를 곡선으로 잇고 비행기가 날아가게. 지구 그림은 자유 라이선스만 쓰고 출처 표시
+[먼저] 궁금하거나 빠진 점을 하나씩 물어보고(최대 5개), 답을 담아 AI 개발용 PRD를 PRD.md로 써서 보여 줘. 내가 좋다고 하면 시작해
+[만들기] index.html 하나로. three.js는 npm에서 조회한 최신 번호로 jsDelivr 주소에 고정, 물리는 필요할 때만 Rapier, 사이트 아이콘 포함, 자동화 도구는 새로 설치하지 마
+[공개] 없는 도구(Git·GitHub CLI·Vercel CLI)는 설치하고 로그인은 내가 브라우저에서 할게. Git 커밋 → GitHub CLI로 공개 저장소 → Vercel CLI로 production 배포 후 주소 확인. 토큰은 넣지 말고, 명령이 되묻는 화면에서 멈추지 마
+끝나면 알려 줘: 배포 주소 · 저장소 주소 · 내가 확인할 것</pre>
+    </div></div>
+  </details>
+</section>
+
+<!-- 공유·주의 -->
+<section id="share">
+  <p class="eyebrow">마무리</p>
+  <h2>서로 만든 걸 열어 보며 구경해요</h2>
+  <ol class="steps">
+    <li><b>단톡방에 올리기</b>공개 주소(workers.dev · vercel.app)와 한 줄 소개. 주소가 없으면 화면 캡처도 좋아요</li>
+    <li><b>서로 열어 보기</b>올라온 링크를 눌러 직접 걸어 보고, 옆자리 화면도 구경해요</li>
+    <li><b>한마디 남기기</b>좋았던 점 하나, 궁금한 프롬프트 하나. 잘 된 프롬프트는 같이 나눠요</li>
+  </ol>
+  <p class="muted">앞 화면에서는 올라온 링크 몇 개를 같이 열어 봐요. 나머지는 오후 모각 시간(14:00–18:00)에 이어서 둘러봐요.</p>
+
+  <h3>주의할 점</h3>
+  <ul>
+    <li>비밀번호·DB 연결 문자열은 시크릿에만, 저장소에 넣지 마세요</li>
+    <li>Vercel 무료(Hobby)는 이용약관상 개인·비상업용이에요</li>
+    <li>Cloudflare·Neon은 무료 한도를 확인하고, 안 쓰는 건 내려요</li>
+    <li>스킬은 설치 전에 내용을 읽어요</li>
+    <li>AI 결과는 직접 실행해서 확인해요</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>노닥 오픈하우스 · 3D월드 만들어보기 · 2026.12.06</footer>
+
+<script>
+  // 복사 버튼: 같은 블록의 pre 내용을 그대로 복사(발표 덱과 같은 방식)
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.closest('.prompt').querySelector('pre').innerText.replace(/ /g, ' ');
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; }
+      catch (_) {
+        const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+      }
+      btn.textContent = ok ? '복사됨' : '복사 실패';
+      btn.classList.toggle('done', ok);
+      setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1600);
+    });
+  });
+  // 인쇄할 때는 접힌 프롬프트도 모두 펼침
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+</script>
+</body>
+</html>
