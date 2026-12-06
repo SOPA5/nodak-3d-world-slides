@@ -328,19 +328,20 @@ th { font-size: 24px; }
 </section>
 
 <!-- ===== 6-2. 그리기와 물리 ===== -->
-<section class="slide roomy" data-title="그리기와 물리: WebGL · WebGPU · Rapier">
+<section class="slide roomy" data-title="그리기와 물리: three.js · WebGL · WebGPU · Rapier">
   <div class="head"><div class="sec"><i></i>2부 · 엔진과 준비</div><h2>그리기와 물리는 서로 다른 일이에요</h2>
-    <p class="lead">WebGL·WebGPU는 화면을 그리고, <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>는 움직임을 계산해요. 둘 중 하나를 고르는 게 아니라 같이 써요.</p></div>
+    <p class="lead"><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>가 WebGL·WebGPU로 화면을 그리고, <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a>는 움직임을 계산해요. 둘 중 하나를 고르는 게 아니라 같이 써요.</p></div>
   <div class="body"><table>
     <thead><tr><th style="width:16%">이름</th><th style="width:12%">역할</th><th style="width:44%">어떤 것인가요</th><th>오늘 쓰는 곳</th></tr></thead>
     <tbody>
+      <tr><td><b><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></b></td><td>그리기 도구</td><td>장면·모델·빛·카메라를 짧은 코드로 만드는 무료 자바스크립트 라이브러리. WebGL·WebGPU를 대신 다뤄 줘요</td><td>실습 1 · 2 모두</td></tr>
       <tr><td><b>WebGL</b></td><td>그리기</td><td>브라우저가 그래픽 카드로 3D를 그리는 방식. 대부분의 브라우저에서 돼요</td><td>WebGPU가 안 될 때 자동으로</td></tr>
       <tr><td><b>WebGPU</b></td><td>그리기</td><td>더 새로운 그리기 방식. 브라우저와 기기에 따라 안 될 수 있고, <a href="https://threejs.org/manual/pages/webgpurenderer" target="_blank" rel="noopener">three.js에서는 아직 실험 단계</a>예요</td><td>실습 1 · 2 기본</td></tr>
       <tr><td><b><a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a></b></td><td>물리</td><td>걷기·충돌·중력·탈것을 계산하는 물리 엔진</td><td>실습 1 · 2 모두</td></tr>
     </tbody></table>
     <div class="info" style="margin-top:28px"><b>한양 1800</b>은 <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>의 WebGPU 방식으로 그리고(안 되는 브라우저는 WebGL2로 자동 전환), 물리는 Rapier로 계산해요. 오늘 실습 1·2 프롬프트가 모두 같은 방식이에요.</div>
   </div>
-  <div class="foot"><span>출처: three.js WebGPURenderer 공식 안내(r187), caniuse (2026-12-06 확인)</span><span class="pg"></span></div>
+  <div class="foot"><span>출처: three.js 공식 사이트·WebGPURenderer 안내(r187), caniuse (2026-12-06 확인)</span><span class="pg"></span></div>
 </section>
 
 <!-- ===== 7. 다른 엔진 ===== -->
